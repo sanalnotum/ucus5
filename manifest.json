@@ -1,0 +1,25 @@
+{
+  "name": "Görevimiz: Uçuş Simülatörü — 5. Sınıf Matematik",
+  "short_name": "Uçuş 5.Sınıf",
+  "description": "Yıldıray Hoca'nın Matematik Stüdyosu — 5. Sınıf 2. Dönem 2. Yazılı Uçuş Simülatörü ve Konu Tekrar PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#091426",
+  "theme_color": "#091426",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

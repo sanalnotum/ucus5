@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Uçuş 5.Sınıf" />
+  <meta name="theme-color" content="#091426" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>Görevimiz: Uçuş Simülatörü | Yıldıray Hoca</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Ana Üst Menü (Uçuş sırasında otomatik gizlenir) -->
+    <header id="mainHeader" class="main-header">
+      <div class="brand-area">
+        <img src="./logo.png" alt="Uçuş Simülatörü Logosu" class="brand-logo" />
+        <div class="brand-text">
+          <h1>GÖREVİMİZ: UÇUŞ SİMÜLATÖRÜ</h1>
+          <p>5. Sınıf 2. Dönem 2. Yazılı • <strong>Hazırlayan: Yıldıray Hoca</strong></p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Ana Menü">
+        <button class="nav-btn active" data-screen="hangar">✈️ Hangar</button>
+        <button class="nav-btn" data-screen="academy">📘 Akademi</button>
+        <button class="nav-btn" data-screen="archive">🏆 Arşiv</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnGlobalSound" class="icon-pill" title="Ses Aç/Kapat">🔊</button>
+        <button id="btnOpenGuide" class="icon-pill" title="Kullanım Kılavuzu">❓ Kılavuz</button>
+      </div>
+    </header>
+
+    <!-- 1. HANGAR & UÇUŞ PLANLAMA EKRANI -->
+    <main id="screen-hangar" class="screen active">
+      <div class="hangar-container">
+        <div class="hangar-hero">
+          <div>
+            <span class="hero-tag">5. SINIF 2. DÖNEM 2. YAZILI ÖZEL</span>
+            <h2>Uçuş Planını Hazırla ve Gökyüzüne Çık</h2>
+            <p>Uçağını, haritanı, kalkış-varış pistlerini ve görev tipini seç. Rota kapılarından geç, yakıtını yönet, hedefleri vur ve 7 kazanımı tam puanla pekiştir!</p>
+          </div>
+          <div class="pilot-input-box">
+            <label for="inpPilotName">Pilot Adı (Arşiv için)</label>
+            <input type="text" id="inpPilotName" placeholder="Örn: Kaptan Efe" maxlength="24" />
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>1. Uçak Seçimi</h3>
+            <span class="section-hint">Her uçağın hızı, yakıt tüketimi, radar menzili ve motor sesi farklıdır.</span>
+          </div>
+          <div id="aircraftGrid" class="cards-grid cols-4"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>2. Harita ve Kalkış – Varış Rotası</h3>
+            <span class="section-hint">Bölgeyi seç, ardından biniş (kalkış) ve varış havalimanlarını belirle.</span>
+          </div>
+          <div id="mapGrid" class="cards-grid cols-4"></div>
+          <div class="route-picker-bar">
+            <div class="route-field">
+              <label for="selOrigin">🛫 Kalkış (Biniş) Noktası</label>
+              <select id="selOrigin"></select>
+            </div>
+            <div class="route-arrow">➜</div>
+            <div class="route-field">
+              <label for="selDest">🛬 Varış Noktası</label>
+              <select id="selDest"></select>
+            </div>
+            <button id="btnSwapRoute" class="btn-outline" type="button">⇄ Değiştir</button>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>3. Görev ve Sorumluluk Tipi</h3>
+            <span class="section-hint">Oynamak istediğin uçuş senaryosunu belirle.</span>
+          </div>
+          <div id="missionGrid" class="cards-grid cols-4"></div>
+        </section>
+
+        <div class="launch-footer-bar">
+          <div class="launch-summary">
+            <span class="summary-label">SEÇİLİ UÇUŞ PLANI</span>
+            <strong id="launchSummaryText">Hazırlanıyor...</strong>
+          </div>
+          <div class="launch-buttons">
+            <button id="btnGoAcademyFromHangar" class="btn-secondary" type="button">📘 Önce Konuları Çalış</button>
+            <button id="btnStartFlight" class="btn-launch" type="button">🚀 UÇUŞU BAŞLAT</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. AKADEMİ (KONU ANLATIMI, KURAL, FORMÜL, NOT & PRATİK SORULAR) -->
+    <main id="screen-academy" class="screen">
+      <div class="academy-layout">
+        <aside class="academy-sidebar">
+          <div class="sidebar-title">7 Yazılı Kazanımı</div>
+          <div id="academyUnitList" class="unit-list"></div>
+        </aside>
+
+        <section class="academy-content">
+          <article id="academyCard" class="study-paper"></article>
+        </section>
+      </div>
+    </main>
+
+    <!-- 3. TAM EKRAN UÇUŞ KOKPİTİ -->
+    <main id="screen-cockpit" class="screen cockpit-screen">
+      <canvas id="simCanvas"></canvas>
+
+      <!-- Üst Avionik HUD -->
+      <div class="cockpit-hud">
+        <div class="hud-left">
+          <div class="hud-box score-box">
+            <span class="hud-lbl">PUAN</span>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-box fuel-box" id="hudFuelBox">
+            <div class="fuel-head">
+              <span class="hud-lbl">YAKIT</span>
+              <strong id="hudFuelText">100%</strong>
+            </div>
+            <div class="fuel-bar-track">
+              <div id="hudFuelBar" class="fuel-bar-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="hud-box">
+            <span class="hud-lbl">ROTA</span>
+            <strong id="hudRoute">0%</strong>
+          </div>
+          <div class="hud-box hide-xs">
+            <span class="hud-lbl">HIZ</span>
+            <strong id="hudSpeed">240 KTS</strong>
+          </div>
+          <div class="hud-box">
+            <span class="hud-lbl">HEDEF</span>
+            <strong id="hudTargets">0/5</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <span id="hudNextBadge" class="next-badge">SONRAKİ: WP-1</span>
+          <button id="btnFlightFormula" class="hud-btn" title="Kısa Formül & Notlar">📘 Formül</button>
+          <button id="btnFlightSound" class="hud-btn" title="Ses">🔊</button>
+          <button id="btnFlightExit" class="hud-btn danger" title="Uçuşu Bitir / Hangar">✕ Çık</button>
+        </div>
+      </div>
+
+      <!-- Alt Dokunmatik Kokpit Kontrolleri -->
+      <div class="cockpit-controls">
+        <div class="left-controls">
+          <div id="joystickZone" class="joystick-zone" aria-label="Uçuş Yön Kolu">
+            <div class="joystick-ring">
+              <div id="joystickKnob" class="joystick-knob">✈️</div>
+            </div>
+            <span class="joy-hint">YÖN VER</span>
+          </div>
+          <div class="throttle-panel">
+            <label for="rngThrottle">GAZ <strong id="lblThrottle">72%</strong></label>
+            <input id="rngThrottle" type="range" min="35" max="100" value="72" />
+          </div>
+        </div>
+
+        <div class="right-controls">
+          <button id="btnSimRefuel" class="cockpit-action-btn refuel" type="button">
+            <span class="btn-ico">⛽</span>
+            <span class="btn-txt" id="txtSimRefuel">YAKIT İKMAL</span>
+          </button>
+          <button id="btnSimFire" class="cockpit-action-btn fire" type="button">
+            <span class="btn-ico">🎯</span>
+            <span class="btn-txt" id="txtSimFire">HEDEF VUR</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. PİLOT ARŞİVİ (PUANLAR VE KAZANIM ANALİZİ) -->
+    <main id="screen-archive" class="screen">
+      <div class="archive-container">
+        <div class="archive-top-bar">
+          <div>
+            <h2>Pilot Uçuş Günlüğü ve Kazanım Arşivi</h2>
+            <p>Tüm uçuş puanların ve 7 kazanımdaki doğru/yanlış istatistiklerin cihazında güvenle saklanır.</p>
+          </div>
+          <div class="archive-actions">
+            <button id="btnExportArchive" class="btn-secondary" type="button">📥 JSON İndir</button>
+            <label class="btn-secondary file-btn">📤 JSON Yükle <input id="inpImportArchive" type="file" accept=".json" hidden /></label>
+            <button id="btnClearArchive" class="btn-danger-outline" type="button">🗑 Temizle</button>
+          </div>
+        </div>
+
+        <div id="archiveStatsGrid" class="kpi-grid"></div>
+
+        <div class="archive-two-col">
+          <section class="panel-card">
+            <h3>Kazanım Bazlı Başarı Durumu</h3>
+            <div id="masteryList" class="mastery-list"></div>
+          </section>
+
+          <section class="panel-card">
+            <h3>Kayıtlı Uçuş Geçmişi</h3>
+            <div id="flightHistoryList" class="history-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- HER AÇILIŞTA OTOMATİK GELEN KULLANIM KILAVUZU -->
+  <div id="guideModal" class="modal open" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card guide-modal-card">
+      <div class="guide-hero">
+        <img src="./logo.png" alt="Logo" class="guide-logo" />
+        <div>
+          <span class="hero-tag">ÇEVRİMDIŞI PWA • İPAD & İPHONE UYUMLU</span>
+          <h2 id="guideTitle">Görevimiz: Uçuş Simülatörü — Kullanım Kılavuzu</h2>
+          <p class="creator-line">Hazırlayan: <strong>Yıldıray Hoca</strong> • Yıldıray Hoca'nın Matematik Stüdyosu</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <h4>Uçak, Harita & Rota Seç</h4>
+          <p><strong>Hangar</strong> ekranında 4 farklı uçak, 4 Türkiye haritası, kalkış-varış pisti ve 4 görev tipinden birini seçerek uçuşa hazırlan.</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <h4>Rota Takibi & Yakıt Yönetimi</h4>
+          <p>Sol alttaki <strong>Joystick</strong> (veya klavye ok tuşları) ile uçağı yönlendir. Rota kapılarından (WP) geç, havadaki <strong>F+ yakıt bidonlarını</strong> topla ve <strong>⛽ Yakıt Depolarında</strong> soru çözerek deponu doldur.</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <h4>Hedef Vur & Yazılı Sorusu Çöz</h4>
+          <p>Radar hedeflerine yaklaşınca otomatik kilitlenir. <strong>🎯 Hedef Vur</strong> (veya Boşluk tuşu) ile füzeyi ateşle; açılan 5. sınıf yazılı sorusunu doğru çözerek seri puan kazan!</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <h4>Akademi & Pilot Arşivi</h4>
+          <p><strong>Akademi</strong> sekmesinde 7 kazanımın tamamı şekilli anlatım, kural, formül ve 35 soruyla hazır. Tüm uçuşların <strong>Arşiv</strong> sekmesinde kalıcı saklanır ve JSON olarak yedeklenebilir.</p>
+        </div>
+      </div>
+
+      <div class="guide-scoring-strip">
+        <span><strong>+100</strong> Rota Kapısı</span>
+        <span><strong>+150</strong> Hedef İmha</span>
+        <span><strong>+200+</strong> Doğru Soru</span>
+        <span><strong>+300+</strong> Güvenli İniş</span>
+        <span class="neg"><strong>−60</strong> Yanlış Cevap</span>
+        <span class="neg"><strong>−150</strong> Yakıt Bitmesi</span>
+      </div>
+
+      <div class="guide-footer">
+        <button id="btnGuideToAcademy" class="btn-secondary" type="button">📘 Önce Konuları İncele</button>
+        <button id="btnCloseGuide" class="btn-launch" type="button">✈️ ANLADIM, HANGARA GEÇ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UÇUŞ İÇİ MATEMATİK SORUSU MODALI -->
+  <div id="questionModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card question-modal-card">
+      <div class="q-modal-header">
+        <div>
+          <span id="qModalContext" class="q-context-pill">HEDEF KONTROLÜ</span>
+          <h3 id="qModalUnitTitle">Kazanım Başlığı</h3>
+        </div>
+        <button id="btnShowHint" class="btn-hint" type="button">💡 İpucu</button>
+      </div>
+
+      <div id="qModalBody" class="q-modal-body">
+        <div id="qModalSvg" class="q-svg-wrap"></div>
+        <p id="qModalPrompt" class="q-prompt-text"></p>
+        <div id="qModalHintBox" class="q-hint-box hidden"></div>
+        <div id="qModalOptions" class="q-options-grid"></div>
+        <div id="qModalFeedback" class="q-feedback-box hidden"></div>
+      </div>
+
+      <div class="q-modal-footer">
+        <button id="btnQuestionContinue" class="btn-launch hidden" type="button">✈️ UÇUŞA DEVAM ET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UÇUŞ İÇİ HIZLI FORMÜL / NOT MODALI -->
+  <div id="formulaModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card formula-modal-card">
+      <div class="modal-simple-head">
+        <h3>📘 5. Sınıf 2. Yazılı Hızlı Formül & Kurallar Kartı</h3>
+        <button id="btnCloseFormula" class="icon-pill dark" type="button">✕</button>
+      </div>
+      <div id="formulaCheatList" class="cheat-list"></div>
+      <button id="btnResumeFromFormula" class="btn-launch" type="button">✈️ UÇUŞA DEVAM ET</button>
+    </div>
+  </div>
+
+  <!-- UÇUŞ SONU BRİFİNG MODALI -->
+  <div id="debriefModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card debrief-card">
+      <div id="debriefBadge" class="debrief-badge">GÖREV TAMAMLANDI</div>
+      <h2 id="debriefTitle">Güvenli İniş!</h2>
+      <p id="debriefReason" class="debrief-reason"></p>
+      <div id="debriefStats" class="debrief-stats-grid"></div>
+      <p class="debrief-saved-note">✔ Bu uçuş kaydı Pilot Arşivine otomatik olarak eklendi.</p>
+      <div class="debrief-actions">
+        <button id="btnDebriefRetry" class="btn-launch" type="button">🔄 Tekrar Uç</button>
+        <button id="btnDebriefArchive" class="btn-secondary" type="button">🏆 Arşivi Gör</button>
+        <button id="btnDebriefHangar" class="btn-outline" type="button">✈️ Hangara Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data-5sinif.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./sim.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
