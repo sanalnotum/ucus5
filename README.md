@@ -1,18 +1,20 @@
-# Görevimiz: Uçuş Simülatörü (5. Sınıf 2. Dönem 2. Yazılı PWA)
+# Görevimiz: Uçuş Simülatörü v3 (5. Sınıf 2. Dönem 2. Yazılı PWA)
 
 **Hazırlayan:** Yıldıray Hoca — Yıldıray Hoca'nın Matematik Stüdyosu
 
-## GitHub Pages Kurulumu
-1. Bu klasördeki tüm dosyaları GitHub deponuzun ana dizinine (veya bir alt klasöre) yükleyin.
-2. GitHub deposunda **Settings → Pages** bölümünden **Deploy from a branch (`main` / `root`)** seçeneğini etkinleştirin.
-3. Oluşan bağlantıyı iPad veya iPhone'da **Safari** ile açın.
-4. **Paylaş → Ana Ekrana Ekle** adımıyla uygulamayı yükleyin. İlk açılıştan sonra **tamamen internetsiz (offline)** çalışır.
+## v3 Yeni Özellikler
+- **Dinamik Hava Durumu:** Rüzgâr koridorları (yakıt tasarrufu/direnç) ve fırtına hücreleri (türbülans kurtarma sorusu).
+- **Gündüz / Gün Batımı / Gece Uçuşu:** Gece modunda uçak far konisi, yanıp sönen pist ışıkları ve stratejik radar.
+- **Gerçekçi İniş Yaklaşması:** Son yaklaşmada gazı %50 altına çekip pist eksenine hizalanarak **Kusursuz İniş Bonusu** kazanma.
+- **Kule Telsiz Şeridi (ATC) & Sesli Anons:** Anlık canlı telsiz şeridi ve isteğe bağlı Türkçe sesli kule anonsu.
+- **56 Yeni Nesil Yazılı Sorusu + Sonsuz Dinamik Soru Üreteci:** Çok adımlı, şekilli, güçlü çeldiricili sorular + **Kule Frekans Kodu (Tuş Takımı)** + **Etkileşimli Birim Kare Pist Çizimi**.
+- **Karalama Tahtası (Scratchpad):** Soru ekranlarında Apple Pencil ve parmakla işlem yapma alanı.
+- **Konu Filtresi & Zayıf Kazanım Operasyonu:** İstenen kazanımları seçme veya eksik konuları otomatik tekrar etme.
+- **Rütbeler, 8 Rozet, Kilitli 5. Uçak (KAAN-5X), Gövde Boyaları & Hangar Yükseltmeleri.**
+- **Final Kaptanlık Yazılı Provası & PNG Pilot Sertifikası** (tek tıkla indirilebilir).
+- **Solak / Sağlak Kokpit Modu & Ayrı Motor / Efekt Ses Kontrolü.**
 
-## Dosya Yapısı
-- `index.html`: Ana uygulama, açılış kılavuzu, Hangar, Akademi, Tam Ekran Kokpit ve Pilot Arşivi.
-- `style.css`: iPad yatay ve iPhone dikey/yatay ekranlara tam uyumlu modern havacılık arayüzü.
-- `data-5sinif.js`: 4 uçak, 4 harita, 4 görev tipi, 7 kazanım için tam konu anlatımı, SVG şekiller, kurallar, formüller, notlar ve 35 yazılı sorusu.
-- `audio.js`: Gerçekçi jet türbini, pervaneli motor, kokpit tıklama, radar kilidi, füze, patlama, yakıt ve alarm sesleri (Web Audio API — sıfır dış dosya).
-- `sim.js`: Yüksek grafikli 60fps HTML5 Canvas uçuş motoru (arazi, deniz dalgaları, bulut gölgeleri, pist ışıkları, detaylı uçaklar, partiküller, radar ve dokunmatik joystick).
-- `app.js`: Ekran geçişleri, soru-cevap döngüsü, yakıt ikmali, puanlama ve JSON destekli arşiv yönetimi.
-- `manifest.json`, `sw.js`, `logo.png`, `icon-192.png`: Çevrimdışı PWA altyapısı ve uygulama ikonları.
+## GitHub Pages Kurulumu
+1. Klasördeki tüm dosyaları GitHub deponuza yükleyin.
+2. **Settings → Pages** üzerinden yayına alın.
+3. iPad veya iPhone Safari'den açıp **Paylaş → Ana Ekrana Ekle** adımıyla çevrimdışı kurun.

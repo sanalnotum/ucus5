@@ -2,12 +2,17 @@
   class FlightAudio {
     constructor() {
       this.ctx = null;
-      this.master = null;
+      this.engineBus = null;
+      this.sfxBus = null;
       this.enabled = true;
+      this.engineVolume = 0.55;
+      this.sfxVolume = 0.85;
+      this.atcVoiceEnabled = false;
       this.noiseBuffer = null;
       this.engineNodes = null;
       this.engineType = 'jet';
       this.lastAlarmTime = 0;
+      this.lastThunderTime = 0;
     }
 
     init() {
@@ -16,9 +21,15 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return false;
         this.ctx = new AudioCtx();
-        this.master = this.ctx.createGain();
-        this.master.gain.value = 0.65;
-        this.master.connect(this.ctx.destination);
+
+        this.engineBus = this.ctx.createGain();
+        this.engineBus.gain.value = this.engineVolume;
+        this.engineBus.connect(this.ctx.destination);
+
+        this.sfxBus = this.ctx.createGain();
+        this.sfxBus.gain.value = this.sfxVolume;
+        this.sfxBus.connect(this.ctx.destination);
+
         this.noiseBuffer = this._createPinkNoiseBuffer(2.0);
       }
       if (this.ctx.state === 'suspended') {
@@ -47,11 +58,46 @@
       return buffer;
     }
 
+    setVolumes(engineVol, sfxVol) {
+      this.engineVolume = Math.max(0, Math.min(1, engineVol));
+      this.sfxVolume = Math.max(0, Math.min(1, sfxVol));
+      if (this.engineBus && this.ctx) {
+        this.engineBus.gain.setTargetAtTime(this.enabled ? this.engineVolume : 0, this.ctx.currentTime, 0.05);
+      }
+      if (this.sfxBus && this.ctx) {
+        this.sfxBus.gain.setTargetAtTime(this.enabled ? this.sfxVolume : 0, this.ctx.currentTime, 0.05);
+      }
+    }
+
+    setAtcVoice(flag) {
+      this.atcVoiceEnabled = !!flag;
+      if (!this.atcVoiceEnabled && window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    speakATC(text) {
+      if (!this.enabled || !this.atcVoiceEnabled || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = 'tr-TR';
+        utt.rate = 1.04;
+        utt.pitch = 0.96;
+        utt.volume = Math.min(1, this.sfxVolume);
+        window.speechSynthesis.speak(utt);
+      } catch (_) {}
+    }
+
     setEnabled(val) {
       this.enabled = !!val;
       if (!this.enabled) {
         this.stopEngine();
+        if (window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
       }
+      this.setVolumes(this.engineVolume, this.sfxVolume);
     }
 
     toggle() {
@@ -61,7 +107,7 @@
     }
 
     startEngine(type = 'jet') {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.engineVolume <= 0.01 || !this.init()) return;
       if (this.engineNodes && this.engineType === type) return;
       this.stopEngine();
       this.engineType = type;
@@ -73,7 +119,6 @@
 
       const filter = this.ctx.createBiquadFilter();
       const noiseGain = this.ctx.createGain();
-
       const osc = this.ctx.createOscillator();
       const oscGain = this.ctx.createGain();
       let lfo = null;
@@ -98,7 +143,6 @@
         lfoGain.connect(oscGain.gain);
         lfo.start(t);
       } else {
-        // Jet or Supersonic
         filter.type = 'bandpass';
         filter.frequency.setValueAtTime(type === 'supersonic' ? 420 : 300, t);
         filter.Q.setValueAtTime(0.85, t);
@@ -111,10 +155,10 @@
 
       noise.connect(filter);
       filter.connect(noiseGain);
-      noiseGain.connect(this.master);
+      noiseGain.connect(this.engineBus);
 
       osc.connect(oscGain);
-      oscGain.connect(this.master);
+      oscGain.connect(this.engineBus);
 
       noise.start(t);
       osc.start(t);
@@ -150,9 +194,8 @@
       this.engineNodes = null;
     }
 
-    // Crisp mechanical cockpit button click
     playClick() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const t = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -162,32 +205,18 @@
       gain.gain.setValueAtTime(0.12, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
       osc.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.sfxBus);
       osc.start(t);
       osc.stop(t + 0.04);
     }
 
-    // Radar lock ping
     playRadarLock() {
-      if (!this.enabled || !this.init()) return;
-      const t = this.ctx.currentTime;
-      [920, 1380].forEach((freq, i) => {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t + i * 0.06);
-        gain.gain.setValueAtTime(0.08, t + i * 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.07);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(t + i * 0.06);
-        osc.stop(t + i * 0.06 + 0.08);
-      });
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
+      this._playNotes([920, 1380], 0.06, 0.07, 'sine', 0.08);
     }
 
-    // Missile whoosh
     playMissile() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const t = this.ctx.currentTime;
       const src = this.ctx.createBufferSource();
       src.buffer = this.noiseBuffer;
@@ -204,16 +233,14 @@
 
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.sfxBus);
       src.start(t);
       src.stop(t + 0.32);
     }
 
-    // Explosion boom
     playExplosion() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const t = this.ctx.currentTime;
-
       const src = this.ctx.createBufferSource();
       src.buffer = this.noiseBuffer;
       const filter = this.ctx.createBiquadFilter();
@@ -227,11 +254,10 @@
 
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.sfxBus);
       src.start(t);
       src.stop(t + 0.52);
 
-      // Sub boom
       const sub = this.ctx.createOscillator();
       const subG = this.ctx.createGain();
       sub.type = 'sine';
@@ -240,53 +266,76 @@
       subG.gain.setValueAtTime(0.28, t);
       subG.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
       sub.connect(subG);
-      subG.connect(this.master);
+      subG.connect(this.sfxBus);
       sub.start(t);
       sub.stop(t + 0.4);
     }
 
-    // Waypoint clear chime
+    playThunder() {
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
+      const now = performance.now();
+      if (now - this.lastThunderTime < 2800) return;
+      this.lastThunderTime = now;
+
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(260, t);
+      filter.frequency.exponentialRampToValueAtTime(55, t + 0.9);
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.45, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.sfxBus);
+      src.start(t);
+      src.stop(t + 1.0);
+    }
+
     playWaypoint() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([523.25, 783.99], 0.08, 0.14, 'triangle', 0.12);
     }
 
-    // Fuel canister pickup
     playFuelPickup() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([493.88, 659.25, 987.77], 0.06, 0.11, 'sine', 0.12);
     }
 
-    // Depot full refuel
     playRefuelComplete() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([523.25, 659.25, 783.99, 1046.5], 0.07, 0.18, 'triangle', 0.13);
     }
 
-    // Low fuel avionic alarm (throttled)
     playLowFuelAlarm() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const now = performance.now();
       if (now - this.lastAlarmTime < 2400) return;
       this.lastAlarmTime = now;
       this._playNotes([880, 880], 0.14, 0.09, 'sine', 0.11);
     }
 
-    // Correct answer chord
     playCorrect() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([523.25, 659.25, 783.99], 0.075, 0.18, 'triangle', 0.13);
     }
 
-    // Wrong answer gentle warning
     playWrong() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([311.13, 233.08], 0.13, 0.18, 'triangle', 0.12);
     }
 
-    // Out of fuel engine failure
+    playBadgeUnlock() {
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
+      this._playNotes([587.33, 739.99, 880, 1174.66], 0.08, 0.22, 'triangle', 0.14);
+    }
+
     playEngineFail() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this.stopEngine();
       const t = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
@@ -301,14 +350,13 @@
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.78);
       osc.connect(lp);
       lp.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.sfxBus);
       osc.start(t);
       osc.stop(t + 0.8);
     }
 
-    // Safe landing / victory fanfare
     playLandingVictory() {
-      if (!this.enabled || !this.init()) return;
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       this._playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.09, 0.24, 'triangle', 0.14);
     }
 
@@ -323,7 +371,7 @@
         gain.gain.setValueAtTime(vol, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
         osc.connect(gain);
-        gain.connect(this.master);
+        gain.connect(this.sfxBus);
         osc.start(start);
         osc.stop(start + dur + 0.02);
       });
@@ -332,7 +380,6 @@
 
   window.flightAudio = new FlightAudio();
 
-  // iOS Safari unlock on first interaction
   const unlock = () => {
     if (window.flightAudio.enabled) window.flightAudio.init();
     window.removeEventListener('pointerdown', unlock);

@@ -1,5 +1,148 @@
 window.FLIGHT_DATA = {
   "credit": "Hazırlayan: Yıldıray Hoca — Yıldıray Hoca'nın Matematik Stüdyosu",
+  "ranks": [
+    {
+      "id": "ogrenci",
+      "name": "Öğrenci Pilot",
+      "minPts": 0,
+      "icon": "🪖"
+    },
+    {
+      "id": "yardimci",
+      "name": "Yardımcı Pilot",
+      "minPts": 1500,
+      "icon": "✈️"
+    },
+    {
+      "id": "kidemli",
+      "name": "Kıdemli Pilot",
+      "minPts": 4000,
+      "icon": "🎖️"
+    },
+    {
+      "id": "kaptan",
+      "name": "Kaptan Pilot",
+      "minPts": 8000,
+      "icon": "👨‍✈️"
+    },
+    {
+      "id": "komutan",
+      "name": "Filo Komutanı",
+      "minPts": 14000,
+      "icon": "👑"
+    }
+  ],
+  "badges": [
+    {
+      "id": "first_landing",
+      "name": "İlk Güvenli İniş",
+      "desc": "İlk uçuşunu varış pistine inerek tamamla.",
+      "icon": "🛬"
+    },
+    {
+      "id": "fuel_master",
+      "name": "Yakıt Ustası",
+      "desc": "Yakıt bitirmeden toplam 3 uçuş tamamla.",
+      "icon": "⛽"
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Keskin Nişancı",
+      "desc": "Toplam 10 radar hedefini imha et.",
+      "icon": "🎯"
+    },
+    {
+      "id": "perfect_landing",
+      "name": "Kusursuz İniş",
+      "desc": "Gazı %50 altına çekip hizalı kusursuz iniş yap.",
+      "icon": "🌟"
+    },
+    {
+      "id": "night_hawk",
+      "name": "Gece Şahini",
+      "desc": "Gece uçuşu modunda güvenli iniş yap.",
+      "icon": "🌙"
+    },
+    {
+      "id": "storm_hunter",
+      "name": "Fırtına Avcısı",
+      "desc": "Türbülans kurtarma sorusunu doğru çözerek fırtınadan çık.",
+      "icon": "⚡"
+    },
+    {
+      "id": "math_genius",
+      "name": "Matematik Dehası",
+      "desc": "En az 20 soru çöz ve %85 üzeri başarı yakala.",
+      "icon": "🧠"
+    },
+    {
+      "id": "captain_exam",
+      "name": "Yazılı Kaptanı",
+      "desc": "İpuçsuz Final Kaptanlık Yazılı Provasını tamamla.",
+      "icon": "🎓"
+    }
+  ],
+  "liveries": [
+    {
+      "id": "default",
+      "name": "Standart Filo",
+      "unlockPts": 0,
+      "primary": null,
+      "secondary": null,
+      "accent": null,
+      "swatch": "linear-gradient(135deg,#38bdf8,#10b981)"
+    },
+    {
+      "id": "gold",
+      "name": "Altın Kartal",
+      "unlockPts": 1000,
+      "primary": "#f59e0b",
+      "secondary": "#b45309",
+      "accent": "#fef3c7",
+      "swatch": "linear-gradient(135deg,#f59e0b,#fef08a)"
+    },
+    {
+      "id": "stealth",
+      "name": "Gece Hayaleti",
+      "unlockPts": 2200,
+      "primary": "#64748b",
+      "secondary": "#1e293b",
+      "accent": "#38bdf8",
+      "swatch": "linear-gradient(135deg,#334155,#38bdf8)"
+    },
+    {
+      "id": "crimson",
+      "name": "Kızıl Şafak",
+      "unlockPts": 3500,
+      "primary": "#e11d48",
+      "secondary": "#881337",
+      "accent": "#fde047",
+      "swatch": "linear-gradient(135deg,#e11d48,#fbbf24)"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "extra_tank",
+      "name": "Ek Yakıt Tankı",
+      "desc": "Maksimum yakıt kapasitesini %120’ye çıkarır.",
+      "cost": 600,
+      "icon": "🛢️"
+    },
+    {
+      "id": "long_radar",
+      "name": "Gelişmiş Radar",
+      "desc": "Hedef kilitlenme menzilini +%35 artırır.",
+      "cost": 800,
+      "icon": "📡"
+    },
+    {
+      "id": "twin_missile",
+      "name": "Çift Güdümlü Füze",
+      "desc": "Aynı anda 2 füze ateşler ve hedef takibini hızlandırır.",
+      "cost": 1000,
+      "icon": "🚀"
+    }
+  ],
   "aircrafts": [
     {
       "id": "kartal",
@@ -10,14 +153,16 @@ window.FLIGHT_DATA = {
       "colorPrimary": "#38bdf8",
       "colorSecondary": "#0284c7",
       "colorAccent": "#f8fafc",
-      "speed": 3.4,
-      "fuelBurn": 0.028,
-      "handling": 0.085,
-      "lockRange": 230,
-      "pickupRadius": 46,
+      "speed": 3.45,
+      "fuelBurn": 0.026,
+      "handling": 0.088,
+      "lockRange": 235,
+      "pickupRadius": 48,
+      "unlockPts": 0,
+      "unlockBadges": 0,
       "stats": {
         "Hız": 80,
-        "Yakıt": 75,
+        "Yakıt": 76,
         "Manevra": 88,
         "Radar": 82
       },
@@ -28,20 +173,22 @@ window.FLIGHT_DATA = {
       "name": "Anadolu-C130 Kargo",
       "role": "Uzun Menzilli Pervaneli",
       "engineType": "prop",
-      "desc": "Çift pervaneli ağır gövde. Çok yavaş yakıt yakar; uzun rotalar ve ikmal görevleri için biçilmiş kaftan.",
+      "desc": "Çift pervaneli ağır gövde. Çok yavaş yakıt yakar; uzun rotalar ve fırtınalı ikmal uçuşları için harika.",
       "colorPrimary": "#34d399",
       "colorSecondary": "#059669",
       "colorAccent": "#fbbf24",
-      "speed": 2.75,
-      "fuelBurn": 0.017,
-      "handling": 0.068,
-      "lockRange": 210,
-      "pickupRadius": 58,
+      "speed": 2.8,
+      "fuelBurn": 0.016,
+      "handling": 0.072,
+      "lockRange": 215,
+      "pickupRadius": 60,
+      "unlockPts": 0,
+      "unlockBadges": 0,
       "stats": {
-        "Hız": 62,
+        "Hız": 64,
         "Yakıt": 98,
-        "Manevra": 70,
-        "Radar": 76
+        "Manevra": 72,
+        "Radar": 78
       },
       "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"34\" width=\"100\" height=\"14\" rx=\"5\" fill=\"#34d399\" stroke=\"#d1fae5\" stroke-width=\"2\"/><path d=\"M52 12 Q60 4 68 12 L70 72 L86 80 L84 86 L60 80 L36 86 L34 80 L50 72 Z\" fill=\"#10b981\" stroke=\"#ecfdf5\" stroke-width=\"2\"/><rect x=\"30\" y=\"29\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"82\" y=\"29\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#f59e0b\"/><ellipse cx=\"60\" cy=\"22\" rx=\"6\" ry=\"7\" fill=\"#064e3b\"/></svg>"
     },
@@ -54,16 +201,18 @@ window.FLIGHT_DATA = {
       "colorPrimary": "#2dd4bf",
       "colorSecondary": "#0f766e",
       "colorAccent": "#fbbf24",
-      "speed": 4.05,
-      "fuelBurn": 0.036,
+      "speed": 4.1,
+      "fuelBurn": 0.034,
       "handling": 0.095,
-      "lockRange": 295,
-      "pickupRadius": 44,
+      "lockRange": 300,
+      "pickupRadius": 46,
+      "unlockPts": 0,
+      "unlockBadges": 0,
       "stats": {
         "Hız": 98,
-        "Yakıt": 62,
+        "Yakıt": 64,
         "Manevra": 95,
-        "Radar": 98
+        "Radar": 96
       },
       "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 5 L72 34 L112 68 L104 74 L68 62 L65 82 L75 87 L60 83 L45 87 L55 82 L52 62 L16 74 L8 68 L48 34 Z\" fill=\"#14b8a6\" stroke=\"#99f6e4\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"32\" rx=\"4.5\" ry=\"12\" fill=\"#0f172a\" stroke=\"#5eead4\" stroke-width=\"1.5\"/></svg>"
     },
@@ -76,18 +225,44 @@ window.FLIGHT_DATA = {
       "colorPrimary": "#fb7185",
       "colorSecondary": "#be123c",
       "colorAccent": "#fef08a",
-      "speed": 3.15,
-      "fuelBurn": 0.023,
-      "handling": 0.082,
-      "lockRange": 245,
-      "pickupRadius": 72,
+      "speed": 3.2,
+      "fuelBurn": 0.022,
+      "handling": 0.084,
+      "lockRange": 250,
+      "pickupRadius": 74,
+      "unlockPts": 0,
+      "unlockBadges": 0,
       "stats": {
-        "Hız": 74,
+        "Hız": 75,
         "Yakıt": 86,
         "Manevra": 84,
         "Radar": 90
       },
       "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 10 L68 28 L108 42 L106 50 L68 46 L66 72 L84 80 L82 86 L60 80 L38 86 L36 80 L54 72 L52 46 L14 50 L12 42 L52 28 Z\" fill=\"#f43f5e\" stroke=\"#ffe4e6\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"28\" rx=\"5\" ry=\"9\" fill=\"#881337\" stroke=\"#fda4af\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "kaan",
+      "name": "KAAN-5X Hayalet Jet",
+      "role": "ÖZEL 5. NESİL JET",
+      "engineType": "supersonic",
+      "desc": "2.500 Kariyer Puanı veya 3 Rozet ile açılır! Üstün hız, düşük yakıt tüketimi ve dev radar menzili.",
+      "colorPrimary": "#f59e0b",
+      "colorSecondary": "#b45309",
+      "colorAccent": "#fef3c7",
+      "speed": 4.25,
+      "fuelBurn": 0.02,
+      "handling": 0.102,
+      "lockRange": 330,
+      "pickupRadius": 66,
+      "unlockPts": 2500,
+      "unlockBadges": 3,
+      "stats": {
+        "Hız": 100,
+        "Yakıt": 92,
+        "Manevra": 98,
+        "Radar": 100
+      },
+      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 4 L72 24 L114 48 L110 60 L72 56 L70 72 L88 84 L82 88 L66 78 L60 84 L54 78 L38 88 L32 84 L50 72 L48 56 L10 60 L6 48 L48 24 Z\" fill=\"#f59e0b\" stroke=\"#fef3c7\" stroke-width=\"2\"/><polygon points=\"60,18 66,36 60,44 54,36\" fill=\"#0f172a\" stroke=\"#fde68a\" stroke-width=\"1.4\"/></svg>"
     }
   ],
   "maps": [
@@ -291,45 +466,85 @@ window.FLIGHT_DATA = {
       "id": "yazili",
       "name": "Büyük 2. Yazılı Simülasyonu",
       "badge": "ÖNERİLEN",
-      "desc": "7 kazanımın tamamını kapsar! Rota kapıları, hedefler ve yakıt depolarıyla eksiksiz yazılı provası.",
+      "desc": "Seçili kazanımlardan yeni nesil + etkileşimli sorularla dengeli ve tam kapsamlı uçuş.",
       "startFuel": 85,
       "waypoints": 3,
       "targets": 5,
       "depots": 2,
-      "canisters": 5
+      "canisters": 5,
+      "noHints": false,
+      "weakFocus": false,
+      "examMode": false
     },
     {
       "id": "hedef",
       "name": "Hedef İmha Operasyonu",
       "badge": "AKSİYON",
-      "desc": "Hava sahasındaki radar hedeflerine kilitlen, füze ile vur ve her isabette kazanım sorusu çöz!",
+      "desc": "6 hareketli radar hedefine kilitlen, füze ile vur ve her isabette yazılı sorusu çöz!",
       "startFuel": 95,
       "waypoints": 2,
       "targets": 6,
       "depots": 2,
-      "canisters": 4
+      "canisters": 4,
+      "noHints": false,
+      "weakFocus": false,
+      "examMode": false
     },
     {
       "id": "ikmal",
       "name": "Kritik Yakıt & İkmal Hattı",
       "badge": "STRATEJİ",
-      "desc": "Uçak %45 yakıtla kalkar! Havadaki bidonları topla, yakıt depolarında soru çözerek depoyu doldur.",
+      "desc": "%45 yakıtla kalkış! Rüzgârı arkana al, bidon topla, yakıt depolarında soru çözerek dolum yap.",
       "startFuel": 45,
       "waypoints": 3,
       "targets": 3,
       "depots": 3,
-      "canisters": 7
+      "canisters": 7,
+      "noHints": false,
+      "weakFocus": false,
+      "examMode": false
     },
     {
       "id": "rota",
       "name": "Rota Takibi & Keşif",
       "badge": "NAVİGASYON",
-      "desc": "Kalkıştan varışa tüm rota kapılarından sapmadan geç, yakıtı koru ve varış pistine kusursuz in.",
+      "desc": "5 rota kapısından sapmadan geç, yakıtı koru ve varış pistine kusursuz iniş yap.",
       "startFuel": 100,
       "waypoints": 5,
       "targets": 2,
       "depots": 2,
-      "canisters": 4
+      "canisters": 4,
+      "noHints": false,
+      "weakFocus": false,
+      "examMode": false
+    },
+    {
+      "id": "zayif",
+      "name": "Zayıf Kazanım Operasyonu",
+      "badge": "AKILLI TEKRAR",
+      "desc": "Arşivde en çok yanlış yaptığın veya eksik kalan kazanımları otomatik öne çıkarır!",
+      "startFuel": 90,
+      "waypoints": 3,
+      "targets": 5,
+      "depots": 2,
+      "canisters": 5,
+      "noHints": false,
+      "weakFocus": true,
+      "examMode": false
+    },
+    {
+      "id": "final",
+      "name": "Final Kaptanlık Yazılı Provası",
+      "badge": "SERTİFİKALI",
+      "desc": "7 kazanımdan 1’er İPUÇSUZ yazılı sorusu! Bitirince PNG Pilot Lisansı / Başarı Belgesi kazan!",
+      "startFuel": 95,
+      "waypoints": 3,
+      "targets": 7,
+      "depots": 2,
+      "canisters": 5,
+      "noHints": true,
+      "weakFocus": false,
+      "examMode": true
     }
   ],
   "units": [
@@ -337,95 +552,149 @@ window.FLIGHT_DATA = {
       "id": "alan",
       "code": "KAZANIM 1",
       "shortTitle": "Dikdörtgenin Alanı",
-      "title": "Dikdörtgenin Alanı (Birim Karelerden Alana)",
+      "title": "Dikdörtgenin Alanı (Birim Karelerden Yeni Nesil Alan Problemlerine)",
       "outcome": "Birim karelerden yola çıkarak dikdörtgenin alanını bulma",
       "accent": "#0284c7",
       "summary": [
-        "Bir şeklin düzlemde kapladığı yüzey büyüklüğüne alan denir. Dikdörtgenin alanını bulmak için içini boşluk kalmadan ve üst üste binmeden kaplayan 1×1’lik birim kareleri sayarız.",
-        "Her satırda eşit sayıda birim kare bulunduğu için, tek tek saymak yerine satır sayısı ile sütun sayısını çarparız. Bu da dikdörtgenin kısa kenarı ile uzun kenarının çarpımına eşittir.",
-        "Alanı ifade ederken uzunluk biriminin karesi kullanılır: birimkare (br²), santimetrekare (cm²) veya metrekare (m²)."
+        "Bir dikdörtgenin düzlemde kapladığı yüzey büyüklüğüne alan denir. Alanı bulmak için dikdörtgenin içini boşluksuz ve taşmasız kaplayan 1×1’lik birim karelerin sayısını hesaplarız.",
+        "Her satırda eşit sayıda birim kare bulunduğu için tek tek saymak yerine satır sayısı ile sütun sayısını çarparız. Bu nedenle dikdörtgenin alanı kısa kenar ile uzun kenarının çarpımına eşittir.",
+        "Bileşik (kesilmiş veya eklenmiş) şekillerde büyük dikdörtgenin alanından çıkarılan kısmın alanı çıkarılır ya da şekil iki küçük dikdörtgene bölünerek alanlar toplanır."
       ],
-      "formula": "Dikdörtgenin Alanı = Kısa Kenar × Uzun Kenar  →  A = a × b",
+      "formula": "Dikdörtgenin Alanı = Kısa Kenar × Uzun Kenar  →  A = a × b   (Birim: br², cm², m²)",
       "rules": [
-        "Bir dikdörtgenin içine sığan toplam birim kare sayısı, o dikdörtgenin alanını verir.",
-        "Satır sayısı (a) ve sütun sayısı (b) ise toplam birim kare sayısı a × b olur.",
-        "Kare, tüm kenarları eşit özel bir dikdörtgendir; alanı a × a şeklinde hesaplanır.",
-        "Alanı ve bir kenarı verilen dikdörtgenin diğer kenarını bulmak için alan verilen kenara bölünür: b = Alan ÷ a."
+        "Bir dikdörtgenin içine sığan toplam 1×1 birim kare sayısı = Satır sayısı × Sütun sayısı.",
+        "Alanı ve bir kenarı verilen dikdörtgenin diğer kenarı: Bilinmeyen Kenar = Alan ÷ Bilinen Kenar.",
+        "Kare, tüm kenarları eşit özel bir dikdörtgendir: Karenin Alanı = a × a.",
+        "Eş fayans / karo döşeme sorularında: Gerekli Fayans Sayısı = Büyük Zemin Alanı ÷ 1 Fayansın Alanı."
       ],
       "notes": [
-        "Çevre ile alanı sakın karıştırma! Çevre dış sınırın uzunluğu (toplama), alan ise iç bölgenin tamamıdır (çarpma).",
-        "Birimlere dikkat et: Bir kenar metre, diğer kenar santimetre verildiyse önce aynı birime çevir."
+        "Yeni nesil sorularda dikdörtgenin ortası lekeli veya kapalı verilebilir! Dış kenarlardaki satır ve sütun karelerini sayarak toplam alanı kolayca bulabilirsin.",
+        "Birim dönüşümüne dikkat: 1 m = 100 cm. Kenarlar farklı birimlerle verildiyse çarpmadan önce aynı birime çevir."
       ],
       "workedExample": {
-        "problem": "Kısa kenarı 6 birim, uzun kenarı 9 birim olan dikdörtgen şeklindeki bir pistin alanı kaç birimkaredir?",
+        "problem": "Kısa kenarı 12 m, uzun kenarı 20 m olan dikdörtgen şeklindeki bir uçak hangarının köşesinden kenarları 4 m ve 6 m olan dikdörtgen bir depo bölümü ayrılıyor. Kalan alan kaç m² dir?",
         "steps": [
-          "Dikdörtgenin 6 satırı ve her satırda 9 birim karesi vardır.",
-          "Alan = Kısa Kenar × Uzun Kenar = 6 × 9",
-          "6 × 9 = 54 birimkare bulunur."
+          "Tüm hangarın alanı = 12 × 20 = 240 m².",
+          "Ayrılan depo bölümünün alanı = 4 × 6 = 24 m².",
+          "Kalan alan = 240 − 24 = 216 m² bulunur."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 250 178\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"250\" height=\"178\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"22\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"22\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"106\" y=\"22\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"22\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"166\" y=\"22\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"196\" y=\"22\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"52\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"52\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"106\" y=\"52\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"52\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"166\" y=\"52\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"196\" y=\"52\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"82\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"82\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"106\" y=\"82\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"82\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"166\" y=\"82\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"196\" y=\"82\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"112\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"112\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"106\" y=\"112\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"112\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"166\" y=\"112\" width=\"30\" height=\"30\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"196\" y=\"112\" width=\"30\" height=\"30\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"22\" width=\"180\" height=\"120\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><text x=\"136.0\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">6 birim</text><text x=\"38\" y=\"86.0\" text-anchor=\"end\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">4 br</text><text x=\"125.0\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">4 × 6 = 24 birimkare</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 244 170\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"244\" height=\"170\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"48\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"76\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"104\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"160\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"76\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"104\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"160\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"76\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"104\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"160\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"106\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"76\" y=\"106\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"104\" y=\"106\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"106\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"160\" y=\"106\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"106\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"22\" width=\"168\" height=\"112\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><text x=\"132.0\" y=\"16\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369a1\">6 birim</text><text x=\"40\" y=\"82.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369a1\">4 br</text><text x=\"122.0\" y=\"162\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">4 satır × 6 sütun = 24 birimkare</text></svg>",
       "questions": [
         {
-          "prompt": "Şekildeki birim karelerle kaplanmış dikdörtgenin alanı kaç birimkaredir?",
-          "svg": "<svg viewBox=\"0 0 266 142\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"266\" height=\"142\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"158\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"186\" y=\"22\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"214\" y=\"22\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"158\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"186\" y=\"50\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"214\" y=\"50\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"158\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"186\" y=\"78\" width=\"28\" height=\"28\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"214\" y=\"78\" width=\"28\" height=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"22\" width=\"196\" height=\"84\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><text x=\"144.0\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">7 birim</text><text x=\"38\" y=\"68.0\" text-anchor=\"end\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">3 br</text><text x=\"133.0\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">Her kare 1 birimkare</text></svg>",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Birim karelerle kaplı bir hangar zemininin orta kısmı branda ile örtülmüştür. Kenarlardaki birim karelere göre zeminin TAMAMININ alanı kaç birimkaredir?",
+          "svg": "<svg viewBox=\"0 0 276 183\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"276\" height=\"183\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"48\" y=\"22\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"73\" y=\"22\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"98\" y=\"22\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"123\" y=\"22\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"148\" y=\"22\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"173\" y=\"22\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"198\" y=\"22\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"223\" y=\"22\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"47\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"73\" y=\"47\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"98\" y=\"47\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"123\" y=\"47\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"148\" y=\"47\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"173\" y=\"47\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"198\" y=\"47\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"223\" y=\"47\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"72\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"73\" y=\"72\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"98\" y=\"72\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"123\" y=\"72\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"148\" y=\"72\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"173\" y=\"72\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"198\" y=\"72\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"223\" y=\"72\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"97\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"73\" y=\"97\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"98\" y=\"97\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"123\" y=\"97\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"148\" y=\"97\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"173\" y=\"97\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"198\" y=\"97\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"223\" y=\"97\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"122\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"73\" y=\"122\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"98\" y=\"122\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"123\" y=\"122\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"148\" y=\"122\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"173\" y=\"122\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"198\" y=\"122\" width=\"25\" height=\"25\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"223\" y=\"122\" width=\"25\" height=\"25\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.3\"/><rect x=\"48\" y=\"22\" width=\"200\" height=\"125\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><rect x=\"96\" y=\"45\" width=\"104\" height=\"79\" rx=\"12\" fill=\"#334155\" opacity=\"0.92\"/><text x=\"148.0\" y=\"88.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#f8fafc\">KAPALI BÖLGE</text><text x=\"148.0\" y=\"16\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369a1\">8 birim</text><text x=\"40\" y=\"88.5\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369a1\">5 br</text><text x=\"138.0\" y=\"175\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Branda altındaki kareler de dikdörtgene dâhildir</text></svg>",
           "options": [
-            "10 br²",
-            "20 br²",
-            "21 br²",
-            "24 br²"
+            "26 br²",
+            "28 br²",
+            "40 br²",
+            "48 br²"
           ],
           "answer": 2,
-          "hint": "Satır sayısı ile sütun sayısını çarp.",
-          "explanation": "Dikdörtgende 3 satır ve 7 sütun vardır. Alan = 3 × 7 = 21 birimkaredir."
+          "hint": "Brandanın altını tek tek saymana gerek yok; toplam satır sayısı ile toplam sütun sayısını çarp!",
+          "explanation": "Zemin 5 satır ve 8 sütundan oluşur. Tamamının alanı = 5 × 8 = 40 birimkaredir."
         },
         {
-          "prompt": "Kısa kenarı 8 cm, uzun kenarı 14 cm olan bir dikdörtgenin alanı kaç cm² dir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Kenar uzunlukları 12 m ve 18 m olan dikdörtgen biçimindeki apronun köşesinden, kenarları 4 m ve 6 m olan dikdörtgen bir alan bakım çadırı için ayrılıyor. Kalan boyalı apron alanı kaç m² dir?",
+          "svg": "<svg viewBox=\"0 0 340 175\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"175\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"55\" y=\"28\" width=\"210\" height=\"112\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><rect x=\"195\" y=\"28\" width=\"70\" height=\"56\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/><text x=\"230\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#b91c1c\">Kesilen</text><text x=\"230\" y=\"74\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b91c1c\">4×6</text><text x=\"160\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">18 m</text><text x=\"45\" y=\"88\" text-anchor=\"end\" font-size=\"13\" font-weight=\"800\" fill=\"#0369a1\">12 m</text><text x=\"125\" y=\"100\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0c4a6e\">Boyalı Alan = ?</text><text x=\"170\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Büyük alandan kesilen alanı çıkar</text></svg>",
           "options": [
-            "44 cm²",
-            "96 cm²",
-            "112 cm²",
-            "122 cm²"
-          ],
-          "answer": 2,
-          "hint": "Alan = 8 × 14 işlemini yap.",
-          "explanation": "8 × 10 = 80 ve 8 × 4 = 32; 80 + 32 = 112 cm² bulunur."
-        },
-        {
-          "prompt": "Alanı 72 cm² olan bir dikdörtgenin uzun kenarı 9 cm olduğuna göre kısa kenarı kaç cm’dir?",
-          "options": [
-            "6 cm",
-            "7 cm",
-            "8 cm",
-            "9 cm"
-          ],
-          "answer": 2,
-          "hint": "Hangi sayıyı 9 ile çarparsan 72 eder?",
-          "explanation": "Diğer kenar = Alan ÷ Bilinen kenar = 72 ÷ 9 = 8 cm’dir."
-        },
-        {
-          "prompt": "Bir dikdörtgenin içi 1 birimkarelik 5 satır ve her satırda 11 kare ile tamamen doldurulmuştur. Bu dikdörtgenin alanı kaç birimkaredir?",
-          "options": [
-            "32 br²",
-            "55 br²",
-            "60 br²",
-            "65 br²"
+            "182 m²",
+            "192 m²",
+            "216 m²",
+            "240 m²"
           ],
           "answer": 1,
-          "hint": "5 satırın her birinde 11 kare var.",
-          "explanation": "5 × 11 = 55 birimkare."
+          "hint": "Önce 12 × 18 işlemini yap, sonra 4 × 6 sonucunu çıkar.",
+          "explanation": "Tüm apron = 12 × 18 = 216 m². Bakım çadırı = 4 × 6 = 24 m². Kalan = 216 − 24 = 192 m²."
         },
         {
-          "prompt": "Bir kenarı 7 m olan kare şeklindeki bir helikopter pistinin alanı kaç m² dir?",
+          "type": "grid-draw",
+          "level": "Etkileşimli",
+          "prompt": "PİST ÇİZİM GÖREVİ: Birim kareli alanda alanı 18 birimkare ve uzun kenarı 6 birim olan dikdörtgen pisti oluştur!",
+          "targetArea": 18,
+          "targetPerimeter": 18,
+          "exactDims": [
+            3,
+            6
+          ],
+          "maxRows": 6,
+          "maxCols": 8,
+          "hint": "Uzun kenar 6 birim ise 6 × ? = 18 olur? Kısa kenarı bul ve ızgarada seç!",
+          "explanation": "18 ÷ 6 = 3 birim kısa kenardır. 3×6 (veya 6×3) dikdörtgenin alanı 18 birimkaredir."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Alanı 96 cm² olan dikdörtgen biçimindeki bir uçuş kartının kısa kenarı 8 cm’dir. Bu kartın ÇEVRE uzunluğu kaç cm’dir?",
           "options": [
-            "28 m²",
-            "42 m²",
-            "49 m²",
-            "56 m²"
+            "20 cm",
+            "36 cm",
+            "40 cm",
+            "44 cm"
           ],
           "answer": 2,
-          "hint": "Karede tüm kenarlar eşittir: 7 × 7.",
-          "explanation": "Kare özel bir dikdörtgendir. Alan = 7 × 7 = 49 m² bulunur."
+          "hint": "Önce uzun kenarı (96 ÷ 8) bul, sonra çevreyi 2 × (kısa + uzun) ile hesapla.",
+          "explanation": "Uzun kenar = 96 ÷ 8 = 12 cm. Çevre = 2 × (8 + 12) = 2 × 20 = 40 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Kenar uzunlukları 15 m ve 8 m olan dikdörtgen şeklindeki bir bekleme salonunun zemini, her birinin alanı 4 m² olan kare halılarla hiç boşluk kalmadan kaplanacaktır. En az kaç halı gerekir?",
+          "options": [
+            "24",
+            "28",
+            "30",
+            "32"
+          ],
+          "answer": 2,
+          "hint": "Salonun toplam alanını bulup bir halının alanına (4 m²) böl.",
+          "explanation": "Salon alanı = 15 × 8 = 120 m². Gerekli halı = 120 ÷ 4 = 30 adet."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Bir kenarı 12 cm olan bir kare ile kısa kenarı 9 cm olan bir dikdörtgenin ALANLARI birbirine eşittir. Buna göre dikdörtgenin uzun kenarı kaç cm’dir?",
+          "options": [
+            "14 cm",
+            "15 cm",
+            "16 cm",
+            "18 cm"
+          ],
+          "answer": 2,
+          "hint": "Önce karenin alanını (12 × 12 = 144) bul, sonra 9’a böl!",
+          "explanation": "Karenin alanı = 12 × 12 = 144 cm². Dikdörtgenin uzun kenarı = 144 ÷ 9 = 16 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Kısa kenarı 7 cm, uzun kenarı 14 cm olan bir dikdörtgen tam ortasından kesilerek iki eş KARE elde ediliyor. Bu karelerden birinin alanı kaç cm² dir?",
+          "options": [
+            "28 cm²",
+            "49 cm²",
+            "56 cm²",
+            "98 cm²"
+          ],
+          "answer": 1,
+          "hint": "14 cm’lik kenar ikiye bölününce 7×7’lik iki kare oluşur.",
+          "explanation": "Her bir karenin kenarı 7 cm olur. Alanı = 7 × 7 = 49 cm² (veya 7×14=98; 98÷2=49)."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Birim karelerden oluşan bir dikdörtgenin çevresi 26 birim ve kısa kenarı 5 birimdir. Bu dikdörtgenin içine kaç tane 1×1’lik birim kare sığar?",
+          "options": [
+            "35",
+            "40",
+            "45",
+            "65"
+          ],
+          "answer": 1,
+          "hint": "Önce yarı çevreyi (26 ÷ 2 = 13) bul, 5’i çıkarıp uzun kenarı bul, sonra alanı hesapla!",
+          "explanation": "Kısa + Uzun = 26 ÷ 2 = 13 birim. Uzun kenar = 13 − 5 = 8 birim. Alan = 5 × 8 = 40 birimkare."
         }
       ]
     },
@@ -433,96 +702,148 @@ window.FLIGHT_DATA = {
       "id": "cevre",
       "code": "KAZANIM 2",
       "shortTitle": "Dikdörtgenin Çevresi",
-      "title": "Çevresi Verilen Dikdörtgenin Kenar Uzunlukları",
+      "title": "Çevresi Verilen Dikdörtgenin Doğal Sayı Kenar Uzunluklarını Yorumlama",
       "outcome": "Çevresi verilen dikdörtgenin kenar uzunluklarını (doğal sayı) yorumlama",
       "accent": "#d97706",
       "summary": [
-        "Dikdörtgenin karşılıklı kenar uzunlukları birbirine eşittir. Bu yüzden çevre uzunluğu 2 kısa kenar ile 2 uzun kenarın toplamına eşittir.",
-        "Çevresi verilen bir dikdörtgenin bir kısa ve bir uzun kenarının toplamını bulmak için çevreyi mutlaka 2’ye böleriz: a + b = Çevre ÷ 2.",
-        "Toplamı bu yarı çevreye eşit olan tüm doğal sayı çiftleri, o çevreye sahip olası dikdörtgenleri oluşturur. Dikkat: Çevreleri aynı olan dikdörtgenlerin alanları farklı olabilir!"
+        "Dikdörtgenin karşılıklı kenar uzunlukları birbirine eşit olduğu için çevre uzunluğu 2 kısa ve 2 uzun kenarın toplamıdır: Ç = 2 × (a + b).",
+        "Çevresi verilen bir dikdörtgenin kenar uzunluklarını yorumlarken ilk adım her zaman çevreyi 2’ye bölmektir: a + b = Çevre ÷ 2.",
+        "Aynı çevre uzunluğuna sahip fakat farklı kenarlara sahip birçok dikdörtgen çizilebilir. Kenarlar birbirine yaklaştıkça alan BÜYÜR, kenarlar birbirinden uzaklaştıkça alan KÜÇÜLÜR."
       ],
-      "formula": "Çevre = 2 × (a + b)   ⇒   a + b = Çevre ÷ 2",
+      "formula": "Ç = 2 × (a + b)   ⇒   a + b = Ç ÷ 2   |   En Büyük Alan: Kenarlar En Yakın",
       "rules": [
-        "Önce verilen çevreyi 2’ye bölerek (kısa kenar + uzun kenar) toplamını bul.",
-        "Kenar uzunlukları doğal sayı olacağından (1’den başlayarak) toplamı bu sayıyı veren çiftleri listele.",
-        "Aynı çevreye sahip dikdörtgenlerde kenarlar birbirine ne kadar yakınsa alan o kadar BÜYÜK olur.",
-        "Kenarlar birbirinden ne kadar uzaksa (örneğin 1 ile diğer kenar) alan o kadar KÜÇÜK olur."
+        "Çevresi verilen dikdörtgende 1 kısa + 1 uzun kenarın toplamı daima çevrenin yarısıdır.",
+        "Doğal sayı kenar uzunlukları 1’den başlar (0 cm uzunluğunda kenar olamaz!).",
+        "Kare de özel bir dikdörtgendir; soruda 'kenarları farklı' denmedikçe eşit kenarlı (a = b) durum da sayılır.",
+        "Aynı uzunluktaki bir tel bükülerek farklı dikdörtgenler yapıldığında çevre SABİT kalır ama alan DEĞİŞİR."
       ],
       "notes": [
-        "Kare de bir dikdörtgen olduğu için kenarları eşit (örneğin 6 cm ve 6 cm) durum soruda 'kenarları farklı' demedikçe kabul edilir.",
-        "En büyük alanı sorarsa kenarları birbirine en yakın seç; en küçük alanı sorarsa bir kenarı 1 seç!"
+        "En büyük alanı bulmak için (a + b) toplamını iki eşit ya da ardışık sayıya böl! Örn: a+b=15 ise 7 ve 8 → Alan 56.",
+        "En küçük alanı bulmak için kısa kenarı 1 seç! Örn: a+b=15 ise 1 ve 14 → Alan 14."
       ],
       "workedExample": {
-        "problem": "Çevresi 20 cm olan ve kenarları doğal sayı olan bir dikdörtgenin alanı en fazla kaç cm² olabilir?",
+        "problem": "40 m uzunluğunda bir çit ile kenarları doğal sayı olan dikdörtgen biçiminde bir bahçe çevrilecektir. Bu bahçenin alanı EN ÇOK ve EN AZ kaç m² olabilir?",
         "steps": [
-          "Önce yarı çevreyi bulalım: a + b = 20 ÷ 2 = 10 cm.",
-          "Toplamı 10 olan doğal sayı kenar çiftleri: (1, 9), (2, 8), (3, 7), (4, 6), (5, 5).",
-          "Alanları: 1×9=9, 2×8=16, 3×7=21, 4×6=24, 5×5=25 cm².",
-          "En büyük alan 5 × 5 = 25 cm² dir (Kenarları farklı deseydi 4 × 6 = 24 cm² olurdu)."
+          "Yarı çevre: a + b = 40 ÷ 2 = 20 m.",
+          "En büyük alan için kenarlar birbirine en yakın seçilir: 10 m ve 10 m → 10 × 10 = 100 m².",
+          "En küçük alan için kenarlar en uzak seçilir: 1 m ve 19 m → 1 × 19 = 19 m²."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 320 155\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"320\" height=\"155\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"65\" y=\"34\" width=\"190\" height=\"80\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"160\" y=\"25\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">a (uzun kenar)</text><text x=\"160\" y=\"132\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">a (uzun kenar)</text><text x=\"55\" y=\"79\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"265\" y=\"79\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"160\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#78350f\">a + b = Çevre ÷ 2</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 330 155\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"330\" height=\"155\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"70\" y=\"34\" width=\"190\" height=\"80\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"165\" y=\"25\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#b45309\">a (uzun kenar)</text><text x=\"165\" y=\"132\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#b45309\">a (uzun kenar)</text><text x=\"60\" y=\"79\" text-anchor=\"end\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0369a1\">b (kısa)</text><text x=\"270\" y=\"79\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0369a1\">b (kısa)</text><text x=\"165\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#78350f\">a + b = Çevre ÷ 2</text></svg>",
       "questions": [
         {
-          "prompt": "Çevresi 24 cm olan bir dikdörtgenin doğal sayı kenar uzunlukları aşağıdakilerden hangisi OLAMAZ?",
-          "svg": "<svg viewBox=\"0 0 320 155\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"320\" height=\"155\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"65\" y=\"34\" width=\"190\" height=\"80\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"160\" y=\"25\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">a</text><text x=\"160\" y=\"132\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#b45309\">a</text><text x=\"55\" y=\"79\" text-anchor=\"end\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"265\" y=\"79\" text-anchor=\"start\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"160\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#78350f\">Çevre = 24 cm</text></svg>",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir pilot, elindeki 36 cm’lik teli hiç parça artırmadan bükerek kenar uzunlukları doğal sayı olan dikdörtgen çerçeveler yapacaktır. Bu çerçevenin alanı EN ÇOK kaç cm² olabilir? (Kare dâhil)",
+          "svg": "<svg viewBox=\"0 0 330 155\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"330\" height=\"155\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"70\" y=\"34\" width=\"190\" height=\"80\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"165\" y=\"25\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#b45309\">a</text><text x=\"165\" y=\"132\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#b45309\">a</text><text x=\"60\" y=\"79\" text-anchor=\"end\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"270\" y=\"79\" text-anchor=\"start\" font-size=\"13.5\" font-weight=\"800\" fill=\"#0369a1\">b</text><text x=\"165\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#78350f\">Çevre = 36 cm</text></svg>",
           "options": [
-            "2 cm ve 10 cm",
-            "5 cm ve 7 cm",
-            "4 cm ve 8 cm",
-            "7 cm ve 6 cm"
+            "72 cm²",
+            "77 cm²",
+            "80 cm²",
+            "81 cm²"
           ],
           "answer": 3,
-          "hint": "Önce 24 ÷ 2 = 12 bul; iki kenarın toplamı 12 etmeli.",
-          "explanation": "a + b = 24 ÷ 2 = 12 olmalıdır. 7 + 6 = 13 ≠ 12 olduğu için olamaz."
+          "hint": "a + b = 36 ÷ 2 = 18. Toplamı 18 olan kenarları birbirine en yakın seç!",
+          "explanation": "a + b = 18 cm. En büyük alan için a = 9 cm ve b = 9 cm seçilir: 9 × 9 = 81 cm²."
         },
         {
-          "prompt": "Çevresi 18 cm ve kenar uzunlukları doğal sayı olan kaç farklı dikdörtgen (kare dâhil) çizilebilir?",
+          "type": "grid-draw",
+          "level": "Etkileşimli",
+          "prompt": "ROTA ÇEVRESİ GÖREVİ: Çevresi 16 birim ve alanı 15 birimkare olan dikdörtgeni birim kareli alanda oluştur!",
+          "targetArea": 15,
+          "targetPerimeter": 16,
+          "exactDims": [
+            3,
+            5
+          ],
+          "maxRows": 6,
+          "maxCols": 8,
+          "hint": "Çevre 16 ise a + b = 8 ve a × b = 15 olacak iki doğal sayı hangileri?",
+          "explanation": "a + b = 8 ve a × b = 15 → Kenarlar 3 birim ve 5 birimdir."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Çevresi 22 cm ve kenar uzunlukları doğal sayı olan kaç FARKLI dikdörtgen çizilebilir?",
           "options": [
-            "3",
             "4",
             "5",
-            "6"
+            "6",
+            "10"
           ],
           "answer": 1,
-          "hint": "a + b = 9 yapan doğal sayı çiftlerini sırala: (1,8), (2,7)...",
-          "explanation": "a + b = 18 ÷ 2 = 9. Çiftler: (1,8), (2,7), (3,6), (4,5) → Toplam 4 farklı dikdörtgen."
+          "hint": "a + b = 22 ÷ 2 = 11 yapan doğal sayı çiftlerini yaz: (1,10), (2,9)...",
+          "explanation": "a + b = 11. Çiftler: (1,10), (2,9), (3,8), (4,7), (5,6) → Toplam 5 farklı dikdörtgen."
         },
         {
-          "prompt": "Çevresi 16 cm olan, kenarları doğal sayı bir dikdörtgenin alanı EN AZ kaç cm² olabilir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Çevresi 26 m olan dikdörtgen bir oyun alanının kısa kenarı en az 4 m olmak zorundadır. Buna göre uzun kenarı doğal sayı olarak EN FAZLA kaç m olabilir?",
           "options": [
-            "7 cm²",
-            "12 cm²",
-            "15 cm²",
-            "16 cm²"
+            "8 m",
+            "9 m",
+            "10 m",
+            "12 m"
+          ],
+          "answer": 1,
+          "hint": "a + b = 26 ÷ 2 = 13. Kısa kenarı en küçük değeri olan 4 seç!",
+          "explanation": "Kısa + Uzun = 13 m. Kısa kenar en az 4 m ise uzun kenar en fazla 13 − 4 = 9 m olabilir."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Çevresi 32 cm olan bir dikdörtgenin uzun kenarı, kısa kenarının 3 katıdır. Bu dikdörtgenin ALANI kaç cm² dir?",
+          "options": [
+            "48 cm²",
+            "56 cm²",
+            "64 cm²",
+            "96 cm²"
           ],
           "answer": 0,
-          "hint": "En küçük alan için kısa kenarı 1 cm seç!",
-          "explanation": "a + b = 16 ÷ 2 = 8. En küçük alan için kenarlar 1 cm ve 7 cm seçilir: 1 × 7 = 7 cm²."
+          "hint": "a + b = 16. Biri 1 kat, diğeri 3 kat → Toplam 4 kat = 16!",
+          "explanation": "a + b = 32 ÷ 2 = 16 cm. 1 kat + 3 kat = 4 kat = 16 → Kısa kenar = 4 cm, Uzun kenar = 12 cm. Alan = 4 × 12 = 48 cm²."
         },
         {
-          "prompt": "Çevresi 28 cm olan bir dikdörtgenin uzun kenarı kısa kenarından 4 cm fazladır. Kısa kenarı kaç cm’dir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Çevresi 20 cm olan, kenarları doğal sayı bir dikdörtgenin alabileceği EN BÜYÜK alan ile EN KÜÇÜK alan arasındaki fark kaç cm² dir? (Kare dâhil)",
           "options": [
-            "4 cm",
-            "5 cm",
-            "6 cm",
-            "9 cm"
+            "15 cm²",
+            "16 cm²",
+            "18 cm²",
+            "21 cm²"
           ],
           "answer": 1,
-          "hint": "a + b = 14 ve a − b = 4 olacak sayıları bul.",
-          "explanation": "a + b = 28 ÷ 2 = 14. (14 − 4) ÷ 2 = 5 cm kısa kenar, 9 cm uzun kenar olur. (5+9=14)."
+          "hint": "a + b = 10. En büyük (5×5=25) ile en küçük (1×9=9) alanların farkını bul.",
+          "explanation": "a + b = 10. En büyük alan = 5 × 5 = 25 cm², En küçük alan = 1 × 9 = 9 cm². Fark = 25 − 9 = 16 cm²."
         },
         {
-          "prompt": "Çevresi 30 m olan, kenar uzunlukları birbirinden farklı doğal sayılar olan dikdörtgenin alanı EN ÇOK kaç m² olabilir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Çevresi 28 cm olan bir dikdörtgenin uzun kenarı 2 cm kısaltılıp kısa kenarı 2 cm uzatılırsa yeni oluşan dikdörtgenin çevresi hakkında ne söylenebilir?",
           "options": [
-            "50 m²",
-            "54 m²",
-            "56 m²",
-            "64 m²"
+            "4 cm azalır",
+            "4 cm artar",
+            "Değişmez, yine 28 cm olur",
+            "2 cm artar"
           ],
           "answer": 2,
-          "hint": "a + b = 15 olacak ve birbirine en yakın iki doğal sayı hangileri?",
-          "explanation": "a + b = 30 ÷ 2 = 15. Birbirine en yakın doğal sayılar 7 ve 8’dir. En büyük alan = 7 × 8 = 56 m²."
+          "hint": "(a − 2) + (b + 2) toplamı değişir mi?",
+          "explanation": "Bir kenar 2 cm kısalıp diğeri 2 cm uzadığında (a + b) toplamı değişmez; dolayısıyla çevre yine 28 cm kalır."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Çevresi 34 cm ve kenarları birbirinden farklı doğal sayılar olan bir dikdörtgenin uzun kenarı aşağıdakilerden hangisi OLAMAZ?",
+          "options": [
+            "9 cm",
+            "12 cm",
+            "16 cm",
+            "17 cm"
+          ],
+          "answer": 3,
+          "hint": "a + b = 34 ÷ 2 = 17. Uzun kenar 17 olursa kısa kenar kaç olur?",
+          "explanation": "a + b = 17 olmalıdır. Uzun kenar 17 cm olursa kısa kenar 0 cm olur ki 0 cm uzunluğunda kenar olamaz!"
         }
       ]
     },
@@ -530,50 +851,54 @@ window.FLIGHT_DATA = {
       "id": "cokgen-tanim",
       "code": "KAZANIM 3",
       "shortTitle": "Çokgen Tanımı",
-      "title": "Çokgen Kavramı (Ardışık Kesişen Doğrular ve Kapalı Şekil)",
+      "title": "Çokgeni Ardışık Kesişen Doğruların Oluşturduğu Kapalı Şekil Olarak Yorumlama",
       "outcome": "Çokgeni, ardışık kesişen doğruların oluşturduğu kapalı şekil olarak yorumlama",
       "accent": "#15803d",
       "summary": [
-        "Düzlemde en az 3 doğru parçasının uç uca eklenerek (ardışık kesişen doğruların sınırlamasıyla) oluşturduğu kapalı şekillere çokgen denir.",
-        "Bir şeklin çokgen olabilmesi için iki altın kural vardır: (1) Şekil tamamen KAPALI olmalı, (2) Tüm kenarları DOĞRU PARÇASI (düz) olmalıdır.",
-        "Bu yüzden çember, daire, yarım daire, eğri çizgili şekiller ve uçları birleşmeyen açık şekiller çokgen DEĞİLDİR."
+        "Düzlemde en az üç doğrunun ardışık olarak kesişmesiyle (yani doğru parçalarının uç uca birleşmesiyle) sınırlanan tamamen KAPALI şekillere çokgen denir.",
+        "Bir şeklin çokgen sayılması için 3 şart birlikte sağlanmalıdır: (1) En az 3 kenarı olmalı, (2) Tüm kenarları düz doğru parçası olmalı, (3) Şekil tamamen kapalı olup kenarları yalnızca köşelerde kesişmelidir.",
+        "İçeriye doğru girintisi (çöküntüsü) olan ama tüm kenarları düz ve kapalı şekiller de (örneğin ok ucu şekli) ÇOKGENDİR! Buna karşılık çember, yarım daire, elips veya ucu açık çizimler çokgen değildir."
       ],
-      "formula": "Çokgen = Kapalı Şekil + Yalnızca Doğru Parçaları + En Az 3 Kenar",
+      "formula": "Çokgen Şartı = En Az 3 Doğru Parçası + Tamamen Kapalı + Eğri Kenar Yok",
       "rules": [
-        "En az kenarlı çokgen 3 kenarlı olan ÜÇGEN’dir. 2 doğru parçasıyla kapalı bir şekil oluşturulamaz.",
-        "Çokgenin kenarları sadece köşelerde kesişir; kendi içinden çapraz geçmez.",
-        "Çokgenler kenar sayısına göre isimlendirilir: 3 → Üçgen, 4 → Dörtgen, 5 → Beşgen, 6 → Altıgen, 8 → Sekizgen.",
-        "Çember kapalıdır ama eğri çizgiden oluştuğu için çokgen değildir."
+        "2 doğru en fazla 1 noktada kesişir; kapalı bir bölge oluşturamaz. Bu yüzden 2 kenarlı çokgen yoktur.",
+        "En az kenarlı çokgen 3 kenarlı ÜÇGEN’dir.",
+        "Kenarları düz olmak şartıyla girintili (içbükey) kapalı şekiller de çokgendir.",
+        "Kenarlarından yalnızca BİR TANESİ bile eğri (yay) ise o şekil çokgen olamaz (örneğin yarım daire veya daire dilimi)."
       ],
       "notes": [
-        "Soru kökü 'Hangisi çokgen değildir?' dediğinde ilk olarak eğri kenar (yay/çember) veya açık uç ara!",
-        "Doğruların ardışık kesiştiği noktalar çokgenin köşelerini, iki köşe arasındaki doğru parçaları ise kenarlarını oluşturur."
+        "Öğrencilerin en çok düştüğü tuzak: Girintili (ok veya yıldız biçimli) düz kenarlı şekilleri çokgen değil sanmak! Kenarları düzse ve kapalıysa o şekil KESİNLİKLE çokgendir.",
+        "Ardışık kesişen doğruların kesişim noktaları köşeleri, iki köşe arasındaki parçalar ise kenarları oluşturur."
       ],
       "workedExample": {
-        "problem": "Bir öğrencinin defterine çizdiği yarım daire neden çokgen değildir?",
+        "problem": "Yarım daire, ok ucu biçimli 5 kenarlı kapalı şekil ve 4 kenarlı ucu açık çizimden hangisi veya hangileri çokgendir?",
         "steps": [
-          "Yarım daire kapalı bir şekildir ve bir tane düz kenarı (çap) vardır.",
-          "Ancak diğer kısmı eğri (çember yayı) olduğu için tüm kenarları doğru parçası değildir.",
-          "Bu nedenle yarım daire bir çokgen değildir."
+          "Yarım daire: Eğri yayı olduğu için çokgen DEĞİLDİR.",
+          "Ok ucu biçimli 5 kenarlı kapalı şekil: Tüm kenarları doğru parçası ve kapalı olduğu için ÇOKGENDİR (beşgen).",
+          "Ucu açık çizim: Kapalı olmadığı için çokgen DEĞİLDİR."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 380 150\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"150\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"65,28 105,54 90,100 40,100 25,54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><text x=\"65\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#15803d\">✔ ÇOKGEN</text><text x=\"65\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kapalı &amp; Doğrusal</text><circle cx=\"190\" cy=\"66\" r=\"34\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"190\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"190\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kenarları Eğri</text><polyline points=\"275,95 290,32 340,32 355,88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"315\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"315\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kapalı Değil</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 390 155\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"155\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"60,26 100,52 86,98 34,98 20,52\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><text x=\"60\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#15803d\">✔ ÇOKGEN</text><text x=\"60\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kapalı &amp; Doğrusal</text><circle cx=\"195\" cy=\"64\" r=\"34\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"195\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"195\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kenarları Eğri</text><polyline points=\"285,95 300,30 350,30 365,86\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"325\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"325\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Uçları Açık</text></svg>",
       "questions": [
         {
-          "prompt": "Aşağıdaki geometrik şekillerden hangisi bir ÇOKGEN değildir?",
-          "svg": "<svg viewBox=\"0 0 380 150\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"150\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"65,28 105,54 90,100 40,100 25,54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><text x=\"65\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#15803d\">✔ ÇOKGEN</text><text x=\"65\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kapalı &amp; Doğrusal</text><circle cx=\"190\" cy=\"66\" r=\"34\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"190\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"190\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kenarları Eğri</text><polyline points=\"275,95 290,32 340,32 355,88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"315\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#dc2626\">✘ DEĞİL</text><text x=\"315\" y=\"139\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Kapalı Değil</text></svg>",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Şekilde numaralandırılmış geometrik çizimlerden hangileri bir ÇOKGENDİR?",
+          "svg": "<svg viewBox=\"0 0 400 135\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"135\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"20,40 82,40 65,64 82,88 20,88\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><text x=\"51\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">I</text><path d=\"M115,84 A34,34 0 0,1 183,84 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.4\"/><text x=\"149\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">II</text><polygon points=\"222,36 256,36 272,64 256,92 222,92 206,64\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.4\"/><text x=\"239\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">III</text><polyline points=\"306,88 322,34 366,34 378,76\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.8\"/><text x=\"342\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">IV</text></svg>",
           "options": [
-            "Dikdörtgen",
-            "Üçgen",
-            "Çember",
-            "Altıgen"
+            "Yalnız III",
+            "I ve III",
+            "II ve III",
+            "I, II ve III"
           ],
-          "answer": 2,
-          "hint": "Çokgenlerin kenarları düz doğru parçası olmalıdır.",
-          "explanation": "Çember eğri bir çizgiden oluştuğu için çokgen değildir."
+          "answer": 1,
+          "hint": "I numaralı şeklin kenarları tamamen düz ve kapalı! II eğri kenarlı, IV ise açık.",
+          "explanation": "I (girintili beşgen) ve III (altıgen) tüm kenarları doğru parçası ve kapalı olduğundan çokgendir. II yay içerir, IV açıktır."
         },
         {
-          "prompt": "Bir çokgen oluşturabilmek için en az kaç tane doğru parçası gereklidir?",
+          "type": "mcq",
+          "level": "Temel",
+          "prompt": "Düzlemde ardışık olarak kesişen doğrularla kapalı bir çokgen oluşturabilmek için EN AZ kaç doğru gerekir?",
           "options": [
             "2",
             "3",
@@ -581,131 +906,27 @@ window.FLIGHT_DATA = {
             "5"
           ],
           "answer": 1,
-          "hint": "İki çubukla kapalı bir şekil yapılabilir mi?",
-          "explanation": "İki doğru parçasıyla kapalı şekil oluşmaz. En az 3 doğru parçası gerekir (Üçgen)."
+          "hint": "İki doğru parçasıyla kapalı bir bölge sınırlanabilir mi?",
+          "explanation": "Kapalı bir çokgensel bölge oluşturmak için en az 3 doğru gerekir (Üçgen)."
         },
         {
-          "prompt": "Ardışık olarak kesişen 6 doğrunun düzlemde sınırladığı kapalı şekle ne ad verilir?",
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Bir yarım daire ile bir dikdörtgen karşılaştırılıyor. Yarım dairenin çokgen OLMAMASININ temel sebebi aşağıdakilerden hangisidir?",
           "options": [
-            "Beşgen",
-            "Altıgen",
-            "Yedigen",
-            "Sekizgen"
-          ],
-          "answer": 1,
-          "hint": "Çokgenler kenar sayılarına göre adlandırılır.",
-          "explanation": "6 kenarlı kapalı çokgen 'Altıgen' olarak adlandırılır."
-        },
-        {
-          "prompt": "Bir şeklin çokgen olabilmesi için aşağıdakilerden hangisi KESİNLİKLE gereklidir?",
-          "options": [
-            "Tüm kenarlarının eşit olması",
-            "İç açılarının 90° olması",
-            "Kapalı olması ve kenarlarının doğru parçası olması",
-            "En az 4 kenarının olması"
+            "Kapalı olmaması",
+            "Köşesinin bulunmaması",
+            "Kenarlarından birinin eğri (çember yayı) olması",
+            "Alanının hesaplanamaması"
           ],
           "answer": 2,
-          "hint": "Her çokgen düzgün olmak zorunda değildir, temel tanımı düşün.",
-          "explanation": "Çokgenin temel şartı tamamen kapalı olması ve kenarlarının doğru parçalarından oluşmasıdır."
+          "hint": "Çokgenin tüm kenarları nasıl çizgilerden oluşmalıdır?",
+          "explanation": "Yarım daire kapalıdır ancak yay kısmı doğru parçası olmadığı için çokgen değildir."
         },
         {
-          "prompt": "Aşağıdaki ifadelerden hangisi YANLIŞTIR?",
-          "options": [
-            "Her kare bir çokgendir.",
-            "Uçları birleşmeyen 4 doğru parçası çokgen oluşturmaz.",
-            "Yarım daire kapalı olduğu için çokgendir.",
-            "Beşgen 5 doğru parçasının oluşturduğu kapalı şekildir."
-          ],
-          "answer": 2,
-          "hint": "Yarım dairenin kenarlarının tamamı düz mü?",
-          "explanation": "Yarım daire eğri kenar (yay) içerdiği için çokgen değildir."
-        }
-      ]
-    },
-    {
-      "id": "cokgen-ozellik",
-      "code": "KAZANIM 4",
-      "shortTitle": "Çokgenlerin Özellikleri",
-      "title": "Çokgenlerin Temel Elemanları ve Özellikleri",
-      "outcome": "Çokgenlerin özellikleriyle ilgili gözlemlerini açıklama",
-      "accent": "#7c3aed",
-      "summary": [
-        "Her çokgenin temel elemanları şunlardır: Kenar, Köşe, İç Açı ve (üçgen hariç) Köşegen.",
-        "Bir çokgende KENAR SAYISI = KÖŞE SAYISI = İÇ AÇI SAYISI her zaman birbirine eşittir. Örneğin bir sekizgende 8 kenar, 8 köşe ve 8 iç açı vardır.",
-        "Komşu (ardışık) olmayan iki köşeyi birleştiren doğru parçasına KÖŞEGEN denir. Üçgende tüm köşeler birbirine komşu olduğu için üçgenin köşegeni yoktur!"
-      ],
-      "formula": "Kenar Sayısı = Köşe Sayısı = İç Açı Sayısı  |  Üçgenin Köşegeni = 0",
-      "rules": [
-        "Ardışık iki köşeyi birleştiren doğru parçası KENAR, ardışık olmayanları birleştiren doğru parçası KÖŞEGENDİR.",
-        "Üçgenin 0, dörtgenin 2, beşgenin 5, altıgenin 9 köşegeni vardır.",
-        "Tüm kenar uzunlukları ve tüm iç açıları eşit olan çokgenlere DÜZGÜN ÇOKGEN denir (Eşkenar üçgen, kare gibi).",
-        "Dikdörtgenin açıları eşittir ama kenarları farklı olabildiği için her dikdörtgen düzgün çokgen değildir."
-      ],
-      "notes": [
-        "Sınavda en sık çıkan soru: 'Köşegeni olmayan çokgen hangisidir?' Cevap daima ÜÇGEN!",
-        "Bir çokgenin bir köşesinden kendisine ve komşu 2 köşesine köşegen çizilemez; yani bir köşeden en fazla (kenar sayısı − 3) köşegen çizilir."
-      ],
-      "workedExample": {
-        "problem": "Bir altıgenin kenar sayısı, köşe sayısı ve bir köşesinden çizilebilecek köşegen sayısı kaçtır?",
-        "steps": [
-          "Altıgenin 6 kenarı, 6 köşesi ve 6 iç açısı vardır.",
-          "Bir köşesinden kendisine ve iki komşu köşesine köşegen çizilemez: 6 − 3 = 3.",
-          "Dolayısıyla bir köşesinden 3 tane köşegen çizilebilir."
-        ]
-      },
-      "diagramSvg": "<svg viewBox=\"0 0 360 175\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"360\" height=\"175\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"180,22 252,68 226,142 134,142 108,68\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"2.8\"/><line x1=\"180\" y1=\"22\" x2=\"226\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"180\" y1=\"22\" x2=\"134\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><circle cx=\"180\" cy=\"22\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"252\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"226\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"134\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"108\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><text x=\"180\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">A (Köşe)</text><text x=\"262\" y=\"72\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">B</text><text x=\"234\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">C</text><text x=\"122\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">D</text><text x=\"95\" y=\"72\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">E</text><text x=\"242\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">Kenar</text><text x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#e11d48\">Köşegenler</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Beşgen: 5 kenar • 5 köşe • 5 iç açı • 5 köşegen</text></svg>",
-      "questions": [
-        {
-          "prompt": "Şekildeki beşgen için aşağıdakilerden hangisi DOĞRUDUR?",
-          "svg": "<svg viewBox=\"0 0 360 175\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"360\" height=\"175\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"180,22 252,68 226,142 134,142 108,68\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"2.8\"/><line x1=\"180\" y1=\"22\" x2=\"226\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"180\" y1=\"22\" x2=\"134\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><circle cx=\"180\" cy=\"22\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"252\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"226\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"134\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"108\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><text x=\"180\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">A (Köşe)</text><text x=\"262\" y=\"72\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">B</text><text x=\"234\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">C</text><text x=\"122\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">D</text><text x=\"95\" y=\"72\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">E</text><text x=\"242\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">Kenar</text><text x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#e11d48\">Köşegenler</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Beşgen: 5 kenar • 5 köşe • 5 iç açı • 5 köşegen</text></svg>",
-          "options": [
-            "4 köşesi vardır",
-            "Köşegeni yoktur",
-            "Kenar, köşe ve iç açı sayısı 5’tir",
-            "Bir köşesinden 4 köşegen çizilir"
-          ],
-          "answer": 2,
-          "hint": "Çokgenlerde kenar, köşe ve iç açı sayısı daima eşittir.",
-          "explanation": "Beşgende 5 kenar, 5 köşe ve 5 iç açı bulunur."
-        },
-        {
-          "prompt": "Hiç köşegeni olmayan çokgen aşağıdakilerden hangisidir?",
-          "options": [
-            "Üçgen",
-            "Dörtgen",
-            "Beşgen",
-            "Altıgen"
-          ],
-          "answer": 0,
-          "hint": "Komşu olmayan iki köşesi bulunmayan çokgeni düşün.",
-          "explanation": "Üçgenin her köşesi diğer iki köşeye komşudur; bu yüzden köşegeni yoktur."
-        },
-        {
-          "prompt": "Bir çokgenin ardışık (komşu) OLMAYAN iki köşesini birleştiren doğru parçasına ne ad verilir?",
-          "options": [
-            "Kenar",
-            "Köşe",
-            "Köşegen",
-            "Yarıçap"
-          ],
-          "answer": 2,
-          "hint": "Şekil içinden karşı köşeye giden doğru parçası.",
-          "explanation": "Ardışık olmayan iki köşeyi birleştiren doğru parçasına köşegen denir."
-        },
-        {
-          "prompt": "Bir dörtgenin toplam kaç köşegeni vardır?",
-          "options": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ],
-          "answer": 1,
-          "hint": "Dikdörtgenin içindeki X şeklini hayal et.",
-          "explanation": "Dörtgenin karşılıklı köşelerini birleştiren toplam 2 köşegeni vardır."
-        },
-        {
-          "prompt": "İç açı sayısı ile köşe sayısının toplamı 14 olan çokgen aşağıdakilerden hangisidir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir mimar, tamamen düz cam paneller kullanarak kapalı bir hava trafik kontrol kulesi tabanı tasarlıyor. Kullandığı ardışık kesişen cam duvar sayısı 7 olduğuna göre bu taban hangi çokgendir?",
           "options": [
             "Altıgen",
             "Yedigen",
@@ -713,8 +934,213 @@ window.FLIGHT_DATA = {
             "Dokuzgen"
           ],
           "answer": 1,
-          "hint": "İç açı sayısı = köşe sayısı olduğuna göre 14’ü 2’ye böl.",
-          "explanation": "14 ÷ 2 = 7. 7 köşeli çokgen Yedigendir."
+          "hint": "Çokgenler kenar (ardışık doğru parçası) sayısına göre adlandırılır.",
+          "explanation": "7 düz kenarın oluşturduğu kapalı şekil Yedigen olarak adlandırılır."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Aşağıdaki ifadelerden hangisi her zaman DOĞRUDUR?",
+          "options": [
+            "Kapalı olan her geometrik şekil bir çokgendir.",
+            "Doğru parçalarından oluşan her şekil çokgendir.",
+            "En az 3 doğru parçasının uç uca eklenerek oluşturduğu basit kapalı şekil çokgendir.",
+            "Çokgenlerin tüm kenar uzunlukları eşit olmak zorundadır."
+          ],
+          "answer": 2,
+          "hint": "Çember kapalıdır ama çokgen değildir; açık kırık çizgi doğru parçalarından oluşur ama kapalı değildir.",
+          "explanation": "Hem 'en az 3 doğru parçası' hem de 'kapalı şekil' şartı birlikte sağlanmalıdır."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Efe, düz çubuklarla kapalı bir şekil kurmak istiyor. Elinde 4 adet düz çubuk ve 1 adet yarım çember biçiminde eğri tel var. Efe bir çokgen yapmak isterse hangi parçaları kullanabilir?",
+          "options": [
+            "3 çubuk + eğri tel",
+            "4 çubuk + eğri tel",
+            "Yalnızca 2 çubuk",
+            "3 veya 4 düz çubuk (eğri teli kullanmadan)"
+          ],
+          "answer": 3,
+          "hint": "Çokgende eğri parça kullanılamaz ve en az 3 düz çubuk gerekir.",
+          "explanation": "Eğri tel kullanılırsa çokgen olmaz. 3 çubukla üçgen, 4 çubukla dörtgen yapılabilir."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Bir çokgende iki ardışık doğrunun kesiştiği noktaya ne ad verilir ve bu noktalardan bir sekizgende kaç tane vardır?",
+          "options": [
+            "Kenar — 8 tane",
+            "Köşe — 8 tane",
+            "Köşegen — 8 tane",
+            "Merkez — 8 tane"
+          ],
+          "answer": 1,
+          "hint": "Ardışık kenarların birleştiği sivri noktaları düşün.",
+          "explanation": "Ardışık doğruların kesişim noktaları köşedir. Sekizgende 8 köşe bulunur."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir kağıt parçası üzerindeki dikdörtgenin bir köşesi makasla düz bir çizgi boyunca kesilip atılıyor. Geriye kalan kapalı şekil hakkında ne söylenebilir?",
+          "options": [
+            "Artık çokgen değildir.",
+            "Üçgene dönüşür.",
+            "Beşgene dönüşür.",
+            "Yine dörtgen kalır."
+          ],
+          "answer": 2,
+          "hint": "Dikdörtgenin 4 kenarı vardı; bir köşeyi düz kesince orada 1 yeni kenar oluşur!",
+          "explanation": "Bir köşe düz kesildiğinde eski 4 kenar kısalır ve kesim yerinde 1 yeni kenar eklenir → 5 kenarlı kapalı şekil (Beşgen) oluşur!"
+        }
+      ]
+    },
+    {
+      "id": "cokgen-ozellik",
+      "code": "KAZANIM 4",
+      "shortTitle": "Çokgenlerin Özellikleri",
+      "title": "Çokgenlerin Elemanları, Köşegenler ve Gözlemler",
+      "outcome": "Çokgenlerin özellikleriyle ilgili gözlemlerini açıklama",
+      "accent": "#7c3aed",
+      "summary": [
+        "Bir çokgenin dört temel özelliği incelenir: Kenarlar, Köşeler, İç Açılar ve Köşegenler. Her çokgende Kenar Sayısı = Köşe Sayısı = İç Açı Sayısı daima eşittir.",
+        "Ardışık (komşu) iki köşeyi birleştiren doğru parçası KENAR; komşu OLMAYAN iki köşeyi birleştiren doğru parçası ise KÖŞEGENDİR. Üçgende tüm köşeler birbirine komşu olduğundan üçgenin hiç köşegeni yoktur!",
+        "Bir çokgenin bir köşesinden çizilebilen tüm köşegenler çizildiğinde çokgen üçgenlere ayrılır. Ayrıca tüm kenarları ve tüm iç açıları eşit çokgenlere DÜZGÜN ÇOKGEN denir."
+      ],
+      "formula": "Kenar = Köşe = İç Açı = n   |   Bir Köşeden Çizilen Köşegen = n − 3",
+      "rules": [
+        "Üçgenin 0, dörtgenin 2, beşgenin 5, altıgenin 9 köşegeni vardır.",
+        "Bir köşeden çizilebilecek köşegen sayısı = Kenar sayısı − 3 (kendisi ve 2 komşusu hariç).",
+        "Bir köşeden çizilen köşegenler n kenarlı çokgeni (n − 2) tane üçgene böler (örn: beşgen 3 üçgene, altıgen 4 üçgene bölünür).",
+        "Düzgün çokgen için HEM tüm kenarlar HEM tüm iç açılar eşit olmalıdır (Kare düzgündür, ama dikdörtgen ve eşkenar dörtgen her zaman düzgün değildir)."
+      ],
+      "notes": [
+        "Yazılı favorisi: 'Dikdörtgenin tüm açıları 90° olduğu hâlde neden düzgün çokgen değildir?' Cevap: Tüm kenar uzunlukları eşit olmak zorunda değildir!",
+        "Kenar sayısı 1 arttığında köşe sayısı da 1, iç açı sayısı da 1 artar."
+      ],
+      "workedExample": {
+        "problem": "Bir altıgenin A köşesinden çizilebilecek tüm köşegenler çizildiğinde kaç köşegen çizilmiş olur ve altıgen kaç üçgene ayrılır?",
+        "steps": [
+          "Altıgenin 6 köşesi vardır. A köşesinin kendisine ve komşu 2 köşesine köşegen çizilemez.",
+          "Çizilen köşegen sayısı = 6 − 3 = 3 tane.",
+          "Bu 3 köşegen altıgeni 6 − 2 = 4 tane üçgene ayırır."
+        ]
+      },
+      "diagramSvg": "<svg viewBox=\"0 0 360 175\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"360\" height=\"175\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"180,22 252,68 226,142 134,142 108,68\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"2.8\"/><line x1=\"180\" y1=\"22\" x2=\"226\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"180\" y1=\"22\" x2=\"134\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><circle cx=\"180\" cy=\"22\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"252\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"226\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"134\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"108\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><text x=\"180\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">A (Köşe)</text><text x=\"262\" y=\"72\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">B</text><text x=\"234\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">C</text><text x=\"122\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">D</text><text x=\"95\" y=\"72\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">E</text><text x=\"242\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">Kenar</text><text x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#e11d48\">Köşegenler</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Beşgen: 5 kenar • 5 köşe • 5 iç açı • 5 köşegen</text></svg>",
+      "questions": [
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Şekildeki altıgenin A köşesinden çizilebilecek tüm köşegenler kesikli çizgiyle gösterilmiştir. Buna göre kaç köşegen çizilmiş ve altıgen kaç üçgene ayrılmıştır?",
+          "svg": "<svg viewBox=\"0 0 340 168\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"340\" height=\"168\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"120,28 220,28 265,84 220,140 120,140 75,84\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2.6\"/><line x1=\"120\" y1=\"28\" x2=\"265\" y2=\"84\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"120\" y1=\"28\" x2=\"220\" y2=\"140\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"120\" y1=\"28\" x2=\"120\" y2=\"140\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><circle cx=\"120\" cy=\"28\" r=\"5\" fill=\"#e11d48\"/><text x=\"115\" y=\"20\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#e11d48\">A</text><text x=\"170\" y=\"160\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">A köşesinden çizilen tüm köşegenler</text></svg>",
+          "options": [
+            "2 köşegen, 3 üçgen",
+            "3 köşegen, 4 üçgen",
+            "4 köşegen, 5 üçgen",
+            "3 köşegen, 3 üçgen"
+          ],
+          "answer": 1,
+          "hint": "Şekildeki kırmızı kesikli çizgileri ve oluşan üçgensel bölgeleri say!",
+          "explanation": "Altıgenin bir köşesinden 6 − 3 = 3 köşegen çizilir ve bu köşegenler şekli 4 üçgene böler."
+        },
+        {
+          "type": "mcq",
+          "level": "Temel",
+          "prompt": "Aşağıdaki çokgenlerden hangisinin hiç köşegeni yoktur?",
+          "options": [
+            "Üçgen",
+            "Dörtgen",
+            "Beşgen",
+            "Altıgen"
+          ],
+          "answer": 0,
+          "hint": "Komşu olmayan iki köşesi bulunmayan çokgen hangisidir?",
+          "explanation": "Üçgende bütün köşeler birbirine komşudur; bu yüzden köşegen çizilemez."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Kenar sayısı, köşe sayısı ve iç açı sayısının toplamı 24 olan çokgen aşağıdakilerden hangisidir?",
+          "options": [
+            "Altıgen",
+            "Yedigen",
+            "Sekizgen",
+            "Dokuzgen"
+          ],
+          "answer": 2,
+          "hint": "Bu üç sayı her çokgende birbirine eşittir; 24’ü 3’e böl!",
+          "explanation": "Kenar = Köşe = İç Açı = 24 ÷ 3 = 8 → Sekizgen."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir öğrenci: 'Dikdörtgenin bütün iç açıları 90° yani birbirine eşit olduğu için her dikdörtgen düzgün çokgendir.' diyor. Bu ifade hakkında ne söylenebilir?",
+          "options": [
+            "Doğrudur, çünkü tüm açıları eşittir.",
+            "Yanlıştır, çünkü dikdörtgenin tüm kenarları eşit olmak zorunda değildir.",
+            "Doğrudur, çünkü köşegenleri eşittir.",
+            "Yanlıştır, çünkü dikdörtgenin 4 köşesi vardır."
+          ],
+          "answer": 1,
+          "hint": "Düzgün çokgen olmanın İKİ şartını hatırla: Eşit açılar + Eşit kenarlar!",
+          "explanation": "Düzgün çokgen olması için hem tüm açıları hem tüm kenarları eşit olmalıdır. Dikdörtgende kenarlar farklı olabilir."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Bir beşgenin toplam köşegen sayısı ile bir dörtgenin toplam köşegen sayısının toplamı kaçtır?",
+          "svg": "<svg viewBox=\"0 0 360 175\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"360\" height=\"175\" rx=\"12\" fill=\"#f8fafc\"/><polygon points=\"180,22 252,68 226,142 134,142 108,68\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"2.8\"/><line x1=\"180\" y1=\"22\" x2=\"226\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"180\" y1=\"22\" x2=\"134\" y2=\"142\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><circle cx=\"180\" cy=\"22\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"252\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"226\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"134\" cy=\"142\" r=\"5\" fill=\"#0284c7\"/><circle cx=\"108\" cy=\"68\" r=\"5\" fill=\"#0284c7\"/><text x=\"180\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">A (Köşe)</text><text x=\"262\" y=\"72\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">B</text><text x=\"234\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">C</text><text x=\"122\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">D</text><text x=\"95\" y=\"72\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">E</text><text x=\"242\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">Kenar</text><text x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#e11d48\">Köşegenler</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Beşgen: 5 kenar • 5 köşe • 5 iç açı • 5 köşegen</text></svg>",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "answer": 2,
+          "hint": "Dörtgenin 2, beşgenin 5 köşegeni vardır (beşgenin içinde 5 köşeli yıldız oluşur!).",
+          "explanation": "Beşgen (5 köşegen) + Dörtgen (2 köşegen) = 7 köşegen."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir köşesinden en fazla 4 tane köşegen çizilebilen bir çokgenin toplam kaç kenarı vardır?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "answer": 2,
+          "hint": "Bir köşeden çizilen köşegen = Kenar sayısı − 3. Hangi sayıdan 3 çıkınca 4 kalır?",
+          "explanation": "Kenar sayısı − 3 = 4 olduğuna göre Kenar sayısı = 4 + 3 = 7 (Yedigen)."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Aşağıdaki çokgen eşleştirmelerinden hangisi KESİNLİKLE düzgün çokgendir?",
+          "options": [
+            "Dikdörtgen ve Eşkenar Üçgen",
+            "Kare ve Eşkenar Üçgen",
+            "İkizkenar Üçgen ve Kare",
+            "Paralelkenar ve Eşkenar Dörtgen"
+          ],
+          "answer": 1,
+          "hint": "Hem bütün kenarları hem bütün iç açıları her zaman eşit olan ikiliyi seç.",
+          "explanation": "Kare (4 eşit kenar, 4 eşit 90° açı) ve Eşkenar Üçgen (3 eşit kenar, 3 eşit 60° açı) daima düzgün çokgendir."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Bir çokgende ardışık iki köşe arasındaki doğru parçası 6 cm, komşu olmayan iki köşe arasındaki doğru parçası 10 cm olarak ölçülüyor. Buna göre 10 cm olan uzunluk bu çokgenin hangi elemanıdır?",
+          "options": [
+            "Kenarı",
+            "Köşegeni",
+            "Çevresi",
+            "Yarıçapı"
+          ],
+          "answer": 1,
+          "hint": "Komşu (ardışık) olmayan iki köşeyi birleştiren doğru parçasına ne denir?",
+          "explanation": "Komşu olmayan iki köşeyi birleştiren doğru parçası KÖŞEGENDİR."
         }
       ]
     },
@@ -726,93 +1152,146 @@ window.FLIGHT_DATA = {
       "outcome": "Kesişen iki çemberin merkezleri ve bir kesişim noktasıyla kurulan üçgenin kenarlarını yorumlama",
       "accent": "#059669",
       "summary": [
-        "Bir çemberin merkezinden çember üzerindeki herhangi bir noktaya çizilen doğru parçası her zaman o çemberin YARIÇAPINA (r) eşittir.",
-        "Merkezleri M₁ ve M₂ olan iki çember K noktasında kesişiyorsa, K noktası hem 1. çemberin hem 2. çemberin üzerindedir!",
-        "Bu nedenle M₁M₂K üçgeninde: |M₁K| kenarı 1. çemberin yarıçapına (r₁), |M₂K| kenarı ise 2. çemberin yarıçapına (r₂) eşittir. Üçüncü kenar |M₁M₂| ise merkezler arası uzaklıktır."
+        "Bir çemberin merkezinden çember üzerindeki herhangi bir noktaya çizilen doğru parçasının uzunluğu her zaman o çemberin YARIÇAPINA (r) eşittir.",
+        "Merkezleri M₁ ve M₂ olan iki çember K noktasında kesiştiğinde, K noktası her iki çemberin de üzerinde yer alır. Bu yüzden ΔM₁M₂K üçgeninde |M₁K| = r₁ (1. çember yarıçapı) ve |M₂K| = r₂ (2. çember yarıçapı) olur.",
+        "Üçgenin kenar uzunluklarını karşılaştırarak türünü belirleyebiliriz: Çemberler eş ise (r₁ = r₂) en azından ikizkenar; ayrıca merkezler arası uzaklık da r’ye eşitse EŞKENAR üçgen oluşur!"
       ],
-      "formula": "ΔM₁M₂K’de  |M₁K| = r₁ ,  |M₂K| = r₂   |   Eş çemberlerde ikizkenar üçgen oluşur!",
+      "formula": "ΔM₁M₂K’de  |M₁K| = r₁ ,  |M₂K| = r₂   |   |M₁M₂| < r₁ + r₂  (Kesişme Şartı)",
       "rules": [
-        "Kesişim noktası K her iki çemberin de üzerindedir.",
-        "|M₁K| = 1. çemberin yarıçapı (r₁) ve |M₂K| = 2. çemberin yarıçapı (r₂).",
-        "Eğer iki çember EŞ (yarıçapları eşit: r₁ = r₂) ise oluşan üçgen en azından İKİZKENAR ÜÇGEN olur.",
-        "Eğer merkezler arası uzaklık da yarıçapa eşitse (|M₁M₂| = r₁ = r₂) oluşan üçgen EŞKENAR ÜÇGEN olur!",
-        "İki çember kesiştiği için merkezler arası uzaklık yarıçaplar toplamından (r₁ + r₂) mutlaka KÜÇÜKTÜR."
+        "Kesişim noktası K, iki çemberin ortak noktasıdır; merkezlerden K’ye giden kenarlar yarıçaplardır.",
+        "Eş iki çember (r₁ = r₂) kesiştiğinde kurulan üçgenin en az iki kenarı eşit olduğundan İKİZKENAR (özel durumda EŞKENAR) üçgendir.",
+        "Bir çemberin merkezi diğer eş çemberin ÜZERİNDEYSE |M₁M₂| = r₁ = r₂ olur → EŞKENAR ÜÇGEN!",
+        "Çap (R) verilmişse yarıçapı bulmak için mutlaka 2’ye böl: r = Çap ÷ 2.",
+        "İki çemberin iki noktada kesişebilmesi için merkezler arası uzaklık r₁ + r₂’den küçük, büyük yarıçaptan küçük yarıçapın farkından (r₂ − r₁) büyük olmalıdır."
       ],
       "notes": [
-        "Özel durum tuzağı: Bir çemberin merkezi diğer çemberin ÜZERİNDEYSE ve iki çember eş ise |M₁M₂| = |M₁K| = |M₂K| = r olur → kesinlikle EŞKENAR ÜÇGEN!",
-        "Çemberin çapı verilmişse yarıçapı bulmak için 2’ye bölmeyi unutma (r = Çap ÷ 2)."
+        "Yazılıda en çok puan kaybettiren ayrıntı: Soruda 'yarıçap' yerine 'ÇAP' verilmesi! Okurken çap mı yarıçap mı mutlaka altını çiz.",
+        "İki çemberin iki farklı kesişim noktası (K ve L) ile merkezler birleştirilirse dörtgen (deltoid veya eşkenar dörtgen) oluşur."
       ],
       "workedExample": {
-        "problem": "Yarıçapları 6 cm ve 8 cm olan kesişen iki çemberin merkezleri arası uzaklık 10 cm’dir. Merkezler ve bir kesişim noktasıyla oluşan üçgenin çevresi kaç cm’dir?",
+        "problem": "Çapları 10 cm ve 14 cm olan iki çember iki noktada kesişmektedir. Merkezler arası uzaklık 9 cm olduğuna göre merkezler ve bir kesişim noktasıyla oluşan üçgenin çevresi kaç cm’dir?",
         "steps": [
-          "Üçgenin bir kenarı 1. çemberin yarıçapı: |M₁K| = 6 cm.",
-          "İkinci kenarı 2. çemberin yarıçapı: |M₂K| = 8 cm.",
-          "Üçüncü kenarı merkezler arası uzaklık: |M₁M₂| = 10 cm.",
-          "Çevre = 6 + 8 + 10 = 24 cm bulunur."
+          "1. çemberin yarıçapı: r₁ = 10 ÷ 2 = 5 cm.",
+          "2. çemberin yarıçapı: r₂ = 14 ÷ 2 = 7 cm.",
+          "Üçgenin kenarları: 5 cm, 7 cm ve 9 cm.",
+          "Çevre = 5 + 7 + 9 = 21 cm bulunur."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 380 190\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"190\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"145\" cy=\"105\" r=\"62\" fill=\"rgba(14,165,233,0.12)\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"228\" cy=\"105\" r=\"74\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"145,105 228,105 176,51\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#059669\" stroke-width=\"2.6\"/><circle cx=\"145\" cy=\"105\" r=\"4.5\" fill=\"#0284c7\"/><circle cx=\"228\" cy=\"105\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"176\" cy=\"51\" r=\"4.5\" fill=\"#059669\"/><text x=\"136\" y=\"120\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">M₁</text><text x=\"236\" y=\"120\" font-size=\"12\" font-weight=\"800\" fill=\"#d97706\">M₂</text><text x=\"176\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#059669\">K (Kesişim)</text><text x=\"148\" y=\"75\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0284c7\">r₁ = 5 cm</text><text x=\"212\" y=\"74\" font-size=\"11.5\" font-weight=\"800\" fill=\"#b45309\">r₂ = 7 cm</text><text x=\"187\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">|M₁M₂|</text><text x=\"190\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">|M₁K| = 1. çember yarıçapı • |M₂K| = 2. çember yarıçapı</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 390 195\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"195\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"148\" cy=\"106\" r=\"62\" fill=\"rgba(14,165,233,0.12)\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"232\" cy=\"106\" r=\"74\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"148,106 232,106 180,52\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#059669\" stroke-width=\"2.6\"/><circle cx=\"148\" cy=\"106\" r=\"4.5\" fill=\"#0284c7\"/><circle cx=\"232\" cy=\"106\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"180\" cy=\"52\" r=\"4.5\" fill=\"#059669\"/><text x=\"139\" y=\"121\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">M₁</text><text x=\"240\" y=\"121\" font-size=\"12\" font-weight=\"800\" fill=\"#d97706\">M₂</text><text x=\"180\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#059669\">K (Kesişim)</text><text x=\"150\" y=\"76\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0284c7\">r₁ = 5 cm</text><text x=\"216\" y=\"75\" font-size=\"11.5\" font-weight=\"800\" fill=\"#b45309\">r₂ = 7 cm</text><text x=\"190\" y=\"123\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">|M₁M₂| = 9 cm</text><text x=\"195\" y=\"186\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#334155\">|M₁K| = 1. çember yarıçapı • |M₂K| = 2. çember yarıçapı</text></svg>",
       "questions": [
         {
-          "prompt": "Şekilde M₁ ve M₂ merkezli kesişen çemberlerin yarıçapları 5 cm ve 7 cm, merkezler arası uzaklık 9 cm’dir. M₁M₂K üçgeninin çevresi kaç cm’dir?",
-          "svg": "<svg viewBox=\"0 0 380 190\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"190\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"145\" cy=\"105\" r=\"62\" fill=\"rgba(14,165,233,0.12)\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"228\" cy=\"105\" r=\"74\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"145,105 228,105 176,51\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#059669\" stroke-width=\"2.6\"/><circle cx=\"145\" cy=\"105\" r=\"4.5\" fill=\"#0284c7\"/><circle cx=\"228\" cy=\"105\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"176\" cy=\"51\" r=\"4.5\" fill=\"#059669\"/><text x=\"136\" y=\"120\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">M₁</text><text x=\"236\" y=\"120\" font-size=\"12\" font-weight=\"800\" fill=\"#d97706\">M₂</text><text x=\"176\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#059669\">K (Kesişim)</text><text x=\"148\" y=\"75\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0284c7\">r₁ = 5 cm</text><text x=\"212\" y=\"74\" font-size=\"11.5\" font-weight=\"800\" fill=\"#b45309\">r₂ = 7 cm</text><text x=\"187\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">9 cm</text><text x=\"190\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">|M₁K| = 1. çember yarıçapı • |M₂K| = 2. çember yarıçapı</text></svg>",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Şekildeki M₁ ve M₂ merkezli iki radar çemberinin yarıçapları 5 cm ve 7 cm, merkezler arası uzaklık 9 cm’dir. M₁M₂K üçgeninin çevresi ve kenarlarına göre türü nedir?",
+          "svg": "<svg viewBox=\"0 0 390 195\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"195\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"148\" cy=\"106\" r=\"62\" fill=\"rgba(14,165,233,0.12)\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"232\" cy=\"106\" r=\"74\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"148,106 232,106 180,52\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#059669\" stroke-width=\"2.6\"/><circle cx=\"148\" cy=\"106\" r=\"4.5\" fill=\"#0284c7\"/><circle cx=\"232\" cy=\"106\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"180\" cy=\"52\" r=\"4.5\" fill=\"#059669\"/><text x=\"139\" y=\"121\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">M₁</text><text x=\"240\" y=\"121\" font-size=\"12\" font-weight=\"800\" fill=\"#d97706\">M₂</text><text x=\"180\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#059669\">K (Kesişim)</text><text x=\"150\" y=\"76\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0284c7\">r₁ = 5 cm</text><text x=\"216\" y=\"75\" font-size=\"11.5\" font-weight=\"800\" fill=\"#b45309\">r₂ = 7 cm</text><text x=\"190\" y=\"123\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">9 cm</text><text x=\"195\" y=\"186\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#334155\">|M₁K| = 1. çember yarıçapı • |M₂K| = 2. çember yarıçapı</text></svg>",
           "options": [
-            "14 cm",
-            "19 cm",
-            "21 cm",
-            "23 cm"
+            "21 cm — Çeşitkenar üçgen",
+            "21 cm — İkizkenar üçgen",
+            "19 cm — Çeşitkenar üçgen",
+            "24 cm — Eşkenar üçgen"
           ],
-          "answer": 2,
-          "hint": "Üçgenin kenarları: r₁, r₂ ve merkezler arası uzaklık.",
-          "explanation": "Üçgenin kenarları 5 cm, 7 cm ve 9 cm’dir. Çevre = 5 + 7 + 9 = 21 cm."
+          "answer": 0,
+          "hint": "Üçgenin kenarları 5 cm, 7 cm ve 9 cm’dir; üçü de farklı!",
+          "explanation": "Kenarlar 5, 7, 9 cm (hepsi farklı → Çeşitkenar). Çevre = 5 + 7 + 9 = 21 cm."
         },
         {
-          "prompt": "Yarıçapları 6 cm olan EŞ iki çember kesişmektedir. Merkezler arası uzaklık 8 cm ise merkezler ve bir kesişim noktasıyla oluşan üçgen kenarlarına göre ne tür üçgendir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Şekildeki yarıçapı 6 cm olan eş iki çemberden her birinin merkezi diğer çemberin ÜZERİNDEDİR. Buna göre M₁M₂K üçgeninin türü ve çevresi nedir?",
+          "svg": "<svg viewBox=\"0 0 380 185\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"155\" cy=\"102\" r=\"64\" fill=\"rgba(14,165,233,0.12)\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"219\" cy=\"102\" r=\"64\" fill=\"rgba(16,185,129,0.12)\" stroke=\"#059669\" stroke-width=\"2.5\"/><polygon points=\"155,102 219,102 187,47\" fill=\"rgba(245,158,11,0.22)\" stroke=\"#d97706\" stroke-width=\"2.6\"/><circle cx=\"155\" cy=\"102\" r=\"4.5\" fill=\"#0284c7\"/><circle cx=\"219\" cy=\"102\" r=\"4.5\" fill=\"#059669\"/><circle cx=\"187\" cy=\"47\" r=\"4.5\" fill=\"#d97706\"/><text x=\"145\" y=\"118\" text-anchor=\"end\" font-size=\"12\" font-weight=\"800\" fill=\"#0284c7\">M₁</text><text x=\"228\" y=\"118\" font-size=\"12\" font-weight=\"800\" fill=\"#059669\">M₂</text><text x=\"187\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#b45309\">K</text><text x=\"190\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Her merkezin diğer çember üzerinde olduğu eş çemberler (r = 6 cm)</text></svg>",
           "options": [
-            "Çeşitkenar üçgen",
-            "İkizkenar üçgen",
+            "İkizkenar — 12 cm",
+            "Eşkenar — 18 cm",
+            "Çeşitkenar — 18 cm",
+            "Eşkenar — 24 cm"
+          ],
+          "answer": 1,
+          "hint": "Merkez diğer çemberin üzerindeyse merkezler arası uzaklık da yarıçapa (6 cm) eşittir!",
+          "explanation": "|M₁K| = |M₂K| = |M₁M₂| = 6 cm → Eşkenar üçgen. Çevre = 6 + 6 + 6 = 18 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Çapları 12 cm ve 16 cm olan kesişen iki çemberin merkezleri arası uzaklık 11 cm’dir. Merkezler ve bir kesişim noktasıyla kurulan üçgenin çevresi kaç cm’dir?",
+          "options": [
+            "25 cm",
+            "28 cm",
+            "39 cm",
+            "44 cm"
+          ],
+          "answer": 0,
+          "hint": "DİKKAT: Çap verilmiş! Önce 12 ÷ 2 ve 16 ÷ 2 ile yarıçapları bul!",
+          "explanation": "r₁ = 6 cm, r₂ = 8 cm. Üçgenin kenarları 6, 8 ve 11 cm → Çevre = 6 + 8 + 11 = 25 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Yarıçapları 8 cm olan EŞ iki çember kesişmektedir. Merkezler arası uzaklık 10 cm olduğuna göre kurulan üçgen kenarlarına göre hangi üçgendir?",
+          "options": [
             "Eşkenar üçgen",
+            "İkizkenar üçgen",
+            "Çeşitkenar üçgen",
             "Üçgen oluşmaz"
           ],
           "answer": 1,
-          "hint": "Kenarlar: 6 cm, 6 cm ve 8 cm.",
-          "explanation": "İki kenarı yarıçaplara eşit (6 cm ve 6 cm), üçüncü kenarı 8 cm olduğundan İkizkenar üçgendir."
+          "hint": "Kenar uzunlukları 8 cm, 8 cm ve 10 cm olur.",
+          "explanation": "Yalnızca iki kenarı eşit (8 cm ve 8 cm), üçüncü kenarı 10 cm olduğu için İkizkenar üçgendir."
         },
         {
-          "prompt": "Yarıçapları eşit ve 5 cm olan iki çemberden her birinin merkezi diğer çemberin ÜZERİNDEDİR. Merkezler ve bir kesişim noktasıyla kurulan üçgenin türü ve çevresi nedir?",
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Yarıçapları 5 cm ve 9 cm olan iki çember iki farklı noktada kesişmektedir. Merkezler arası uzaklık doğal sayı olarak EN ÇOK kaç cm olabilir?",
           "options": [
-            "İkizkenar, 12 cm",
-            "Eşkenar, 15 cm",
-            "Çeşitkenar, 15 cm",
-            "Eşkenar, 20 cm"
-          ],
-          "answer": 1,
-          "hint": "Merkez diğer çember üzerindeyse |M₁M₂| de yarıçapa (5 cm) eşittir!",
-          "explanation": "Üç kenar da 5 cm olur → Eşkenar üçgen. Çevre = 5 + 5 + 5 = 15 cm."
-        },
-        {
-          "prompt": "Çapları 8 cm ve 12 cm olan kesişen iki çemberin merkezleri ile bir kesişim noktası birleştiriliyor. Merkezlerden kesişim noktasına giden iki kenarın toplam uzunluğu kaç cm’dir?",
-          "options": [
-            "10 cm",
-            "16 cm",
-            "20 cm",
-            "24 cm"
-          ],
-          "answer": 0,
-          "hint": "Dikkat! Soruda ÇAP verilmiş, önce yarıçapları bul!",
-          "explanation": "r₁ = 8 ÷ 2 = 4 cm ve r₂ = 12 ÷ 2 = 6 cm. İki kenarın toplamı = 4 + 6 = 10 cm."
-        },
-        {
-          "prompt": "Yarıçapları 4 cm ve 9 cm olan iki çember iki noktada kesişmektedir. Merkezler arası uzaklık doğal sayı olarak EN ÇOK kaç cm olabilir?",
-          "options": [
-            "12 cm",
             "13 cm",
             "14 cm",
-            "15 cm"
+            "15 cm",
+            "18 cm"
           ],
           "answer": 0,
-          "hint": "İki çemberin kesişmesi için merkezler arası uzaklık r₁ + r₂ toplamından küçük olmalıdır.",
-          "explanation": "r₁ + r₂ = 4 + 9 = 13 cm. Kesişebilmeleri için uzaklık 13’ten küçük olmalı → En çok 12 cm."
+          "hint": "İki çemberin kesişmesi için merkezler arası uzaklık yarıçaplar toplamından (5 + 9) KÜÇÜK olmalıdır!",
+          "explanation": "r₁ + r₂ = 5 + 9 = 14 cm. İki noktada kesişmeleri için |M₁M₂| < 14 olmalı → En çok 13 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Yarıçapları 4 cm ve 10 cm olan iki çember iki noktada kesişmektedir. Merkezler arası uzaklık aşağıdakilerden hangisi OLABİLİR?",
+          "options": [
+            "5 cm",
+            "6 cm",
+            "11 cm",
+            "14 cm"
+          ],
+          "answer": 2,
+          "hint": "Merkezler arası uzaklık (10 − 4 = 6) ile (10 + 4 = 14) arasında olmalıdır!",
+          "explanation": "6 cm < |M₁M₂| < 14 cm olmalıdır. Seçeneklerden yalnızca 11 cm bu aralıktadır."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "M₁ ve M₂ merkezli kesişen iki çemberin bir kesişim noktası K’dir. ΔM₁M₂K üçgeninin çevresi 26 cm, |M₁M₂| = 10 cm ve çemberler EŞ olduğuna göre bir çemberin ÇAPI kaç cm’dir?",
+          "options": [
+            "8 cm",
+            "10 cm",
+            "16 cm",
+            "20 cm"
+          ],
+          "answer": 2,
+          "hint": "Önce (26 − 10) ÷ 2 ile yarıçapı bul; sonra soruda ÇAP istendiği için 2 ile çarp!",
+          "explanation": "İki yarıçap toplamı = 26 − 10 = 16 cm → r = 8 cm. Çap = 2 × 8 = 16 cm."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Kesişen iki çemberin merkezleri A ve B, iki kesişim noktası C ve D’dir. Çemberlerin yarıçapları 7 cm ve 7 cm ise ACBD dörtgeninin çevresi kaç cm’dir?",
+          "options": [
+            "14 cm",
+            "21 cm",
+            "28 cm",
+            "35 cm"
+          ],
+          "answer": 2,
+          "hint": "Dörtgenin AC, AD, BC ve BD kenarlarının dördü de yarıçaptır!",
+          "explanation": "AC = AD = BC = BD = 7 cm. Dörtgenin çevresi = 4 × 7 = 28 cm."
         }
       ]
     },
@@ -820,61 +1299,54 @@ window.FLIGHT_DATA = {
       "id": "dort-islem",
       "code": "KAZANIM 6",
       "shortTitle": "Doğal Sayı Problemleri",
-      "title": "Dört İşlem Gerektiren Gerçek Yaşam Problemleri",
+      "title": "Dört İşlem Gerektiren Çok Adımlı Gerçek Yaşam Problemleri",
       "outcome": "Dört işlem gerektiren gerçek yaşam problemlerini çözme",
       "accent": "#e11d48",
       "summary": [
-        "Gerçek yaşam problemlerinde aceleyle işlem yapmak yerine dört adımlı pilot kontrol listesini uygula: (1) Verilen ve isteneni yaz, (2) Hangi işlemlerin hangi sırayla yapılacağını planla, (3) Adım adım çöz, (4) Sonucun mantıklı olup olmadığını kontrol et.",
-        "Birden fazla işlem varsa işlem önceliğine uy: Önce parantez içi, sonra çarpma/bölme, en son toplama/çıkarma.",
-        "Paylaştırma, eşit gruplama ve 'kaç tane gerekir' sorularında bölme; kalan varsa problem durumuna göre sonucu yukarı yuvarlama gerekebilir!"
+        "Gerçek yaşam problemleri birden fazla adımı birleştirir. İşleme geçmeden önce verilen bilgileri not et, istenen sonucu netleştir ve çözüm planını adım adım kur.",
+        "Tablolu alışveriş, taksitli ödeme, kalanlı bölme yorumlama ve geriye doğru ters işlem problemleri 5. sınıf 2. yazılılarının vazgeçilmez soru tipleridir.",
+        "İşlem yaparken karalama tahtasını (✏️) kullanarak ara sonuçları yaz ve son adımda mutlaka sağlamayla kontrol et."
       ],
-      "formula": "1. Parantez ( )  →  2. Çarpma (×) ve Bölme (÷)  →  3. Toplama (+) ve Çıkarma (−)",
+      "formula": "İşlem Önceliği: Parantez ( )  →  Çarpma (×) / Bölme (÷)  →  Toplama (+) / Çıkarma (−)",
       "rules": [
-        "Anahtar kelimeler: 'toplam / fazlası' (+), 'farkı / eksiği / kalan' (−), 'katı / her birinde' (×), 'eşit paylaştırma / kaç grup' (÷).",
-        "Kalanlı bölme problemlerinde 'tüm yolcuları taşımak için en az kaç otobüs gerekir?' gibi sorularda kalan için +1 araç eklenir!",
-        "Alışveriş ve taksit problemlerinde önce peşinatı toplam fiyattan çıkar, sonra kalan tutarı taksit sayısına böl.",
-        "Büyük çarpma/bölme işlemlerinden sonra zihinden tahmin yaparak cevabını test et."
+        "Taksit problemleri: Önce Toplam Fiyat − Peşinat = Kalan Borç, sonra Kalan Borç ÷ Taksit Sayısı.",
+        "Kalanlı bölme ('tüm yolcuları taşımak için en az kaç araç gerekir?'): Kalan > 0 ise Bölüme +1 eklenir!",
+        "Kalanlı bölme ('tam dolu kaç paket yapılabilir?'): Kalan paketlemeye yetmediği için yalnız Bölüm alınır!",
+        "Ters işlem problemlerinde sondan başa giderken her işlemin tersi yapılır (+ ↔ −, × ↔ ÷)."
       ],
       "notes": [
-        "Sorunun son cümlesini iki kez oku: 'Kalanı' mı soruyor yoksa 'Harcananı' mı?",
-        "Adım adım ara sonuçları kenara yazmak işlem hatasını %90 azaltır."
+        "İki kalanlı bölme arasındaki ince farka dikkat: 'Tüm eşyaları taşımak için en az kaç kutu?' (+1 ekle) vs 'Tam dolu kaç kutu hazırlanır?' (kalanı ekleme).",
+        "Soru içindeki 'her biri', 'fazlası', 'yarısı', 'katı' gibi ifadeleri sayısal işleme çevirirken acele etme."
       ],
       "workedExample": {
-        "problem": "Fiyatı 4.250 TL olan bir tableti almak için 850 TL peşinat ödeyen Zeynep, kalan borcu 5 eşit taksitte ödeyecektir. Bir taksit kaç TL’dir?",
+        "problem": "Bir okul gezisine 212 öğrenci ve 14 öğretmen katılacaktır. Her otobüs en fazla 36 kişi alabildiğine göre herkesin gitmesi için en az kaç otobüs kiralanmalıdır?",
         "steps": [
-          "Kalan borç: 4.250 − 850 = 3.400 TL.",
-          "Bir taksit tutarı: 3.400 ÷ 5 = 680 TL.",
-          "Sağlama: 680 × 5 = 3.400; 3.400 + 850 = 4.250 TL (Doğru!)."
+          "Toplam kişi sayısı = 212 + 14 = 226 kişi.",
+          "226 ÷ 36 = 6 bölüm, 10 kalan (6 × 36 = 216).",
+          "Kalan 10 kişi için de 1 otobüs gerekir → 6 + 1 = 7 otobüs."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 380 115\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"115\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"22\" width=\"80\" height=\"62\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"52\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1e40af\">1. ANLA</text><text x=\"52\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">Verilen/İstenen</text><text x=\"101\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"110\" y=\"22\" width=\"80\" height=\"62\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"150\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#92400e\">2. PLANLA</text><text x=\"150\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#78350f\">Hangi İşlem?</text><text x=\"199\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"208\" y=\"22\" width=\"76\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"246\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#166534\">3. ÇÖZ</text><text x=\"246\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#14532d\">Adım Adım</text><text x=\"293\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"302\" y=\"22\" width=\"68\" height=\"62\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#9333ea\" stroke-width=\"2\"/><text x=\"336\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#6b21a8\">4. TEST</text><text x=\"336\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#581c87\">Sağlama Yap</text><text x=\"190\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">İşlem Önceliği: Parantez ( ) → Çarpma/Bölme → Toplama/Çıkarma</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 380 115\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"115\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"22\" width=\"80\" height=\"62\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"52\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1e40af\">1. ANLA</text><text x=\"52\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">Verilen/İstenen</text><text x=\"101\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"110\" y=\"22\" width=\"80\" height=\"62\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"150\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#92400e\">2. PLANLA</text><text x=\"150\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#78350f\">İşlem Sırası</text><text x=\"199\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"208\" y=\"22\" width=\"76\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"246\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#166534\">3. ÇÖZ</text><text x=\"246\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#14532d\">Adım Adım</text><text x=\"293\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><rect x=\"302\" y=\"22\" width=\"68\" height=\"62\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#9333ea\" stroke-width=\"2\"/><text x=\"336\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#6b21a8\">4. TEST</text><text x=\"336\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" fill=\"#581c87\">Sağlama Yap</text><text x=\"190\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">İşlem Önceliği: Parantez ( ) → Çarpma/Bölme → Toplama/Çıkarma</text></svg>",
       "questions": [
         {
-          "prompt": "Her birinde 135 yolcu bulunan 6 uçak seferi ve ek olarak 190 yolcu taşıyan bir sefer daha yapılıyor. Toplam kaç yolcu taşınmıştır?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Tablodaki fiyatlara göre havalimanı kafesinden 4 sandviç menüsü, 3 taze meyve suyu ve 5 su alan bir ekip kasaya 1.000 TL veriyor. Kaç TL para üstü alır?",
+          "svg": "<svg viewBox=\"0 0 380 128\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"128\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"14\" width=\"348\" height=\"28\" rx=\"6\" fill=\"#0f172a\"/><text x=\"95\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">HAVALİMANI KAFE ÜRÜNÜ</text><text x=\"290\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#38bdf8\">BİRİM FİYAT</text><rect x=\"16\" y=\"46\" width=\"348\" height=\"24\" fill=\"#e0f2fe\"/><text x=\"34\" y=\"62\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Sandviç Menüsü</text><text x=\"290\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0369a1\">145 TL</text><rect x=\"16\" y=\"72\" width=\"348\" height=\"24\" fill=\"#ffffff\"/><text x=\"34\" y=\"88\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Taze Meyve Suyu</text><text x=\"290\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0369a1\">65 TL</text><rect x=\"16\" y=\"98\" width=\"348\" height=\"24\" fill=\"#e0f2fe\"/><text x=\"34\" y=\"114\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Su (500 mL)</text><text x=\"290\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0369a1\">20 TL</text></svg>",
           "options": [
-            "810",
-            "900",
-            "1.000",
-            "1.090"
+            "125 TL",
+            "145 TL",
+            "175 TL",
+            "225 TL"
           ],
-          "answer": 2,
-          "hint": "Önce 135 × 6’yı bul, sonra 190 ekle.",
-          "explanation": "135 × 6 = 810 yolcu. 810 + 190 = 1.000 yolcu."
+          "answer": 0,
+          "hint": "4×145 + 3×65 + 5×20 toplamını bul ve 1.000’den çıkar.",
+          "explanation": "Sandviç: 4×145=580 TL. Meyve suyu: 3×65=195 TL. Su: 5×20=100 TL. Toplam=875 TL. Para üstü=1.000−875=125 TL."
         },
         {
-          "prompt": "Bir havalimanı kütüphanesi için 6.400 TL’ye kitap alınıyor. 1.600 TL’si peşin ödenip kalan tutar 8 eşit taksite bölünüyor. Bir taksit kaç TL’dir?",
-          "options": [
-            "500 TL",
-            "600 TL",
-            "650 TL",
-            "800 TL"
-          ],
-          "answer": 1,
-          "hint": "Önce peşinatı çıkar: 6.400 − 1.600, sonra 8’e böl.",
-          "explanation": "Kalan = 6.400 − 1.600 = 4.800 TL. Bir taksit = 4.800 ÷ 8 = 600 TL."
-        },
-        {
-          "prompt": "195 öğrenci geziye gidecektir. Her servis minibüsü en fazla 18 öğrenci alabildiğine göre TÜM öğrencilerin gitmesi için en az kaç minibüs gerekir?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir havacılık müzesini ziyarete 238 öğrenci ve 14 öğretmen gidecektir. Her servis aracı en fazla 24 kişi taşıyabildiğine göre TÜM grubun gitmesi için en az kaç servis aracı gerekir?",
           "options": [
             "10",
             "11",
@@ -882,32 +1354,92 @@ window.FLIGHT_DATA = {
             "13"
           ],
           "answer": 1,
-          "hint": "195 ÷ 18 bölmesini yap; kalan öğrenciler için de bir araç gerekir!",
-          "explanation": "195 ÷ 18 = 10 bölüm, 15 kalan. Kalan 15 öğrenci için 1 minibüs daha gerekir: 10 + 1 = 11 minibüs."
+          "hint": "Öğretmenleri eklemeyi unutma! (238 + 14) ÷ 24 ve kalan varsa +1 araç!",
+          "explanation": "Toplam = 238 + 14 = 252 kişi. 252 ÷ 24 = 10 bölüm, 12 kalan. Kalan 12 kişi için +1 araç → 11 servis aracı."
         },
         {
-          "prompt": "Tanesi 45 TL olan defterlerden 12 adet, tanesi 25 TL olan kalemlerden 8 adet alan bir öğretmen kasaya 1.000 TL veriyor. Kaç TL para üstü alır?",
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Fiyatı 9.450 TL olan bir uçuş kumanda setini almak için 1.650 TL peşinat ödeyen Kerem, kalan borcu 12 eşit taksitte ödeyecektir. Bir taksit kaç TL’dir?",
           "options": [
-            "240 TL",
-            "260 TL",
-            "280 TL",
-            "360 TL"
+            "550 TL",
+            "620 TL",
+            "650 TL",
+            "700 TL"
+          ],
+          "answer": 2,
+          "hint": "Önce 9.450 − 1.650 = 7.800 TL kalan borcu bul, sonra 12’ye böl.",
+          "explanation": "Kalan borç = 9.450 − 1.650 = 7.800 TL. Bir taksit = 7.800 ÷ 12 = 650 TL."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir uçak deposunda 3.600 litre yakıt vardır. 1. saatte 780 litre, 2. saatte 1. saatten 140 litre FAZLA, 3. saatte ise 2. saatten 90 litre AZ yakıt harcanmıştır. Depoda kaç litre yakıt kalmıştır?",
+          "options": [
+            "970 L",
+            "1.070 L",
+            "1.170 L",
+            "1.270 L"
           ],
           "answer": 1,
-          "hint": "Defterler: 45×12, Kalemler: 25×8. Toplam harcamayı 1.000’den çıkar.",
-          "explanation": "Defterler = 45 × 12 = 540 TL. Kalemler = 25 × 8 = 200 TL. Toplam = 740 TL. Para üstü = 1.000 − 740 = 260 TL."
+          "hint": "1. saat=780, 2. saat=780+140=920, 3. saat=920−90=830. Hepsini toplayıp 3.600’den çıkar.",
+          "explanation": "Harcanan = 780 + 920 + 830 = 2.530 L. Kalan = 3.600 − 2.530 = 1.070 L."
         },
         {
-          "prompt": "Bir uçak deposunda 2.400 litre yakıt vardır. İlk saatte 650 litre, ikinci saatte ilk saatten 120 litre fazla yakıt harcanmıştır. Depoda kaç litre yakıt kalmıştır?",
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Bir kargo uçağında her birinde 18 kutu bulunan 15 palet vardır. Kutuların 42 tanesi ilk durakta indirilmiş, kalan kutular 12 minibüse eşit paylaştırılmıştır. Her minibüse kaç kutu yüklenmiştir?",
           "options": [
-            "980 L",
-            "1.080 L",
-            "1.120 L",
-            "1.630 L"
+            "17",
+            "18",
+            "19",
+            "21"
+          ],
+          "answer": 2,
+          "hint": "Önce 15 × 18 = 270 toplam kutuyu bul, 42’yi çıkar, 12’ye böl!",
+          "explanation": "Toplam = 15 × 18 = 270 kutu. Kalan = 270 − 42 = 228 kutu. 228 ÷ 12 = 19 kutu."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "Aklından bir sayı tutan Zeynep, sayıyı önce 6 ile çarpıp 45 ekliyor; bulduğu sonucu 3’e böldüğünde 65 elde ediyor. Zeynep’in başlangıçta tuttuğu sayı kaçtır?",
+          "options": [
+            "20",
+            "25",
+            "30",
+            "35"
+          ],
+          "answer": 1,
+          "hint": "Sondan başa ters işlem yap: 65 × 3 → − 45 → ÷ 6!",
+          "explanation": "65 × 3 = 195. 195 − 45 = 150. 150 ÷ 6 = 25."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Bir depodaki 430 adet uçak maketi her biri 16 maket alan kutulara TAM DOLU olacak şekilde yerleştirilecektir. En çok kaç kutu tam dolar ve dışarıda kaç maket artar?",
+          "options": [
+            "26 kutu tam dolar, 14 maket artar",
+            "27 kutu tam dolar, 2 maket artar",
+            "26 kutu tam dolar, 12 maket artar",
+            "25 kutu tam dolar, 30 maket artar"
           ],
           "answer": 0,
-          "hint": "2. saat = 650 + 120 = 770 L. Toplam harcananı 2.400’den çıkar.",
-          "explanation": "2. saat = 650 + 120 = 770 L. Toplam harcanan = 650 + 770 = 1.420 L. Kalan = 2.400 − 1.420 = 980 L."
+          "hint": "430 ÷ 16 bölmesini yap; 16 × 26 = 416!",
+          "explanation": "430 ÷ 16 = 26 bölüm, 14 kalan (26 × 16 = 416; 430 − 416 = 14)."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "Bir yolcu uçağı 4 günde toplam 3.480 km uçmuştur. İlk 3 gün her gün eşit ve 820 km uçtuğuna göre 4. gün kaç km uçmuştur?",
+          "options": [
+            "920 km",
+            "980 km",
+            "1.020 km",
+            "1.120 km"
+          ],
+          "answer": 2,
+          "hint": "İlk 3 gün: 3 × 820 = 2.460 km. Bunu 3.480’den çıkar.",
+          "explanation": "3 × 820 = 2.460 km. 4. gün = 3.480 − 2.460 = 1.020 km."
         }
       ]
     },
@@ -915,96 +1447,141 @@ window.FLIGHT_DATA = {
       "id": "basamak",
       "code": "KAZANIM 7",
       "shortTitle": "Çok Basamaklı Sayılar",
-      "title": "Altı Basamaktan Büyük Sayılar: Okuma, Yazma ve Çözümleme",
+      "title": "Altı Basamaktan Büyük Sayılar: Okuma, Yazma, Basamak Değeri ve Çözümleme",
       "outcome": "Altı basamaktan büyük sayıları okuma, yazma ve basamak değerlerini çözümleme",
       "accent": "#0d9488",
       "summary": [
-        "Altı basamaktan büyük (7, 8 ve 9 basamaklı) sayılar MİLYONLAR sınıfına girer. Sayıları kolay okumak için sağdan sola üçerli gruplara (bölüklere) ayırırız: Birler Bölüğü, Binler Bölüğü ve Milyonlar Bölüğü.",
-        "Okurken en soldaki bölükten başlarız: Bölükteki sayıyı okuyup sonuna bölük adını ('milyon', 'bin') ekleriz. Birler bölüğünün adı okunmaz!",
-        "Bir rakamın bulunduğu basamaktan dolayı kazandığı değere BASAMAK DEĞERİ, rakamın kendi değerine SAYI DEĞERİ denir. Çözümleme, sayının tüm basamak değerlerinin toplamı olarak yazılmasıdır."
+        "7, 8 ve 9 basamaklı sayılar MİLYONLAR sınıfında yer alır. Sayılar sağdan sola üçerli bölüklere ayrılır: Birler Bölüğü, Binler Bölüğü ve Milyonlar Bölüğü.",
+        "Okunuşu verilen bir sayıyı rakamla yazarken, milyonlar bölüğü dışındaki her bölükte mutlaka 3 basamak olmalıdır; eksik kalan yerler sıfır (0) ile doldurulur.",
+        "Bir rakamın bulunduğu basamaktaki değeri BASAMAK DEĞERİ, kendi değeri SAYI DEĞERİDİR. İki rakamın yer değiştirmesiyle sayının ne kadar artıp azaldığı basamak değerleri farkıyla bulunur."
       ],
-      "formula": "Basamak Değeri = Rakam × Basamak Adı  (Örn: 7 × 1.000.000 = 7.000.000)",
+      "formula": "Bölükler: [Milyonlar] . [Binler] . [Birler]   |   Basamak Değeri = Rakam × Basamak",
       "rules": [
-        "Bölükleri sağdan sola üçerli nokta veya boşlukla ayır: 123.456.789.",
-        "Bir bölükte 3 basamak yoksa (sayıyı yazarken) boş kalan yerlere mutlaka 0 koy! Örn: 'beş milyon on iki' = 5.000.012.",
-        "Sıfır (0) rakamının hangi basamakta olursa olsun basamak değeri her zaman 0’dır.",
-        "9 basamaklı en küçük doğal sayı 100.000.000, en büyük doğal sayı 999.999.999’dur."
+        "Okunmayan bir bölük varsa (örn: '305 milyon 42') o bölüğe '000' yazılır → 305.000.042.",
+        "Bir sayıda sıfır (0) rakamının hangi basamakta olursa olsun basamak değeri 0’dır.",
+        "Rakamları farklı en büyük 8 basamaklı sayı: 98.765.432; en küçük 7 basamaklı rakamları farklı sayı: 1.023.456.",
+        "Aynı rakam iki farklı basamakta bulunuyorsa basamak değerleri farkı büyük basamak değerinden küçüğünün çıkarılmasıyla bulunur."
       ],
       "notes": [
-        "En büyük yazılı tuzağı: Okunuşu verilen sayıda binler bölüğü yoksa (örneğin '42 milyon 75') binler bölüğüne '000' yazmayı sakın unutma → 42.000.075!",
-        "'Sayı değeri' ile 'Basamak değeri' farkına dikkat et: 60.000.000’da 6’nın sayı değeri 6, basamak değeri 60.000.000’dur."
+        "Bölük karıştırma tuzağı: 'Binler bölüğü 45, milyonlar bölüğü 7, birler bölüğü 8' denildiğinde sırayı MİLYONLAR–BİNLER–BİRLER diye kur → 7.045.008!",
+        "Sayı değeri ile basamak değerini aynı cümlede soran sorulara ekstra dikkat et."
       ],
       "workedExample": {
-        "problem": "'Üç yüz sekiz milyon kırk bin beş yüz altı' sayısını rakamla yazıp 4 rakamının basamak değerini bulunuz.",
+        "problem": "Milyonlar bölüğü 408, binler bölüğü 5 ve birler bölüğü 70 olan doğal sayıyı yazıp 5 rakamının basamak değerini bulunuz.",
         "steps": [
-          "Milyonlar bölüğü: 308",
-          "Binler bölüğü: 040 (üç basamağa tamamlamak için başına 0 gelir!)",
-          "Birler bölüğü: 506  →  Sayı: 308.040.506",
-          "4 rakamı on binler basamağındadır → Basamak değeri = 40.000."
+          "Milyonlar: 408 | Binler: 005 | Birler: 070.",
+          "Sayı: 408.005.070 (Dört yüz sekiz milyon beş bin yetmiş).",
+          "5 rakamı binler basamağındadır → Basamak değeri = 5.000."
         ]
       },
-      "diagramSvg": "<svg viewBox=\"0 0 390 135\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"135\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0284c7\"/><text x=\"71\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">MİLYONLAR BÖLÜĞÜ</text><rect x=\"136\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0d9488\"/><text x=\"195\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİNLER BÖLÜĞÜ</text><rect x=\"260\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#d97706\"/><text x=\"319\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİRLER BÖLÜĞÜ</text><rect x=\"12\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"71\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#0c4a6e\">245</text><rect x=\"136\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"195\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#134e4a\">807</text><rect x=\"260\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"319\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#78350f\">319</text><text x=\"195\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">İki yüz kırk beş milyon sekiz yüz yedi bin üç yüz on dokuz</text><text x=\"195\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Örnek: 8 rakamı yüz binler basamağında → Basamak değeri = 800.000</text></svg>",
+      "diagramSvg": "<svg viewBox=\"0 0 390 135\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"135\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0284c7\"/><text x=\"71\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">MİLYONLAR BÖLÜĞÜ</text><rect x=\"136\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0d9488\"/><text x=\"195\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİNLER BÖLÜĞÜ</text><rect x=\"260\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#d97706\"/><text x=\"319\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİRLER BÖLÜĞÜ</text><rect x=\"12\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"71\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#0c4a6e\">245</text><rect x=\"136\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"195\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#134e4a\">807</text><rect x=\"260\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"319\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#78350f\">319</text><text x=\"195\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">İki yüz kırk beş milyon sekiz yüz yedi bin üç yüz on dokuz</text><text x=\"195\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">8 rakamı yüz binler basamağında → Basamak değeri = 800.000</text></svg>",
       "questions": [
         {
-          "prompt": "'Yetmiş beş milyon dört yüz iki bin sekiz' sayısının rakamla yazılışı aşağıdakilerden hangisidir?",
-          "svg": "<svg viewBox=\"0 0 390 135\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"135\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0284c7\"/><text x=\"71\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">MİLYONLAR BÖLÜĞÜ</text><rect x=\"136\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0d9488\"/><text x=\"195\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİNLER BÖLÜĞÜ</text><rect x=\"260\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#d97706\"/><text x=\"319\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİRLER BÖLÜĞÜ</text><rect x=\"12\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"71\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#0c4a6e\">245</text><rect x=\"136\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"195\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#134e4a\">807</text><rect x=\"260\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"319\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#78350f\">319</text><text x=\"195\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">İki yüz kırk beş milyon sekiz yüz yedi bin üç yüz on dokuz</text><text x=\"195\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Örnek: 8 rakamı yüz binler basamağında → Basamak değeri = 800.000</text></svg>",
+          "type": "keypad",
+          "level": "Etkileşimli Kule Kodu",
+          "prompt": "KULE FREKANS KODU: Telsizden bildirilen 'Kırk iki milyon sekiz bin üç yüz beş' sayısını kokpit tuş takımından rakamla gir!",
+          "expectedDigits": "42008305",
+          "hint": "Milyonlar: 42 | Binler: 008 | Birler: 305. Eksik basamaklara 0 koymayı unutma!",
+          "explanation": "42 . 008 . 305 şeklinde yazılır (binler bölüğü 3 basamağa 008 olarak tamamlanır)."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Birler bölüğü 47, milyonlar bölüğü 206 ve binler bölüğü 9 olan 9 basamaklı doğal sayı aşağıdakilerden hangisidir?",
+          "svg": "<svg viewBox=\"0 0 390 135\" class=\"edu-svg\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"390\" height=\"135\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0284c7\"/><text x=\"71\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">MİLYONLAR BÖLÜĞÜ</text><rect x=\"136\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#0d9488\"/><text x=\"195\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİNLER BÖLÜĞÜ</text><rect x=\"260\" y=\"14\" width=\"118\" height=\"28\" rx=\"6\" fill=\"#d97706\"/><text x=\"319\" y=\"32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#ffffff\">BİRLER BÖLÜĞÜ</text><rect x=\"12\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"71\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#0c4a6e\">245</text><rect x=\"136\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"195\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#134e4a\">807</text><rect x=\"260\" y=\"48\" width=\"118\" height=\"40\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"319\" y=\"75\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"900\" letter-spacing=\"8\" fill=\"#78350f\">319</text><text x=\"195\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#0f172a\">İki yüz kırk beş milyon sekiz yüz yedi bin üç yüz on dokuz</text><text x=\"195\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">8 rakamı yüz binler basamağında → Basamak değeri = 800.000</text></svg>",
           "options": [
-            "75.420.008",
-            "75.402.008",
-            "75.402.080",
-            "750.402.008"
+            "206.090.047",
+            "206.009.047",
+            "47.206.009",
+            "206.900.047"
           ],
           "answer": 1,
-          "hint": "Milyonlar: 75 | Binler: 402 | Birler: 008.",
-          "explanation": "Her bölüğü 3 basamaklı düşünürsek: 75 . 402 . 008 olur."
+          "hint": "Sıraya dikkat! Milyonlar (206) — Binler (009) — Birler (047).",
+          "explanation": "Milyonlar: 206, Binler: 009, Birler: 047 → 206.009.047."
         },
         {
-          "prompt": "48.305.912 sayısında 3 rakamının basamak değeri kaçtır?",
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "374.587.129 sayısındaki 7 rakamlarının BASAMAK DEĞERLERİ FARKI kaçtır?",
           "options": [
-            "3.000",
-            "30.000",
-            "300.000",
-            "3.000.000"
-          ],
-          "answer": 2,
-          "hint": "3 rakamı binler bölüğünün yüzler (yüz binler) basamağında.",
-          "explanation": "3 rakamı yüz binler basamağında olduğu için basamak değeri 3 × 100.000 = 300.000’dir."
-        },
-        {
-          "prompt": "60.000.000 + 5.000.000 + 80.000 + 400 + 9 şeklinde çözümlenmiş doğal sayı hangisidir?",
-          "options": [
-            "65.800.409",
-            "65.080.409",
-            "60.580.409",
-            "65.008.409"
-          ],
-          "answer": 1,
-          "hint": "Yüz binler, binler ve onlar basamağı olmadığı için yerlerine 0 yaz.",
-          "explanation": "Milyonlar: 65, Binler: 080, Birler: 409 → 65.080.409."
-        },
-        {
-          "prompt": "109.004.070 sayısının doğru okunuşu aşağıdakilerden hangisidir?",
-          "options": [
-            "Yüz dokuz milyon dört yüz bin yetmiş",
-            "Yüz dokuz milyon kırk bin yetmiş",
-            "Yüz dokuz milyon dört bin yetmiş",
-            "On dokuz milyon dört bin yetmiş"
-          ],
-          "answer": 2,
-          "hint": "Bölükleri sırayla oku: 109 | 004 | 070.",
-          "explanation": "109 milyon, 4 bin, 70 → 'Yüz dokuz milyon dört bin yetmiş'."
-        },
-        {
-          "prompt": "824.619.357 sayısındaki 2 rakamının basamak değeri ile 6 rakamının sayı değerinin toplamı kaçtır?",
-          "options": [
-            "20.000.006",
-            "20.600.000",
-            "2.000.006",
-            "200.000.006"
+            "69.993.000",
+            "70.007.000",
+            "69.930.000",
+            "69.997.000"
           ],
           "answer": 0,
-          "hint": "Dikkat: 2’nin BASAMAK değeri, 6’nın SAYI değeri soruluyor!",
-          "explanation": "2 on milyonlar basamağında → 20.000.000. 6’nın sayı değeri → 6. Toplam = 20.000.006."
+          "hint": "İlk 7 on milyonlar basamağında (70.000.000), ikinci 7 binler basamağında (7.000).",
+          "explanation": "70.000.000 − 7.000 = 69.993.000."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "500.000.000 + 8.000.000 + 400.000 + 6.000 + 90 + 3 şeklinde çözümlenmiş sayının binler bölüğündeki rakamların toplamı kaçtır?",
+          "options": [
+            "10",
+            "13",
+            "18",
+            "19"
+          ],
+          "answer": 0,
+          "hint": "Önce sayıyı yaz: 508.406.093. Binler bölüğü '406'dır!",
+          "explanation": "Sayı = 508.406.093. Binler bölüğü 406 → Rakamları toplamı = 4 + 0 + 6 = 10."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "48.295.610 sayısında yüz binler basamağındaki rakam ile on binler basamağındaki rakam yer değiştirirse sayının değeri nasıl değişir?",
+          "options": [
+            "700.000 artar",
+            "630.000 artar",
+            "630.000 azalır",
+            "70.000 artar"
+          ],
+          "answer": 1,
+          "hint": "290.000 yerine 920.000 gelir! 920.000 − 290.000 farkını hesapla.",
+          "explanation": "Yüz binlerde 2, on binlerde 9 var (290.000). Yer değişince 920.000 olur. 920.000 − 290.000 = 630.000 artar."
+        },
+        {
+          "type": "mcq",
+          "level": "Yeni Nesil",
+          "prompt": "Rakamları birbirinden FARKLI, 7 basamaklı EN KÜÇÜK doğal sayının yüz binler basamağındaki rakam kaçtır?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 0,
+          "hint": "Sayı 0 ile başlayamaz: 1.023.456 şeklinde yazılır!",
+          "explanation": "Rakamları farklı en küçük 7 basamaklı sayı 1.023.456’dır. Yüz binler basamağında 0 bulunur."
+        },
+        {
+          "type": "mcq",
+          "level": "Orta",
+          "prompt": "705.000.018 sayısının doğru okunuşu aşağıdakilerden hangisidir?",
+          "options": [
+            "Yetmiş beş milyon on sekiz",
+            "Yedi yüz beş milyon bin on sekiz",
+            "Yedi yüz beş milyon on sekiz",
+            "Yedi yüz beş milyon yüz seksen"
+          ],
+          "answer": 2,
+          "hint": "Binler bölüğünün tamamı 000 olduğu için 'bin' kelimesi okunmaz!",
+          "explanation": "705 milyon, binler bölüğü boş (000), birler bölüğü 18 → 'Yedi yüz beş milyon on sekiz'."
+        },
+        {
+          "type": "mcq",
+          "level": "Zor",
+          "prompt": "642.819.305 sayısındaki 4 rakamının BASAMAK DEĞERİ ile 8 rakamının SAYI DEĞERİNİN toplamı kaçtır?",
+          "options": [
+            "40.000.008",
+            "40.800.000",
+            "4.000.008",
+            "40.000.800"
+          ],
+          "answer": 0,
+          "hint": "4 on milyonlar basamağında (40.000.000); 8’in ise SAYI değeri (8) soruluyor!",
+          "explanation": "4’ün basamak değeri = 40.000.000. 8’in sayı değeri = 8. Toplam = 40.000.008."
         }
       ]
     }

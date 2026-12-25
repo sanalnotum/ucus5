@@ -1,11 +1,13 @@
-const CACHE_NAME = 'yildiray-ucus-5sinif-v2';
+const CACHE_NAME = 'yildiray-ucus-5sinif-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './data-5sinif.js',
+  './questions-gen.js',
   './audio.js',
   './sim.js',
+  './certificate.js',
   './app.js',
   './manifest.json',
   './logo.png',
