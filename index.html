@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Uçuş 5.Sınıf" />
+  <meta name="apple-mobile-web-app-title" content="Uçuş Ortaokul" />
   <meta name="theme-color" content="#091426" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <title>Görevimiz: Uçuş Simülatörü v4 | Yıldıray Hoca</title>
+  <title>Görevimiz: Uçuş Simülatörü v5 Ortaokul | Yıldıray Hoca</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -20,8 +20,8 @@
       <div class="brand-area">
         <img src="./logo.png" alt="Logo" class="brand-logo" />
         <div class="brand-text">
-          <h1>GÖREVİMİZ: UÇUŞ SİMÜLATÖRÜ <span class="ver-pill">v4</span></h1>
-          <p>5. Sınıf 2. Dönem 2. Yazılı • <strong>Hazırlayan: Yıldıray Hoca</strong></p>
+          <h1>GÖREVİMİZ: UÇUŞ SİMÜLATÖRÜ <span class="ver-pill">v5 PRO</span></h1>
+          <p>Ortaokul (5–6–7–8. Sınıf) Matematik • <strong>Hazırlayan: Yıldıray Hoca</strong></p>
         </div>
       </div>
 
@@ -33,10 +33,25 @@
       </nav>
 
       <div class="header-actions">
-        <button id="btnOpenSettings" class="icon-pill" title="Ses ve Kokpit Ayarları">⚙️ Ayarlar</button>
-        <button id="btnOpenGuide" class="icon-pill" title="Kullanım Kılavuzu">❓ Kılavuz</button>
+        <button id="btnOpenHomework" class="icon-pill accent" type="button" title="Seçili ayarlarla tek linkle ödev paylaş">🔗 Ödev Linki</button>
+        <button id="btnOpenSettings" class="icon-pill" type="button" title="Ses ve Kokpit Ayarları">⚙️ Ayarlar</button>
+        <button id="btnOpenGuide" class="icon-pill" type="button" title="Kullanım Kılavuzu">❓ Kılavuz</button>
       </div>
     </header>
+
+    <!-- Ortaokul Sınıf Seçim Şeridi (5, 6, 7, 8. Sınıf) -->
+    <div id="gradeBar" class="grade-bar">
+      <div class="grade-bar-inner">
+        <span class="grade-bar-label">🎓 SINIF SEÇ:</span>
+        <div id="gradeTabs" class="grade-tabs">
+          <button type="button" class="grade-tab active" data-grade="5">5. Sınıf <small>7 Konu</small></button>
+          <button type="button" class="grade-tab" data-grade="6">6. Sınıf <small>6 Konu</small></button>
+          <button type="button" class="grade-tab" data-grade="7">7. Sınıf <small>9 Konu</small></button>
+          <button type="button" class="grade-tab" data-grade="8">8. Sınıf <small>13 Konu</small></button>
+        </div>
+        <span id="gradeBarSub" class="grade-bar-sub">Doğal Sayılar, Çevre-Alan, Çokgenler &amp; Çember</span>
+      </div>
+    </div>
 
     <!-- 1. HANGAR & UÇUŞ PLANLAMA -->
     <main id="screen-hangar" class="screen active">
@@ -44,16 +59,18 @@
         <div class="hangar-hero">
           <div class="hero-left">
             <div class="hero-badges-row">
-              <span class="hero-tag">5. SINIF 2. DÖNEM 2. YAZILI PRO</span>
+              <span id="heroGradeTag" class="hero-tag">5. SINIF MATEMATİK YAZILI PRO</span>
               <span id="heroRankPill" class="rank-pill">🪖 Öğrenci Pilot</span>
               <span id="heroBankPill" class="bank-pill">💰 0 Hangar Puanı</span>
             </div>
             <h2>Uçuş Planını Hazırla, Yeni Nesil Sorularla Zirveye Uç</h2>
-            <p>Uçağını, gövde boyanı, haritanı, saat dilimini, hava durumunu ve kazanım filtreni seç. Rüzgâr koridorlarını kullan, fırtınalardan çık, kusursuz iniş yap!</p>
+            <p>Sınıfını, uçağını, haritanı ve görevini seç. <strong>TCG Anadolu</strong> gemisine in, yangın söndür, <strong>Yazılı Zeplini</strong>’ni devir ve PNG sertifikanı kazan!</p>
           </div>
           <div class="pilot-input-box">
-            <label for="inpPilotName">Pilot Adı (Arşiv & Sertifika)</label>
+            <label for="inpPilotName">1. Pilot Adı (Arşiv &amp; Sertifika)</label>
             <input type="text" id="inpPilotName" placeholder="Örn: Kaptan Efe" maxlength="24" />
+            <label class="race-toggle-lbl"><input type="checkbox" id="chkRaceMode" /> 🏁 2 Kişilik Sıralı Yarış</label>
+            <input type="text" id="inpPilot2Name" class="hidden" placeholder="2. Pilot Adı (Örn: Kaptan Ada)" maxlength="24" />
           </div>
         </div>
 
@@ -183,7 +200,7 @@
     <main id="screen-academy" class="screen">
       <div class="academy-layout">
         <aside class="academy-sidebar">
-          <div class="sidebar-title">7 Yazılı Kazanımı</div>
+          <div id="academySidebarTitle" class="sidebar-title">5. Sınıf Kazanımları</div>
           <div id="academyUnitList" class="unit-list"></div>
         </aside>
 
@@ -299,9 +316,20 @@
 
         <div id="archiveStatsGrid" class="kpi-grid"></div>
 
+        <section class="panel-card blackbox-panel">
+          <div class="blackbox-head">
+            <div>
+              <h3>📦 Kara Kutu (Tekrar Edilecek Yanlış Sorular)</h3>
+              <p class="muted-sm">Yanlış çözdüğün sorular burada toplanır. Doğru çözdüğünde veya Kara Kutu Uçuşunda otomatik temizlenir.</p>
+            </div>
+            <button id="btnLaunchBlackbox" class="btn-launch" style="padding:9px 16px;font-size:0.86rem" type="button">✈️ Kara Kutu Uçuşu Başlat</button>
+          </div>
+          <div id="blackboxList" class="blackbox-list"></div>
+        </section>
+
         <div class="archive-two-col">
           <section class="panel-card">
-            <h3>7 Kazanım Bazlı Başarı Durumu</h3>
+            <h3 id="archiveMasteryTitle">Kazanım Bazlı Başarı Durumu</h3>
             <div id="masteryList" class="mastery-list"></div>
           </section>
 
@@ -320,9 +348,19 @@
       <div class="guide-hero">
         <img src="./logo.png" alt="Logo" class="guide-logo" />
         <div>
-          <span class="hero-tag">SÜRÜM 4.0 • GERÇEKÇİ GRAFİK & KOLAY TABLET KONTROLÜ</span>
+          <span class="hero-tag">SÜRÜM 5.0 PRO • ORTAOKUL (5–6–7–8. SINIF) PWA</span>
           <h2 id="guideTitle">Görevimiz: Uçuş Simülatörü — Kullanım Kılavuzu</h2>
           <p class="creator-line">Hazırlayan: <strong>Yıldıray Hoca</strong> • Yıldıray Hoca'nın Matematik Stüdyosu</p>
+        </div>
+      </div>
+
+      <div class="guide-grade-picker">
+        <span class="guide-grade-lbl">🎓 Önce Sınıfını Seç (İstediğin zaman üstten değiştirebilirsin):</span>
+        <div id="guideGradeBtns" class="grade-tabs">
+          <button type="button" class="grade-tab active" data-guide-grade="5">5. Sınıf</button>
+          <button type="button" class="grade-tab" data-guide-grade="6">6. Sınıf</button>
+          <button type="button" class="grade-tab" data-guide-grade="7">7. Sınıf</button>
+          <button type="button" class="grade-tab" data-guide-grade="8">8. Sınıf</button>
         </div>
       </div>
 
@@ -344,8 +382,8 @@
         </div>
         <div class="guide-step">
           <div class="step-num">4</div>
-          <h4>56 Yeni Nesil Soru, Karalama Tahtası & Sertifika</h4>
-          <p>7 yazılı kazanımının tamamı, <strong>✏️ Karalama Tahtası</strong>, sonsuz dinamik soru motoru, rütbe/rozetler, kilitli <strong>KAAN-5X</strong> ve tek tıkla <strong>PNG Pilot Sertifikası</strong> seninle!</p>
+          <h4>174 Yeni Nesil Soru, TCG Anadolu, Zeplin Boss &amp; Kara Kutu</h4>
+          <p>5–8. sınıfın <strong>35 kazanımı</strong>, <strong>Yangın Söndürme</strong>, <strong>TCG Anadolu</strong> inişi, <strong>Yazılı Zeplini</strong>, <strong>✏️ Karalama Tahtası</strong>, <strong>Kara Kutu</strong>, <strong>Gamepad/Jiroskop</strong> ve <strong>PNG Sertifika</strong>!</p>
         </div>
       </div>
 
@@ -441,10 +479,18 @@
 
       <div class="setting-row col">
         <div class="slider-head">
-          <strong>🔔 Efekt, Radar & Soru Sesleri</strong>
-          <span id="lblSfxVol">85%</span>
+          <strong>🔔 Efekt, Radar &amp; Soru Sesleri</strong>
+          <span id="lblSfxVol">88%</span>
         </div>
-        <input type="range" id="rngSfxVol" min="0" max="100" value="85" />
+        <input type="range" id="rngSfxVol" min="0" max="100" value="88" />
+      </div>
+
+      <div class="setting-row col">
+        <div class="slider-head">
+          <strong>🎵 Kokpit Arka Plan Müziği</strong>
+          <span id="lblMusicVol">22%</span>
+        </div>
+        <input type="range" id="rngMusicVol" min="0" max="100" value="22" />
       </div>
 
       <div class="setting-row">
@@ -471,6 +517,17 @@
 
       <div class="setting-row">
         <div>
+          <strong>📱 Eğerek Yönlendirme (Jiroskop)</strong>
+          <p>Tableti veya telefonu sağa-sola yatırarak uçağı yönlendir. (Bluetooth Gamepad otomatik çalışır!)</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="chkGyro" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
           <strong>🖐️ Solak Kokpit Modu</strong>
           <p>Joystick’i sağa, Ateş ve Yakıt İkmal butonlarını sola taşır.</p>
         </div>
@@ -488,7 +545,7 @@
   <div id="formulaModal" class="modal" role="dialog" aria-modal="true">
     <div class="modal-card formula-modal-card">
       <div class="modal-simple-head">
-        <h3>📘 5. Sınıf 2. Yazılı Hızlı Formül & Kurallar Kartı</h3>
+        <h3 id="formulaModalTitle">📘 Hızlı Formül &amp; Kurallar Kartı</h3>
         <button id="btnCloseFormula" class="icon-pill dark" type="button">✕</button>
       </div>
       <div id="formulaCheatList" class="cheat-list"></div>
@@ -503,6 +560,7 @@
       <h2 id="debriefTitle">Güvenli İniş!</h2>
       <p id="debriefReason" class="debrief-reason"></p>
       <div id="debriefNewBadges" class="new-badges-banner hidden"></div>
+      <div id="debriefRaceBox" class="race-result-box hidden"></div>
       <div id="debriefStats" class="debrief-stats-grid"></div>
       <p class="debrief-saved-note">✔ Uçuş puanların ve rozetlerin Pilot Arşivine kaydedildi.</p>
       <div class="debrief-actions">
@@ -514,7 +572,28 @@
     </div>
   </div>
 
-  <script src="./data-5sinif.js"></script>
+  <!-- ÖĞRETMEN TEK LİNKLE ÖDEV PAYLAŞIM MODALI -->
+  <div id="homeworkModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card settings-modal-card">
+      <div class="modal-simple-head">
+        <h3>🔗 Tek Linkle Özel Ödev Görevi Oluştur</h3>
+        <button id="btnCloseHomework" class="icon-pill" type="button">✕</button>
+      </div>
+      <p style="margin:0;color:#cbd5e1;font-size:0.9rem;">Hangar’da seçtiğin <strong>Sınıf, Harita, Saat, Görev ve Kazanım Filtresi</strong> bu linkin içine gömülür. Öğrenciler linke tıkladığında doğrudan senin ayarladığın görevle başlar!</p>
+      <textarea id="txtHomeworkUrl" class="hw-url-box" readonly rows="3"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btnCopyHomework" class="btn-launch" style="flex:1" type="button">📋 Linki Kopyala</button>
+        <button id="btnCloseHomework2" class="btn-secondary" type="button">Kapat</button>
+      </div>
+      <div id="hwCopyMsg" class="hidden" style="color:#6ee7b7;font-weight:800;font-size:0.88rem;text-align:center;">✔ Ödev linki panoya kopyalandı! WhatsApp veya sınıfta paylaşabilirsin.</div>
+    </div>
+  </div>
+
+  <script src="./data-core.js"></script>
+  <script src="./data-5.js"></script>
+  <script src="./data-6.js"></script>
+  <script src="./data-7.js"></script>
+  <script src="./data-8.js"></script>
   <script src="./questions-gen.js"></script>
   <script src="./audio.js"></script>
   <script src="./sim.js"></script>

@@ -1,7 +1,7 @@
 {
-  "name": "Görevimiz: Uçuş Simülatörü v4 — 5. Sınıf Matematik",
-  "short_name": "Uçuş 5.Sınıf",
-  "description": "Yıldıray Hoca'nın Matematik Stüdyosu — 5. Sınıf 2. Dönem 2. Yazılı Gerçekçi Uçuş Simülatörü PWA",
+  "name": "Görevimiz: Uçuş Simülatörü v5 — Ortaokul Matematik",
+  "short_name": "Uçuş Ortaokul",
+  "description": "Yıldıray Hoca'nın Matematik Stüdyosu — 5, 6, 7 ve 8. Sınıf Yazılı Hazırlık Uçuş Simülatörü PWA",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -95,6 +95,10 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
       this.popups = [];
       this.waterGlints = [];
       this.towers = [];
+      this.carrier = null;
+      this.aiTraffic = [];
+      this.trafficWarnCd = 0;
+      this.boss = null;
 
       this.lockedTarget = null;
       this.lockHoldTime = 0;
@@ -175,6 +179,9 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         questionsCorrect: 0,
         stormsSurvived: 0,
         perfectLanding: false,
+        carrierLanded: false,
+        firesExtinguished: 0,
+        bossDefeated: false,
         distanceKm: 0,
         timeOfDay: this.timeOfDay,
         weather: this.weather
@@ -214,6 +221,7 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
       this.resize();
       if (window.flightAudio) {
         window.flightAudio.startEngine(this.aircraft.engineType);
+        window.flightAudio.startMusic();
       }
 
       const firstWp = this.waypoints.length ? this.waypoints[0].label : this.destAirport.name;
@@ -243,7 +251,7 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         cancelAnimationFrame(this.rafId);
         this.rafId = null;
       }
-      if (window.flightAudio) window.flightAudio.stopEngine();
+      if (window.flightAudio) { window.flightAudio.stopEngine(); window.flightAudio.stopMusic(); }
     }
 
     setPaused(flag) {
@@ -252,8 +260,10 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
       if (window.flightAudio) {
         if (this.paused) {
           window.flightAudio.stopEngine();
+          window.flightAudio.stopMusic();
         } else if (this.running && !this.ended && this.plane && this.plane.fuel > 0) {
           window.flightAudio.startEngine(this.aircraft.engineType);
+          window.flightAudio.startMusic();
         }
       }
     }
@@ -416,6 +426,31 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         return;
       }
 
+      if (contextType === 'boss' && this.boss && this.boss.alive) {
+        if (isCorrect) {
+          this.boss.shields = Math.max(0, this.boss.shields - 1);
+          this.combo += 1;
+          const pts = 250 + this.combo * 40;
+          if (this.boss.shields <= 0) {
+            this.boss.alive = false;
+            this.stats.bossDefeated = true;
+            this._spawnBurst(this.boss.x, this.boss.y, '#f97316', 44);
+            this._spawnBurst(this.boss.x, this.boss.y, '#fef08a', 26);
+            this.addScore(pts + 300, `🎈 ZEPLİN İMHA! +${pts + 300}`, '#fbbf24');
+            this._emitATC('Kule: Muhteşem! Yazılı Zeplini imha edildi, varış pisti artık serbest!');
+          } else {
+            this.addScore(pts, `🛡️ KALKAN KIRILDI! (${this.boss.shields} KALDI) +${pts}`, '#38bdf8');
+            this._emitATC(`Kule: Harika! Zeplinin ${this.boss.shields} kalkanı kaldı, tekrar kilitlen!`);
+          }
+        } else {
+          this.combo = 0;
+          this.addScore(-60, 'KALKAN DAYANDI! -60 PUAN', '#fb7185');
+          this._emitATC('Kule: Zeplin kalkanı kırılmadı, tekrar ateş et!');
+        }
+        this._emitHud();
+        return;
+      }
+
       if (isCorrect) {
         this.combo += 1;
         const pts = 200 + this.combo * 40;
@@ -444,7 +479,11 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         }
       }
 
-      if (window.flightAudio) window.flightAudio.playMissile();
+      const isFireMode = this.mission.mode === 'fire';
+      if (window.flightAudio) {
+        if (isFireMode) window.flightAudio.playWaterDrop();
+        else window.flightAudio.playMissile();
+      }
       const offsets = this.hasTwinMissile ? [-12, 12] : [0];
       offsets.forEach((off) => {
         const px = this.plane.x + Math.cos(this.plane.angle) * 24 + Math.cos(this.plane.angle + Math.PI / 2) * off;
@@ -1075,6 +1114,45 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         }
       }
 
+      // TCG Anadolu Aircraft Carrier cruising in open water
+      this.carrier = {
+        baseX: this.worldW * 0.50,
+        baseY: this.worldH * 0.86,
+        x: this.worldW * 0.50,
+        y: this.worldH * 0.86,
+        angle: 0,
+        landed: false
+      };
+
+      // AI Civil Air Traffic (3 airliners cruising across airspace)
+      this.aiTraffic = [];
+      for (let i = 0; i < 3; i++) {
+        this.aiTraffic.push({
+          x: 260 + rand() * (this.worldW - 520),
+          y: 220 + rand() * (this.worldH - 440),
+          angle: rand() * Math.PI * 2,
+          speed: 1.45 + rand() * 0.45,
+          callsign: `THY-${104 + i * 37}`
+        });
+      }
+      this.trafficWarnCd = 0;
+
+      // Boss Zeppelin (when Boss Final mode is active)
+      if (this.mission.bossMode) {
+        this.boss = {
+          baseX: clamp(dx - Math.cos(routeAngle) * 185, 220, this.worldW - 220),
+          baseY: clamp(dy - Math.sin(routeAngle) * 185, 220, this.worldH - 220),
+          x: 0, y: 0,
+          shields: 3,
+          alive: true,
+          phase: 0
+        };
+        this.boss.x = this.boss.baseX;
+        this.boss.y = this.boss.baseY;
+      } else {
+        this.boss = null;
+      }
+
       // Volumetric Soft Cumulus Clouds
       this.clouds = [];
       for (let i = 0; i < 20; i++) {
@@ -1262,6 +1340,33 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         if (c.x - c.r > this.worldW) c.x = -c.r;
       });
 
+      // TCG Anadolu Carrier slow cruise & touchdown bonus
+      if (this.carrier) {
+        const prevCx = this.carrier.x;
+        this.carrier.x = this.carrier.baseX + Math.sin(this.elapsed * 0.14) * 260;
+        this.carrier.angle = this.carrier.x >= prevCx ? 0 : Math.PI;
+        if (!this.carrier.landed && Math.hypot(this.plane.x - this.carrier.x, this.plane.y - this.carrier.y) < 74) {
+          this.carrier.landed = true;
+          this.stats.carrierLanded = true;
+          this.plane.fuel = Math.min(this.plane.maxFuel, this.plane.fuel + 35);
+          if (window.flightAudio) window.flightAudio.playRefuelComplete();
+          this._spawnBurst(this.carrier.x, this.carrier.y, '#fbbf24', 24);
+          this.addScore(200, '⚓ TCG ANADOLU İNİŞ! +200 • +35% YAKIT', '#fbbf24');
+          this._emitATC('TCG Anadolu Kule: Güverteye harika dokunuş Kaptan! İkmal yapıldı, kalkış serbest.');
+        }
+      }
+
+      // AI Civil Air Traffic cruise + proximity advisory
+      if (this.trafficWarnCd > 0) this.trafficWarnCd = Math.max(0, this.trafficWarnCd - dt);
+      for (const tr of this.aiTraffic) {
+        tr.x = (tr.x + Math.cos(tr.angle) * tr.speed * 50 * dt + this.worldW) % this.worldW;
+        tr.y = (tr.y + Math.sin(tr.angle) * tr.speed * 50 * dt + this.worldH) % this.worldH;
+        if (this.trafficWarnCd <= 0 && Math.hypot(this.plane.x - tr.x, this.plane.y - tr.y) < 125) {
+          this.trafficWarnCd = 14;
+          this._emitATC(`Kule: Trafik uyarısı! ${tr.callsign} yolcu uçağı yakınında, dikkatli geç Kaptan.`);
+        }
+      }
+
       // 7. Waypoints (Generous 78px capture!)
       if (this.activeWaypointIdx < this.waypoints.length) {
         const wp = this.waypoints[this.activeWaypointIdx];
@@ -1318,6 +1423,16 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
       // 10. Radar Targets: Lock-on, Auto-Fire, and Close Fly-Over Engagement!
       let closestTarget = null;
       let closestDist = this.effectiveLockRange;
+      if (this.boss && this.boss.alive) {
+        this.boss.phase += dt * 0.7;
+        this.boss.x = this.boss.baseX + Math.cos(this.boss.phase) * 48;
+        this.boss.y = this.boss.baseY + Math.sin(this.boss.phase * 1.4) * 32;
+        const db = Math.hypot(this.plane.x - this.boss.x, this.plane.y - this.boss.y);
+        if (db < closestDist + 80) {
+          closestDist = db;
+          closestTarget = this.boss;
+        }
+      }
       for (const tg of this.targets) {
         if (!tg.alive) continue;
         tg.phase += tg.orbitSpd * dt;
@@ -1385,20 +1500,44 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
           r: 3.2, color: Math.random() > 0.4 ? '#fbbf24' : '#e2e8f0', life: 0.32, maxLife: 0.32
         });
 
-        if (m.target && m.target.alive && Math.hypot(m.x - m.target.x, m.y - m.target.y) < 36) {
-          m.target.alive = false;
+        const hitRad = (m.target === this.boss) ? 58 : 38;
+        if (m.target && m.target.alive && Math.hypot(m.x - m.target.x, m.y - m.target.y) < hitRad) {
           m.life = 0;
-          this.stats.targetsHit += 1;
-          if (window.flightAudio) window.flightAudio.playExplosion();
-          this._spawnBurst(m.target.x, m.target.y, '#f97316', 32);
-          this._spawnBurst(m.target.x, m.target.y, '#fef08a', 18);
-          this._spawnBurst(m.target.x, m.target.y, '#94a3b8', 12);
-          this.shakeMag = Math.max(this.shakeMag, 5);
-          this.addScore(150, '🎯 HEDEF İMHA! +150', '#fbbf24');
-          if (this.cb.onRequestQuestion) {
-            this.setPaused(true);
-            this.cb.onRequestQuestion('target', `🎯 Hedef #${m.target.id} İmha Kontrolü`);
-            break;
+          if (m.target === this.boss) {
+            if (window.flightAudio) window.flightAudio.playExplosion();
+            this._spawnBurst(m.target.x, m.target.y, '#38bdf8', 26);
+            this.shakeMag = Math.max(this.shakeMag, 5);
+            if (this.cb.onRequestQuestion) {
+              this.setPaused(true);
+              this.cb.onRequestQuestion('boss', `🎈 Yazılı Zeplini Kalkanı (${this.boss.shields}/3)`);
+              break;
+            }
+          } else {
+            m.target.alive = false;
+            this.stats.targetsHit += 1;
+            const isFire = this.mission.mode === 'fire';
+            if (isFire) {
+              this.stats.firesExtinguished += 1;
+              if (window.flightAudio) window.flightAudio.playWaterDrop();
+              this._spawnBurst(m.target.x, m.target.y, '#38bdf8', 32);
+              this._spawnBurst(m.target.x, m.target.y, '#e0f2fe', 20);
+              this.addScore(150, '💧 YANGIN SÖNDÜRÜLDÜ! +150', '#38bdf8');
+            } else {
+              if (window.flightAudio) window.flightAudio.playExplosion();
+              this._spawnBurst(m.target.x, m.target.y, '#f97316', 32);
+              this._spawnBurst(m.target.x, m.target.y, '#fef08a', 18);
+              this._spawnBurst(m.target.x, m.target.y, '#94a3b8', 12);
+              this.shakeMag = Math.max(this.shakeMag, 5);
+              this.addScore(150, '🎯 HEDEF İMHA! +150', '#fbbf24');
+            }
+            if (this.cb.onRequestQuestion) {
+              this.setPaused(true);
+              this.cb.onRequestQuestion(
+                isFire ? 'target' : 'target',
+                isFire ? `🔥 Yangın #${m.target.id} Söndürme Raporu` : `🎯 Hedef #${m.target.id} İmha Kontrolü`
+              );
+              break;
+            }
           }
         }
       }
@@ -1775,11 +1914,89 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D
         ctx.restore();
       }
 
+      // TCG Anadolu Aircraft Carrier
+      if (this.carrier) {
+        ctx.save();
+        ctx.translate(this.carrier.x, this.carrier.y);
+        // Sea wake foam
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(-60, 0, 42, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Hull & flight deck
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = this.carrier.landed ? '#34d399' : '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-66, -20, 132, 40, 10);
+        ctx.fill(); ctx.stroke();
+        // Deck stripe & island superstructure
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.6; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(-54, 0); ctx.lineTo(54, 0); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(10, -20, 24, 9);
+        ctx.fillStyle = '#fef08a'; ctx.font = '900 10.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(this.carrier.landed ? '⚓ TCG ANADOLU (TAMAM)' : '⚓ TCG ANADOLU (+200)', 0, 34);
+        ctx.restore();
+      }
+
+      // AI Civil Air Traffic
+      this.aiTraffic.forEach((tr) => {
+        ctx.save();
+        ctx.translate(tr.x, tr.y);
+        ctx.rotate(tr.angle);
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.beginPath();
+        ctx.moveTo(16, 0); ctx.lineTo(-4, -15); ctx.lineTo(-8, -14); ctx.lineTo(-3, 0);
+        ctx.lineTo(-8, 14); ctx.lineTo(-4, 15); ctx.closePath();
+        ctx.fill();
+        ctx.rotate(-tr.angle);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+        ctx.font = '700 9.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(tr.callsign, 0, -18);
+        ctx.restore();
+      });
+
+      // Giant Yazılı Zeplini (Boss)
+      if (this.boss && this.boss.alive) {
+        const b = this.boss;
+        const isL = b === this.lockedTarget;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        // Energy Shield Rings (1 per remaining shield)
+        for (let s = 1; s <= b.shields; s++) {
+          ctx.strokeStyle = isL ? 'rgba(244, 63, 94, 0.75)' : 'rgba(56, 189, 248, 0.65)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 44 + s * 9 + Math.sin(this.elapsed * 5 + s) * 2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        // Armored Zeppelin Hull
+        const zg = ctx.createLinearGradient(-44, -22, 44, 22);
+        zg.addColorStop(0, '#7c3aed'); zg.addColorStop(0.5, '#c084fc'); zg.addColorStop(1, '#4c1d95');
+        ctx.fillStyle = zg; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.ellipse(0, 0, 46, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 11.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`🎈 ZEPLİN (${b.shields} KALKAN)`, 0, 4);
+        ctx.restore();
+      }
+
       this.targets.forEach((tg) => {
         if (!tg.alive) return;
         const isLocked = tg === this.lockedTarget;
+        const isFire = this.mission.mode === 'fire';
         ctx.save();
         ctx.translate(tg.x, tg.y);
+        if (isFire) {
+          const fl = 28 + Math.sin(this.elapsed * 11 + tg.id) * 5;
+          ctx.fillStyle = isLocked ? 'rgba(239, 68, 68, 0.34)' : 'rgba(249, 115, 22, 0.28)';
+          ctx.beginPath(); ctx.arc(0, 0, fl, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '24px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🔥', 0, 8);
+          ctx.fillStyle = '#fde68a'; ctx.font = '900 11px sans-serif';
+          ctx.fillText(isLocked ? 'SU BOŞALT!' : `YANGIN ${tg.id}`, 0, -24);
+          ctx.restore();
+          return;
+        }
 
         // Radar ring
         ctx.fillStyle = isLocked ? 'rgba(244, 63, 94, 0.28)' : 'rgba(245, 158, 11, 0.22)';

@@ -1,9 +1,13 @@
-const CACHE_NAME = 'yildiray-ucus-5sinif-v4';
+const CACHE_NAME = 'yildiray-ucus-ortaokul-v5-2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './data-5sinif.js',
+  './data-core.js',
+  './data-5.js',
+  './data-6.js',
+  './data-7.js',
+  './data-8.js',
   './questions-gen.js',
   './audio.js',
   './sim.js',

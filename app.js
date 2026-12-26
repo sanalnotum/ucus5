@@ -1,14 +1,15 @@
 (function () {
-  const DATA = window.FLIGHT_DATA;
+  const CORE = window.FLIGHT_CORE;
   const QGEN = window.QuestionGenerator;
   const AUDIO = window.flightAudio;
   const CERT = window.PilotCertificate;
 
-  const STORAGE_KEY = 'yildiray_ucus_5sinif_v3_store';
-  const PILOT_KEY = 'yildiray_ucus_pilot_name_v3';
+  const STORAGE_KEY = 'yildiray_ucus_ortaokul_v5_pro';
+  const PILOT_KEY = 'yildiray_ucus_pilot_v5';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   const appState = {
+    grade: '5',
     screen: 'hangar',
     aircraftIdx: 0,
     liveryId: 'default',
@@ -18,7 +19,7 @@
     missionIdx: 0,
     timeOfDay: 'day',
     weather: 'dynamic',
-    selectedUnits: DATA.units.map((u) => u.id),
+    selectedUnits: [],
 
     academyUnitIdx: 0,
     academyQIdx: 0,
@@ -30,16 +31,36 @@
     activeQuestionContext: null,
     activeNoHints: false,
     sim: null,
-    pausedBySettings: false
+    pausedBySettings: false,
+
+    // 2-Player Pass & Play Race state
+    raceMode: false,
+    raceTurn: 0,
+    raceResults: []
   };
 
-  // ==================== KALICI VERİ & KARİYER YÖNETİMİ ====================
+  function getUnits(grade) {
+    const g = String(grade || appState.grade);
+    return (window.GRADE_UNITS && window.GRADE_UNITS[g]) || [];
+  }
+
+  function getGradeInfo(grade) {
+    const g = String(grade || appState.grade);
+    return CORE.grades.find((x) => x.id === g) || CORE.grades[0];
+  }
+
+  // ==================== KALICI VERİ, KARİYER & KARA KUTU ====================
   function defaultStore() {
     const mastery = {};
-    DATA.units.forEach((u) => { mastery[u.id] = { correct: 0, wrong: 0 }; });
+    ['5', '6', '7', '8'].forEach((g) => {
+      getUnits(g).forEach((u) => {
+        mastery[u.id] = { correct: 0, wrong: 0 };
+      });
+    });
     return {
       flights: [],
       mastery,
+      blackbox: [],
       careerPoints: 0,
       bankPoints: 0,
       upgrades: { extra_tank: false, long_radar: false, twin_missile: false },
@@ -50,14 +71,19 @@
         perfectLandings: 0,
         nightLandings: 0,
         stormsSurvived: 0,
-        finalExamsDone: 0
+        finalExamsDone: 0,
+        carrierLandings: 0,
+        firesDone: 0,
+        bossesDefeated: 0
       },
       settings: {
         masterSound: true,
-        engineVol: 50,
+        engineVol: 45,
         sfxVol: 88,
+        musicVol: 22,
         atcVoice: true,
         autoFire: true,
+        gyro: false,
         leftHanded: false
       }
     };
@@ -69,22 +95,16 @@
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (!raw) return def;
       const mergedMastery = { ...def.mastery, ...(raw.mastery || {}) };
-      DATA.units.forEach((u) => { if (!mergedMastery[u.id]) mergedMastery[u.id] = { correct: 0, wrong: 0 }; });
       return {
         flights: Array.isArray(raw.flights) ? raw.flights : [],
         mastery: mergedMastery,
+        blackbox: Array.isArray(raw.blackbox) ? raw.blackbox : [],
         careerPoints: Number(raw.careerPoints) || 0,
         bankPoints: Number(raw.bankPoints) || 0,
         upgrades: { ...def.upgrades, ...(raw.upgrades || {}) },
         badges: Array.isArray(raw.badges) ? raw.badges : [],
         counters: { ...def.counters, ...(raw.counters || {}) },
-        settings: {
-          ...def.settings,
-          ...(raw.settings || {}),
-          atcVoice: raw.settings && raw.settings.v4Migrated ? raw.settings.atcVoice : true,
-          autoFire: raw.settings && raw.settings.autoFire !== undefined ? raw.settings.autoFire : true,
-          v4Migrated: true
-        }
+        settings: { ...def.settings, ...(raw.settings || {}) }
       };
     } catch (_) {
       return def;
@@ -96,12 +116,12 @@
   }
 
   function getRankInfo(careerPoints) {
-    let cur = DATA.ranks[0];
+    let cur = CORE.ranks[0];
     let next = null;
-    for (let i = 0; i < DATA.ranks.length; i++) {
-      if (careerPoints >= DATA.ranks[i].minPts) {
-        cur = DATA.ranks[i];
-        next = DATA.ranks[i + 1] || null;
+    for (let i = 0; i < CORE.ranks.length; i++) {
+      if (careerPoints >= CORE.ranks[i].minPts) {
+        cur = CORE.ranks[i];
+        next = CORE.ranks[i + 1] || null;
       }
     }
     return { current: cur, next };
@@ -112,32 +132,15 @@
     return store.careerPoints >= ac.unlockPts || store.badges.length >= ac.unlockBadges;
   }
 
-  function recordAnswerInStore(unitId, isCorrect, academyBonus = false) {
-    const store = loadStore();
-    if (!store.mastery[unitId]) store.mastery[unitId] = { correct: 0, wrong: 0 };
-    if (isCorrect) {
-      store.mastery[unitId].correct += 1;
-      if (academyBonus) {
-        store.careerPoints += 50;
-        store.bankPoints += 50;
-      }
-    } else {
-      store.mastery[unitId].wrong += 1;
-    }
-    evaluateBadges(store);
-    saveStore(store);
-  }
-
   function evaluateBadges(store) {
     const newlyEarned = [];
     const earn = (id) => {
       if (!store.badges.includes(id)) {
         store.badges.push(id);
-        const def = DATA.badges.find((b) => b.id === id);
+        const def = CORE.badges.find((b) => b.id === id);
         if (def) newlyEarned.push(def);
       }
     };
-
     const c = store.counters;
     if (c.safeLandings >= 1) earn('first_landing');
     if (c.safeLandings >= 3) earn('fuel_master');
@@ -146,43 +149,78 @@
     if (c.nightLandings >= 1) earn('night_hawk');
     if (c.stormsSurvived >= 1) earn('storm_hunter');
     if (c.finalExamsDone >= 1) earn('captain_exam');
+    if (c.carrierLandings >= 1) earn('carrier_ace');
+    if (c.firesDone >= 1) earn('fire_hero');
+    if (c.bossesDefeated >= 1) earn('zeppelin_slayer');
 
     let totC = 0, totW = 0;
     Object.values(store.mastery).forEach((m) => { totC += m.correct; totW += m.wrong; });
     if (totC + totW >= 20 && (totC / (totC + totW)) >= 0.85) earn('math_genius');
-
     return newlyEarned;
   }
 
-  function saveFlightRecord(result) {
+  function recordAnswerInStore(unit, question, isCorrect, academyBonus = false) {
     const store = loadStore();
-    const ac = DATA.aircrafts[appState.aircraftIdx];
-    const mp = DATA.maps[appState.mapIdx];
+    if (!store.mastery[unit.id]) store.mastery[unit.id] = { correct: 0, wrong: 0 };
+    if (isCorrect) {
+      store.mastery[unit.id].correct += 1;
+      // Clear from Black Box if solved correctly!
+      store.blackbox = store.blackbox.filter((b) => !(b.grade === appState.grade && b.prompt === question.prompt));
+      if (academyBonus) {
+        store.careerPoints += 50;
+        store.bankPoints += 50;
+      }
+    } else {
+      store.mastery[unit.id].wrong += 1;
+      const exists = store.blackbox.some((b) => b.grade === appState.grade && b.prompt === question.prompt);
+      if (!exists) {
+        store.blackbox.unshift({
+          grade: appState.grade,
+          unitId: unit.id,
+          unitTitle: unit.shortTitle,
+          prompt: question.prompt,
+          explanation: question.explanation,
+          date: new Date().toLocaleDateString('tr-TR')
+        });
+        store.blackbox = store.blackbox.slice(0, 40);
+      }
+    }
+    evaluateBadges(store);
+    saveStore(store);
+  }
+
+  function saveFlightRecord(result, pilotNameOverride) {
+    const store = loadStore();
+    const ac = CORE.aircrafts[appState.aircraftIdx];
+    const mp = CORE.maps[appState.mapIdx];
     const origin = mp.airports[appState.originIdx];
     const dest = mp.airports[appState.destIdx];
-    const ms = DATA.missionTypes[appState.missionIdx];
-    const pilotName = (document.getElementById('inpPilotName').value || '').trim() || 'Kaptan Pilot';
+    const ms = CORE.missionTypes[appState.missionIdx];
+    const pilotName = pilotNameOverride || (document.getElementById('inpPilotName').value || '').trim() || 'Kaptan Pilot';
 
     store.careerPoints += result.score;
     store.bankPoints += result.score;
     store.counters.totalTargets += result.stats.targetsHit || 0;
     store.counters.stormsSurvived += result.stats.stormsSurvived || 0;
+    if (result.stats.carrierLanded) store.counters.carrierLandings += 1;
+    if (result.stats.bossDefeated) store.counters.bossesDefeated += 1;
     if (result.success) {
       store.counters.safeLandings += 1;
       if (result.stats.perfectLanding) store.counters.perfectLandings += 1;
       if (result.stats.timeOfDay === 'night') store.counters.nightLandings += 1;
-      if (ms.examMode) store.counters.finalExamsDone += 1;
+      if (ms.mode === 'fire') store.counters.firesDone += 1;
+      if (ms.bossMode) store.counters.finalExamsDone += 1;
     }
 
     store.flights.unshift({
       id: Date.now(),
       date: new Date().toLocaleString('tr-TR'),
+      grade: appState.grade,
       pilot: pilotName,
       aircraft: ac.name,
       map: mp.name,
       route: `${origin.code} → ${dest.code}`,
       mission: ms.name,
-      timeOfDay: result.stats.timeOfDay,
       score: result.score,
       success: result.success,
       perfect: !!result.stats.perfectLanding,
@@ -197,24 +235,61 @@
     return newlyEarned;
   }
 
-  // ==================== AYARLAR (SES & SOLAK KOKPİT) ====================
+  // ==================== SINIF DEĞİŞTİRME (5 / 6 / 7 / 8) ====================
+  function setActiveGrade(gradeId, keepSelectedUnits = false) {
+    const g = String(gradeId);
+    if (!['5', '6', '7', '8'].includes(g)) return;
+    appState.grade = g;
+    appState.academyUnitIdx = 0;
+    appState.academyQIdx = 0;
+    appState.academyDynamicQ = null;
+    if (!keepSelectedUnits) {
+      appState.selectedUnits = getUnits(g).map((u) => u.id);
+    }
+
+    // Sync Grade Tabs everywhere (Top Bar + Opening Guide Modal)
+    document.querySelectorAll('[data-grade]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.grade === g);
+    });
+    document.querySelectorAll('[data-guide-grade]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.guideGrade === g);
+    });
+
+    const gInfo = getGradeInfo(g);
+    document.getElementById('gradeBarSub').textContent = gInfo.subtitle;
+    document.getElementById('heroGradeTag').textContent = `${g}. SINIF MATEMATİK YAZILI PRO`;
+    document.getElementById('academySidebarTitle').textContent = `${g}. Sınıf Kazanımları (${getUnits(g).length})`;
+    document.getElementById('archiveMasteryTitle').textContent = `${g}. Sınıf Kazanım Başarı Durumu`;
+    document.getElementById('formulaModalTitle').textContent = `📘 ${g}. Sınıf Hızlı Formül & Kurallar Kartı`;
+
+    renderFormulaCheatSheet();
+    if (appState.screen === 'hangar') renderHangar();
+    if (appState.screen === 'academy') renderAcademy();
+    if (appState.screen === 'archive') renderArchive();
+  }
+
+  // ==================== AYARLAR (SES, MÜZİK, JİROSKOP, SOLAK) ====================
   function applySettingsToRuntime(s) {
     AUDIO.setEnabled(s.masterSound);
-    AUDIO.setVolumes(s.engineVol / 100, s.sfxVol / 100);
+    AUDIO.setVolumes(s.engineVol / 100, s.sfxVol / 100, (s.musicVol !== undefined ? s.musicVol : 22) / 100);
     AUDIO.setAtcVoice(s.atcVoice);
 
     const ctrl = document.getElementById('cockpitControls');
     if (ctrl) ctrl.classList.toggle('left-handed', !!s.leftHanded);
 
-    // Sync inputs
     document.getElementById('chkMasterSound').checked = !!s.masterSound;
     document.getElementById('rngEngineVol').value = s.engineVol;
     document.getElementById('lblEngineVol').textContent = `${s.engineVol}%`;
     document.getElementById('rngSfxVol').value = s.sfxVol;
     document.getElementById('lblSfxVol').textContent = `${s.sfxVol}%`;
+    const mVol = s.musicVol !== undefined ? s.musicVol : 22;
+    document.getElementById('rngMusicVol').value = mVol;
+    document.getElementById('lblMusicVol').textContent = `${mVol}%`;
     document.getElementById('chkAtcVoice').checked = !!s.atcVoice;
     document.getElementById('chkAutoFire').checked = s.autoFire !== false;
+    document.getElementById('chkGyro').checked = !!s.gyro;
     document.getElementById('chkLeftHanded').checked = !!s.leftHanded;
+
     if (appState.sim) appState.sim.setAutoFire(s.autoFire !== false);
     const afBtn = document.getElementById('btnToggleAutoFire');
     if (afBtn) {
@@ -258,6 +333,7 @@
   function renderHangar() {
     const store = loadStore();
     const rank = getRankInfo(store.careerPoints).current;
+    const units = getUnits();
 
     document.getElementById('heroRankPill').textContent = `${rank.icon} ${rank.name} (${store.careerPoints} P)`;
     document.getElementById('heroBankPill').textContent = `💰 ${store.bankPoints} Hangar Puanı`;
@@ -266,14 +342,12 @@
     const pilotInp = document.getElementById('inpPilotName');
     if (savedPilot && !pilotInp.value) pilotInp.value = savedPilot;
 
-    // Ensure selected aircraft is unlocked
-    if (!isAircraftUnlocked(DATA.aircrafts[appState.aircraftIdx], store)) {
+    if (!isAircraftUnlocked(CORE.aircrafts[appState.aircraftIdx], store)) {
       appState.aircraftIdx = 0;
     }
 
-    // Aircrafts (5 including lockable KAAN-5X)
     const acGrid = document.getElementById('aircraftGrid');
-    acGrid.innerHTML = DATA.aircrafts.map((ac, idx) => {
+    acGrid.innerHTML = CORE.aircrafts.map((ac, idx) => {
       const unlocked = isAircraftUnlocked(ac, store);
       const bars = Object.entries(ac.stats).map(([k, v]) => `
         <div class="stat-row">
@@ -299,19 +373,15 @@
     acGrid.querySelectorAll('[data-ac]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.ac);
-        if (!isAircraftUnlocked(DATA.aircrafts[idx], loadStore())) {
-          AUDIO.playWrong();
-          return;
-        }
+        if (!isAircraftUnlocked(CORE.aircrafts[idx], loadStore())) { AUDIO.playWrong(); return; }
         AUDIO.playClick();
         appState.aircraftIdx = idx;
         renderHangar();
       });
     });
 
-    // Livery Chips
     const livEl = document.getElementById('liveryChips');
-    livEl.innerHTML = DATA.liveries.map((lv) => {
+    livEl.innerHTML = CORE.liveries.map((lv) => {
       const unlocked = store.careerPoints >= lv.unlockPts;
       return `
         <button type="button" class="chip-btn ${appState.liveryId === lv.id ? 'active' : ''} ${!unlocked ? 'locked' : ''}" data-livery="${lv.id}">
@@ -320,10 +390,9 @@
         </button>
       `;
     }).join('');
-
     livEl.querySelectorAll('[data-livery]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const lv = DATA.liveries.find((l) => l.id === btn.dataset.livery);
+        const lv = CORE.liveries.find((l) => l.id === btn.dataset.livery);
         if (!lv || loadStore().careerPoints < lv.unlockPts) { AUDIO.playWrong(); return; }
         AUDIO.playClick();
         appState.liveryId = lv.id;
@@ -331,31 +400,28 @@
       });
     });
 
-    // Maps
     const mapGrid = document.getElementById('mapGrid');
-    mapGrid.innerHTML = DATA.maps.map((mp, idx) => {
+    mapGrid.innerHTML = CORE.maps.map((mp, idx) => {
       const grad = `linear-gradient(135deg, ${mp.theme.water} 0%, ${mp.theme.shallow} 45%, ${mp.theme.land} 72%, ${mp.theme.peak} 100%)`;
       return `
         <button type="button" class="select-card ${idx === appState.mapIdx ? 'selected' : ''}" data-map="${idx}">
-          <div class="map-banner" style="background:${grad}">${mp.airports.length} Havalimanı</div>
+          <div class="map-banner" style="background:${grad}">${mp.airports.length} Havalimanı • TCG Anadolu</div>
           <div class="card-title">${mp.name}</div>
           <p class="card-desc">${mp.subtitle}</p>
         </button>
       `;
     }).join('');
-
     mapGrid.querySelectorAll('[data-map]').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
         appState.mapIdx = Number(btn.dataset.map);
         appState.originIdx = 0;
-        appState.destIdx = Math.min(2, DATA.maps[appState.mapIdx].airports.length - 1);
+        appState.destIdx = Math.min(2, CORE.maps[appState.mapIdx].airports.length - 1);
         renderHangar();
       });
     });
 
-    // Airports
-    const airports = DATA.maps[appState.mapIdx].airports;
+    const airports = CORE.maps[appState.mapIdx].airports;
     if (appState.originIdx >= airports.length) appState.originIdx = 0;
     if (appState.destIdx >= airports.length || appState.destIdx === appState.originIdx) {
       appState.destIdx = (appState.originIdx + 1) % airports.length;
@@ -363,24 +429,22 @@
     document.getElementById('selOrigin').innerHTML = airports.map((ap, i) => `<option value="${i}" ${i === appState.originIdx ? 'selected' : ''}>${ap.code} — ${ap.name}</option>`).join('');
     document.getElementById('selDest').innerHTML = airports.map((ap, i) => `<option value="${i}" ${i === appState.destIdx ? 'selected' : ''}>${ap.code} — ${ap.name}</option>`).join('');
 
-    // Missions (6 types)
     const msGrid = document.getElementById('missionGrid');
-    msGrid.innerHTML = DATA.missionTypes.map((ms, idx) => `
+    msGrid.innerHTML = CORE.missionTypes.map((ms, idx) => `
       <button type="button" class="select-card ${idx === appState.missionIdx ? 'selected' : ''}" data-ms="${idx}">
         <div class="card-title-row">
           <span class="card-title">${ms.name}</span>
-          <span class="card-pill ${ms.examMode ? 'emerald' : 'amber'}">${ms.badge}</span>
+          <span class="card-pill ${ms.bossMode ? 'emerald' : 'amber'}">${ms.badge}</span>
         </div>
         <p class="card-desc">${ms.desc}</p>
         <div class="mission-meta">
           <span class="meta-chip">⛽ %${ms.startFuel}</span>
-          <span class="meta-chip">🎯 ${ms.targets} Hedef</span>
+          <span class="meta-chip">${ms.mode === 'fire' ? '🔥' : '🎯'} ${ms.targets} Görev</span>
           <span class="meta-chip">📍 ${ms.waypoints} Kapı</span>
           ${ms.noHints ? '<span class="meta-chip">🚫 İpuçsuz</span>' : ''}
         </div>
       </button>
     `).join('');
-
     msGrid.querySelectorAll('[data-ms]').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
@@ -389,13 +453,12 @@
       });
     });
 
-    // Topic Filter Chips
+    // Topic Filter Chips for active grade
     const topicEl = document.getElementById('topicFilterChips');
-    topicEl.innerHTML = DATA.units.map((u) => {
+    topicEl.innerHTML = units.map((u) => {
       const on = appState.selectedUnits.includes(u.id);
       return `<button type="button" class="chip-btn ${on ? 'active' : ''}" data-topic="${u.id}">${on ? '✔ ' : ''}${u.shortTitle}</button>`;
     }).join('');
-
     topicEl.querySelectorAll('[data-topic]').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
@@ -415,15 +478,16 @@
   }
 
   function updateLaunchSummary() {
-    const ac = DATA.aircrafts[appState.aircraftIdx];
-    const mp = DATA.maps[appState.mapIdx];
+    const ac = CORE.aircrafts[appState.aircraftIdx];
+    const mp = CORE.maps[appState.mapIdx];
     const o = mp.airports[appState.originIdx];
     const d = mp.airports[appState.destIdx];
-    const ms = DATA.missionTypes[appState.missionIdx];
+    const ms = CORE.missionTypes[appState.missionIdx];
+    const totalU = getUnits().length;
     const tLbl = appState.timeOfDay === 'night' ? '🌙 Gece' : appState.timeOfDay === 'sunset' ? '🌇 Gün Batımı' : '☀️ Gündüz';
-    const wLbl = appState.weather === 'dynamic' ? '⛈️ Dinamik Hava' : '🌤️ Açık Hava';
+    const raceLbl = document.getElementById('chkRaceMode').checked ? ' • 🏁 2P Yarış' : '';
     document.getElementById('launchSummaryText').textContent =
-      `${ac.name} • ${o.code} ➜ ${d.code} • ${tLbl} • ${wLbl} • ${ms.name} (${appState.selectedUnits.length}/7 Kazanım)`;
+      `${appState.grade}. Sınıf (${appState.selectedUnits.length}/${totalU} Konu) • ${ac.name} • ${o.code} ➜ ${d.code} • ${tLbl} • ${ms.name}${raceLbl}`;
   }
 
   // ==================== 2. FİLO YÜKSELTMELERİ & ROZETLER ====================
@@ -443,13 +507,11 @@
         `Kariyer Puanı: ${store.careerPoints} P • Sonraki rütbe: ${next.icon} ${next.name} (${next.minPts} P — %${pct})`;
     } else {
       document.getElementById('rankProgressFill').style.width = '100%';
-      document.getElementById('rankProgressText').textContent =
-        `Kariyer Puanı: ${store.careerPoints} P • En yüksek rütbeye ulaştın!`;
+      document.getElementById('rankProgressText').textContent = `Kariyer Puanı: ${store.careerPoints} P • En yüksek rütbeye ulaştın!`;
     }
 
-    // Upgrades
     const upEl = document.getElementById('upgradesGrid');
-    upEl.innerHTML = DATA.upgrades.map((up) => {
+    upEl.innerHTML = CORE.upgrades.map((up) => {
       const owned = !!store.upgrades[up.id];
       const canBuy = !owned && store.bankPoints >= up.cost;
       return `
@@ -466,10 +528,9 @@
         </div>
       `;
     }).join('');
-
     upEl.querySelectorAll('[data-buy]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const up = DATA.upgrades.find((u) => u.id === btn.dataset.buy);
+        const up = CORE.upgrades.find((u) => u.id === btn.dataset.buy);
         const st = loadStore();
         if (!up || st.upgrades[up.id] || st.bankPoints < up.cost) { AUDIO.playWrong(); return; }
         st.bankPoints -= up.cost;
@@ -480,9 +541,8 @@
       });
     });
 
-    // Badges
     const bdEl = document.getElementById('badgesGrid');
-    bdEl.innerHTML = DATA.badges.map((b) => {
+    bdEl.innerHTML = CORE.badges.map((b) => {
       const earned = store.badges.includes(b.id);
       return `
         <div class="badge-card ${earned ? 'earned' : 'locked'}">
@@ -495,9 +555,8 @@
     }).join('');
   }
 
-  // ==================== ETKİLEŞİMLİ SORU RENDER MOTORU (MCQ + KEYPAD + GRID) ====================
+  // ==================== ETKİLEŞİMLİ SORU RENDER MOTORU ====================
   function renderInteractiveQuestion(container, q, opts) {
-    // opts: { onAnswer(isCorrect, userSummary), disabled, preAnsweredPick }
     const type = q.type || 'mcq';
 
     if (type === 'keypad') {
@@ -515,9 +574,7 @@
         </div>
       `;
       const disp = container.querySelector('#kpDisplay');
-      const refresh = () => {
-        disp.textContent = digits ? QGEN.formatDigits(digits) : '_ _ _';
-      };
+      const refresh = () => { disp.textContent = digits ? QGEN.formatDigits(digits) : '_ _ _'; };
       container.querySelectorAll('[data-kp]').forEach((b) => {
         b.addEventListener('click', () => {
           AUDIO.playClick();
@@ -531,54 +588,35 @@
       container.querySelector('#kpSubmit').addEventListener('click', () => {
         if (!digits) { AUDIO.playWrong(); return; }
         container.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-        const ok = digits === String(q.expectedDigits);
-        opts.onAnswer(ok, QGEN.formatDigits(digits));
+        opts.onAnswer(digits === String(q.expectedDigits), QGEN.formatDigits(digits));
       });
       return;
     }
 
     if (type === 'grid-draw') {
-      const maxR = q.maxRows || 6;
-      const maxC = q.maxCols || 8;
-      let selR = 2;
-      let selC = 3;
-
+      const maxR = q.maxRows || 6, maxC = q.maxCols || 8;
+      let selR = 2, selC = 3;
       container.innerHTML = `
         <div class="grid-draw-box">
           <div class="grid-draw-controls">
-            <div class="stepper">
-              <span>Satır (Kısa/Dikey):</span>
-              <button type="button" class="step-btn" data-step="r-">-</button>
-              <strong id="gdRows">${selR}</strong>
-              <button type="button" class="step-btn" data-step="r+">+</button>
-            </div>
-            <div class="stepper">
-              <span>Sütun (Yatay):</span>
-              <button type="button" class="step-btn" data-step="c-">-</button>
-              <strong id="gdCols">${selC}</strong>
-              <button type="button" class="step-btn" data-step="c+">+</button>
-            </div>
+            <div class="stepper"><span>Satır:</span><button type="button" class="step-btn" data-step="r-">-</button><strong id="gdRows">${selR}</strong><button type="button" class="step-btn" data-step="r+">+</button></div>
+            <div class="stepper"><span>Sütun:</span><button type="button" class="step-btn" data-step="c-">-</button><strong id="gdCols">${selC}</strong><button type="button" class="step-btn" data-step="c+">+</button></div>
           </div>
           <div id="gdReadout" class="grid-live-readout"></div>
           <div id="gdBoard" class="unit-grid-board" style="grid-template-columns:repeat(${maxC}, auto)"></div>
           <button type="button" id="gdSubmit" class="btn-launch" style="padding:10px 24px">✔ DİKDÖRTGENİ ONAYLA</button>
         </div>
       `;
-
       const board = container.querySelector('#gdBoard');
       const readout = container.querySelector('#gdReadout');
       const renderBoard = () => {
         container.querySelector('#gdRows').textContent = selR;
         container.querySelector('#gdCols').textContent = selC;
-        const area = selR * selC;
-        const perim = 2 * (selR + selC);
-        readout.textContent = `Seçili Pist: ${selR} × ${selC}  •  Alan = ${area} br²  •  Çevre = ${perim} br`;
-
+        readout.textContent = `Seçili Pist: ${selR} × ${selC}  •  Alan = ${selR * selC} br²  •  Çevre = ${2 * (selR + selC)} br`;
         const cells = [];
         for (let r = 1; r <= maxR; r++) {
           for (let c = 1; c <= maxC; c++) {
-            const active = r <= selR && c <= selC;
-            cells.push(`<div class="unit-cell ${active ? 'active' : ''}" data-gr="${r}" data-gc="${c}"></div>`);
+            cells.push(`<div class="unit-cell ${r <= selR && c <= selC ? 'active' : ''}" data-gr="${r}" data-gc="${c}"></div>`);
           }
         }
         board.innerHTML = cells.join('');
@@ -586,13 +624,11 @@
           cell.addEventListener('click', () => {
             if (container.querySelector('#gdSubmit').disabled) return;
             AUDIO.playClick();
-            selR = Number(cell.dataset.gr);
-            selC = Number(cell.dataset.gc);
+            selR = Number(cell.dataset.gr); selC = Number(cell.dataset.gc);
             renderBoard();
           });
         });
       };
-
       container.querySelectorAll('[data-step]').forEach((b) => {
         b.addEventListener('click', () => {
           AUDIO.playClick();
@@ -604,20 +640,15 @@
           renderBoard();
         });
       });
-
       container.querySelector('#gdSubmit').addEventListener('click', () => {
         container.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-        const area = selR * selC;
-        const perim = 2 * (selR + selC);
-        const ok = (area === q.targetArea) && (!q.targetPerimeter || perim === q.targetPerimeter);
+        const ok = (selR * selC === q.targetArea) && (!q.targetPerimeter || 2 * (selR + selC) === q.targetPerimeter);
         opts.onAnswer(ok, `${selR}×${selC}`);
       });
-
       renderBoard();
       return;
     }
 
-    // Standard High-Quality MCQ
     const chosen = opts.preAnsweredPick;
     container.innerHTML = `
       <div class="q-options-grid">
@@ -636,7 +667,6 @@
         }).join('')}
       </div>
     `;
-
     if (chosen === undefined) {
       container.querySelectorAll('[data-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -657,9 +687,11 @@
   // ==================== 3. AKADEMİ ====================
   function renderAcademy() {
     const store = loadStore();
-    const listEl = document.getElementById('academyUnitList');
+    const units = getUnits();
+    if (appState.academyUnitIdx >= units.length) appState.academyUnitIdx = 0;
 
-    listEl.innerHTML = DATA.units.map((u, idx) => {
+    const listEl = document.getElementById('academyUnitList');
+    listEl.innerHTML = units.map((u, idx) => {
       const st = store.mastery[u.id] || { correct: 0, wrong: 0 };
       const total = st.correct + st.wrong;
       const pct = total ? Math.round((st.correct / total) * 100) : 0;
@@ -673,7 +705,6 @@
         </button>
       `;
     }).join('');
-
     listEl.querySelectorAll('[data-unit]').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
@@ -684,7 +715,7 @@
       });
     });
 
-    const u = DATA.units[appState.academyUnitIdx];
+    const u = units[appState.academyUnitIdx];
     const isDynamic = !!appState.academyDynamicQ;
     const q = isDynamic ? appState.academyDynamicQ : u.questions[appState.academyQIdx];
     const ansKey = isDynamic ? `dyn_${u.id}_${appState.academyDynamicQ._uid}` : `${u.id}_${appState.academyQIdx}`;
@@ -693,39 +724,25 @@
     const paper = document.getElementById('academyCard');
     paper.innerHTML = `
       <div class="study-header">
-        <span class="study-code-badge" style="background:${u.accent}">${u.code}</span>
+        <span class="study-code-badge" style="background:${u.accent}">${appState.grade}. SINIF • ${u.area}</span>
         <h2>${u.title}</h2>
         <p class="study-outcome"><strong>Kazanım:</strong> ${u.outcome}</p>
       </div>
-
       <div class="study-diagram-box">${u.diagramSvg}</div>
-
-      <div class="study-prose">
-        ${u.summary.map((p) => `<p>${p}</p>`).join('')}
-      </div>
-
+      <div class="study-prose">${u.summary.map((p) => `<p>${p}</p>`).join('')}</div>
       <div class="formula-callout" style="border-left-color:${u.accent}">
         <div class="callout-lbl">ALTIN FORMÜL / TEMEL İLKE</div>
         <div class="callout-val">${u.formula}</div>
       </div>
-
       <div class="study-two-col">
-        <div class="info-box rules">
-          <h3>📌 Temel Kurallar</h3>
-          <ul>${u.rules.map((r) => `<li>${r}</li>`).join('')}</ul>
-        </div>
-        <div class="info-box notes">
-          <h3>⭐ Yıldıray Hoca'dan Kritik Notlar</h3>
-          <ul>${u.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
-        </div>
+        <div class="info-box rules"><h3>📌 Temel Kurallar</h3><ul>${u.rules.map((r) => `<li>${r}</li>`).join('')}</ul></div>
+        <div class="info-box notes"><h3>⭐ Yıldıray Hoca'dan Kritik Notlar</h3><ul>${u.notes.map((n) => `<li>${n}</li>`).join('')}</ul></div>
       </div>
-
       <div class="worked-example-box">
         <h3>✏️ Adım Adım Çözümlü Yazılı Örneği</h3>
         <p class="worked-problem">${u.workedExample.problem}</p>
         <ol class="worked-steps">${u.workedExample.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
       </div>
-
       <div class="practice-zone">
         <div class="practice-head">
           <h3>🎯 Yazılı Soruları ${isDynamic ? '(Dinamik Üretim)' : `(${appState.academyQIdx + 1} / ${u.questions.length})`}</h3>
@@ -741,7 +758,6 @@
             </div>
           </div>
         </div>
-
         <div class="q-card-inline">
           <div class="q-meta-pills"><span class="q-level-pill">${q.level || 'Yazılı Sorusu'}</span></div>
           ${q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : ''}
@@ -749,7 +765,7 @@
           <div id="academyInteractiveHost"></div>
           ${savedRes ? `
             <div class="q-feedback-box ${savedRes.ok ? 'ok' : 'err'}">
-              <strong>${savedRes.ok ? '✔ Harika! Doğru Cevap (+50 Kariyer Puanı).' : '✘ Yanlış Cevap — Çözümü İncele:'}</strong> ${q.explanation}
+              <strong>${savedRes.ok ? '✔ Harika! Doğru Cevap (+50 Kariyer Puanı).' : '✘ Yanlış Cevap (Kara Kutuya Eklendi) — Çözümü İncele:'}</strong> ${q.explanation}
             </div>
           ` : `<div class="q-hint-box"><strong>💡 İpucu:</strong> ${q.hint}</div>`}
         </div>
@@ -765,7 +781,6 @@
         renderAcademy();
       }
     });
-
     paper.querySelectorAll('[data-qpage]').forEach((b) => {
       b.addEventListener('click', () => {
         AUDIO.playClick();
@@ -780,7 +795,7 @@
       preAnsweredPick: savedRes ? savedRes.pick : undefined,
       onAnswer: (isCorrect, pick) => {
         appState.academyAnswered[ansKey] = { ok: isCorrect, pick };
-        recordAnswerInStore(u.id, isCorrect, true);
+        recordAnswerInStore(u, q, isCorrect, true);
         if (isCorrect) AUDIO.playCorrect();
         else AUDIO.playWrong();
         renderAcademy();
@@ -791,38 +806,27 @@
   // ==================== 4. UÇUŞ SORU KUYRUĞU & KARALAMA TAHTASI ====================
   function buildQuestionQueue(mission) {
     const store = loadStore();
+    const units = getUnits();
     const list = [];
 
-    if (mission.examMode) {
-      // Final Kaptanlık Yazılı Provası: 1 crisp high-quality question from each of the 7 units!
-      DATA.units.forEach((u) => {
-        const pickQ = u.questions[Math.floor(Math.random() * u.questions.length)];
-        list.push({ unit: u, question: pickQ });
+    if (mission.blackboxFocus) {
+      const gradeBB = store.blackbox.filter((b) => b.grade === appState.grade);
+      gradeBB.forEach((bb) => {
+        const u = units.find((x) => x.id === bb.unitId);
+        if (u) {
+          const matchQ = u.questions.find((qq) => qq.prompt === bb.prompt) || u.questions[0];
+          list.push({ unit: u, question: matchQ });
+        }
       });
-    } else if (mission.weakFocus) {
-      // Zayıf Kazanım Operasyonu: Sort units by lowest mastery / most wrongs
-      const rankedUnits = DATA.units.slice().sort((a, b) => {
-        const ma = store.mastery[a.id] || { correct: 0, wrong: 0 };
-        const mb = store.mastery[b.id] || { correct: 0, wrong: 0 };
-        const accA = (ma.correct + ma.wrong) ? ma.correct / (ma.correct + ma.wrong) : 0.5;
-        const accB = (mb.correct + mb.wrong) ? mb.correct / (mb.correct + mb.wrong) : 0.5;
-        return accA - accB;
-      });
-      const focusUnits = rankedUnits.slice(0, 3);
-      focusUnits.forEach((u) => {
+    }
+
+    if (!list.length) {
+      const activeIds = appState.selectedUnits.length ? appState.selectedUnits : units.map((u) => u.id);
+      const chosenUnits = units.filter((u) => activeIds.includes(u.id));
+      (chosenUnits.length ? chosenUnits : units).forEach((u) => {
         u.questions.forEach((q) => list.push({ unit: u, question: q }));
         const dq = QGEN.generateForUnit(u.id);
         if (dq) list.push({ unit: u, question: dq });
-      });
-    } else {
-      // Respect user Topic Filter + mix curated & dynamic generated questions!
-      const activeIds = appState.selectedUnits.length ? appState.selectedUnits : DATA.units.map((u) => u.id);
-      DATA.units.filter((u) => activeIds.includes(u.id)).forEach((u) => {
-        u.questions.forEach((q) => list.push({ unit: u, question: q }));
-        for (let k = 0; k < 2; k++) {
-          const dq = QGEN.generateForUnit(u.id);
-          if (dq) list.push({ unit: u, question: dq });
-        }
       });
     }
 
@@ -834,18 +838,13 @@
   }
 
   function nextFlightQuestion() {
-    const ms = DATA.missionTypes[appState.missionIdx];
+    const ms = CORE.missionTypes[appState.missionIdx];
     if (!appState.questionQueue.length) buildQuestionQueue(ms);
     return appState.questionQueue.pop();
   }
 
-  // Scratchpad controller
   const scratchpad = {
-    canvas: null,
-    ctx: null,
-    drawing: false,
-    ink: '#0f172a',
-    eraser: false,
+    canvas: null, ctx: null, drawing: false, ink: '#0f172a', eraser: false,
     init() {
       this.canvas = document.getElementById('scratchCanvas');
       this.ctx = this.canvas.getContext('2d');
@@ -855,7 +854,7 @@
       };
       this.canvas.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        this.canvas.setPointerCapture(e.pointerId);
+        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
         this.drawing = true;
         const p = getPos(e);
         this.ctx.beginPath();
@@ -865,8 +864,7 @@
         if (!this.drawing) return;
         e.preventDefault();
         const p = getPos(e);
-        this.ctx.lineCap = 'round';
-        this.ctx.lineJoin = 'round';
+        this.ctx.lineCap = 'round'; this.ctx.lineJoin = 'round';
         if (this.eraser) {
           this.ctx.globalCompositeOperation = 'destination-out';
           this.ctx.lineWidth = 18;
@@ -891,10 +889,7 @@
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.clear();
     },
-    clear() {
-      if (!this.ctx) return;
-      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    }
+    clear() { if (this.ctx) this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height); }
   };
 
   function openFlightQuestion(contextType, titleLabel) {
@@ -904,17 +899,13 @@
 
     const modal = document.getElementById('questionModal');
     document.getElementById('qModalContext').textContent = titleLabel.toUpperCase();
-    document.getElementById('qModalLevel').textContent = item.question.level || 'Yeni Nesil';
+    document.getElementById('qModalLevel').textContent = `${appState.grade}. Sınıf • ${item.question.level || 'Yeni Nesil'}`;
     document.getElementById('qModalUnitTitle').textContent = `${item.unit.code}: ${item.unit.shortTitle}`;
     document.getElementById('qModalSvg').innerHTML = item.question.svg || '';
     document.getElementById('qModalPrompt').textContent = item.question.prompt;
 
-    // Hide scratchpad by default on new question (user opens with 1 tap)
     document.getElementById('scratchpadBox').classList.add('hidden');
-
-    // Hint button visibility (hidden in Final Exam mode!)
-    const hintBtn = document.getElementById('btnShowHint');
-    hintBtn.classList.toggle('hidden', !!appState.activeNoHints);
+    document.getElementById('btnShowHint').classList.toggle('hidden', !!appState.activeNoHints);
     const hintBox = document.getElementById('qModalHintBox');
     hintBox.textContent = `💡 İpucu: ${item.question.hint}`;
     hintBox.classList.add('hidden');
@@ -927,17 +918,19 @@
     const host = document.getElementById('qModalInteractive');
     renderInteractiveQuestion(host, item.question, {
       onAnswer: (isCorrect) => {
-        recordAnswerInStore(item.unit.id, isCorrect, false);
+        recordAnswerInStore(item.unit, item.question, isCorrect, false);
         if (isCorrect) AUDIO.playCorrect();
         else AUDIO.playWrong();
 
         fbBox.classList.remove('hidden');
         fbBox.classList.add(isCorrect ? 'ok' : 'err');
-        let note = isCorrect ? 'Tam puan onaylandı!' : '−60 puan kesildi, çözümü dikkatlice oku!';
+        let note = isCorrect ? 'Tam puan onaylandı!' : '−60 puan kesildi ve Kara Kutuya eklendi.';
         if (contextType === 'depot') {
-          note = isCorrect ? 'Depoya +58% yakıt ve bonus puan eklendi!' : 'Acil +20% yedek yakıt verildi (−60 puan).';
+          note = isCorrect ? 'Depoya +60% yakıt ve bonus puan eklendi!' : 'Acil +25% yedek yakıt verildi (−60 puan).';
         } else if (contextType === 'turbulence') {
-          note = isCorrect ? 'Uçak dengelendi! Fırtınadan güvenle çıktın (+180 puan).' : 'Türbülans hasarı (−60 puan / −%8 yakıt).';
+          note = isCorrect ? 'Uçak dengelendi! Fırtınadan güvenle çıktın (+180 puan).' : 'Türbülans hasarı (−60 puan / −%7 yakıt).';
+        } else if (contextType === 'boss') {
+          note = isCorrect ? 'Zeplin kalkanı kırıldı! (+250 puan)' : 'Kalkan kırılmadı, tekrar ateş et! (−60 puan)';
         }
         fbBox.innerHTML = `<strong>${isCorrect ? '✔ DOĞRU CEVAP!' : '✘ YANLIŞ CEVAP'}</strong> — ${note}<br/>${item.question.explanation}`;
 
@@ -949,14 +942,23 @@
     modal.classList.add('open');
   }
 
-  function startFlightMission() {
+  function startFlightMission(isRaceSecondTurn = false) {
     AUDIO.unlockSpeech();
     AUDIO.playClick();
     const store = loadStore();
-    const pilotVal = document.getElementById('inpPilotName').value.trim();
-    if (pilotVal) localStorage.setItem(PILOT_KEY, pilotVal);
 
-    const ms = DATA.missionTypes[appState.missionIdx];
+    if (!isRaceSecondTurn) {
+      appState.raceMode = document.getElementById('chkRaceMode').checked;
+      appState.raceTurn = 0;
+      appState.raceResults = [];
+    }
+
+    const p1 = document.getElementById('inpPilotName').value.trim() || '1. Pilot';
+    const p2 = document.getElementById('inpPilot2Name').value.trim() || '2. Pilot';
+    if (p1 && p1 !== '1. Pilot') localStorage.setItem(PILOT_KEY, p1);
+    const activePilot = appState.raceMode ? (appState.raceTurn === 0 ? p1 : p2) : p1;
+
+    const ms = CORE.missionTypes[appState.missionIdx];
     appState.activeNoHints = !!ms.noHints;
     buildQuestionQueue(ms);
     showScreen('cockpit');
@@ -971,17 +973,17 @@
       });
     }
 
-    const mp = DATA.maps[appState.mapIdx];
-    const livery = DATA.liveries.find((l) => l.id === appState.liveryId) || DATA.liveries[0];
+    const mp = CORE.maps[appState.mapIdx];
+    const livery = CORE.liveries.find((l) => l.id === appState.liveryId) || CORE.liveries[0];
 
     appState.sim.start({
-      aircraft: DATA.aircrafts[appState.aircraftIdx],
+      aircraft: CORE.aircrafts[appState.aircraftIdx],
       livery,
       upgrades: store.upgrades,
       timeOfDay: appState.timeOfDay,
       weather: appState.weather,
       autoFire: store.settings.autoFire !== false,
-      pilotName: pilotVal || localStorage.getItem(PILOT_KEY) || 'Kaptan',
+      pilotName: activePilot,
       map: mp,
       mission: ms,
       origin: mp.airports[appState.originIdx],
@@ -1005,7 +1007,8 @@
   }
 
   function updateCockpitHud(h) {
-    document.getElementById('hudScore').textContent = h.score;
+    const prefix = appState.raceMode ? `[P${appState.raceTurn + 1}] ` : '';
+    document.getElementById('hudScore').textContent = `${prefix}${h.score}`;
     document.getElementById('hudFuelText').textContent = `${h.fuel}%`;
     const pct = Math.min(100, Math.round((h.fuel / (h.maxFuel || 100)) * 100));
     document.getElementById('hudFuelBar').style.width = `${pct}%`;
@@ -1015,11 +1018,10 @@
     document.getElementById('hudTargets').textContent = `${h.targetsTotal - h.targetsRemaining}/${h.targetsTotal}`;
     document.getElementById('hudNextBadge').textContent = `SONRAKİ: ${h.nextLabel}`;
 
-    // Wind status badge
     const wp = document.getElementById('hudWindPill');
     if (h.windStatus === 'tailwind') {
       wp.classList.remove('hidden', 'headwind');
-      wp.textContent = '💨 ARKA RÜZGÂR (TASARRUF)';
+      wp.textContent = '💨 ARKA RÜZGÂR';
     } else if (h.windStatus === 'headwind') {
       wp.classList.remove('hidden');
       wp.classList.add('headwind');
@@ -1028,7 +1030,6 @@
       wp.classList.add('hidden');
     }
 
-    // Approach checklist banner
     const appBanner = document.getElementById('approachBanner');
     appBanner.classList.toggle('hidden', !h.approachActive);
     if (h.approachActive) {
@@ -1040,9 +1041,12 @@
       aChk.classList.toggle('ok', h.approachAlignedOk);
     }
 
+    const ms = CORE.missionTypes[appState.missionIdx];
     const fireBtn = document.getElementById('btnSimFire');
     fireBtn.classList.toggle('locked', h.hasLock);
-    document.getElementById('txtSimFire').textContent = h.hasLock ? 'KİLİTLİ — ATEŞ!' : 'HEDEF VUR';
+    document.getElementById('txtSimFire').textContent = ms.mode === 'fire'
+      ? (h.hasLock ? '💧 SU BOŞALT!' : 'SU AT')
+      : (h.hasLock ? 'KİLİTLİ — ATEŞ!' : 'HEDEF VUR');
 
     const refuelBtn = document.getElementById('btnSimRefuel');
     refuelBtn.classList.toggle('ready', h.canRefuel);
@@ -1056,14 +1060,36 @@
   }
 
   function handleFlightEnd(result) {
-    const newlyEarned = saveFlightRecord(result);
+    const p1 = document.getElementById('inpPilotName').value.trim() || '1. Pilot';
+    const p2 = document.getElementById('inpPilot2Name').value.trim() || '2. Pilot';
+    const activePilot = appState.raceMode ? (appState.raceTurn === 0 ? p1 : p2) : p1;
+    const newlyEarned = saveFlightRecord(result, activePilot);
     if (newlyEarned.length) AUDIO.playBadgeUnlock();
+
+    const raceBox = document.getElementById('debriefRaceBox');
+    const retryBtn = document.getElementById('btnDebriefRetry');
+
+    if (appState.raceMode && appState.raceTurn === 0) {
+      appState.raceResults.push({ pilot: p1, score: result.score, correct: result.stats.questionsCorrect, asked: result.stats.questionsAsked });
+      raceBox.classList.remove('hidden');
+      raceBox.innerHTML = `🏁 <strong>${p1}</strong> turunu <strong>${result.score} puanla</strong> tamamladı! Şimdi cihazı <strong>${p2}</strong> adlı pilota ver ve 2. tura başla.`;
+      retryBtn.textContent = `✈️ ${p2} İle 2. Tura Başla`;
+    } else if (appState.raceMode && appState.raceTurn === 1) {
+      appState.raceResults.push({ pilot: p2, score: result.score, correct: result.stats.questionsCorrect, asked: result.stats.questionsAsked });
+      const r1 = appState.raceResults[0], r2 = appState.raceResults[1];
+      const winner = r1.score > r2.score ? `🏆 KAZANAN: ${r1.pilot}` : (r2.score > r1.score ? `🏆 KAZANAN: ${r2.pilot}` : '🤝 BERABERE!');
+      raceBox.classList.remove('hidden');
+      raceBox.innerHTML = `${winner}<br/>${r1.pilot}: ${r1.score} P (${r1.correct}/${r1.asked}) &nbsp;|&nbsp; ${r2.pilot}: ${r2.score} P (${r2.correct}/${r2.asked})`;
+      retryBtn.textContent = '🔄 Yeni 2P Yarış';
+    } else {
+      raceBox.classList.add('hidden');
+      retryBtn.textContent = '🔄 Tekrar Uç';
+    }
 
     const badge = document.getElementById('debriefBadge');
     badge.textContent = result.success ? (result.stats.perfectLanding ? '🌟 KUSURSUZ İNİŞ!' : 'GÖREV TAMAMLANDI') : 'ACİL İNİŞ';
     badge.classList.toggle('fail', !result.success);
-
-    document.getElementById('debriefTitle').textContent = result.success ? 'Tebrikler, Güvenli İniş!' : 'Yakıt Tükendi!';
+    document.getElementById('debriefTitle').textContent = result.success ? `Tebrikler ${activePilot}!` : 'Yakıt Tükendi!';
     document.getElementById('debriefReason').textContent = result.reason;
 
     const nbEl = document.getElementById('debriefNewBadges');
@@ -1074,21 +1100,18 @@
       nbEl.classList.add('hidden');
     }
 
-    const acc = result.stats.questionsAsked
-      ? Math.round((result.stats.questionsCorrect / result.stats.questionsAsked) * 100)
-      : 100;
-
+    const acc = result.stats.questionsAsked ? Math.round((result.stats.questionsCorrect / result.stats.questionsAsked) * 100) : 100;
     document.getElementById('debriefStats').innerHTML = `
       <div class="debrief-stat"><span>TOPLAM PUAN</span><strong>${result.score}</strong></div>
       <div class="debrief-stat"><span>SORU BAŞARISI</span><strong>${result.stats.questionsCorrect}/${result.stats.questionsAsked} (%${acc})</strong></div>
-      <div class="debrief-stat"><span>VURULAN HEDEF</span><strong>${result.stats.targetsHit}</strong></div>
+      <div class="debrief-stat"><span>TAMAMLANAN GÖREV</span><strong>${result.stats.targetsHit}</strong></div>
       <div class="debrief-stat"><span>ROTA KAPISI</span><strong>${result.stats.waypointsCleared}</strong></div>
     `;
 
     document.getElementById('debriefModal').classList.add('open');
   }
 
-  // ==================== 5. ARŞİV & SERTİFİKA ====================
+  // ==================== 5. ARŞİV, KARA KUTU & SERTİFİKA ====================
   function triggerCertificateDownload() {
     AUDIO.playClick();
     const store = loadStore();
@@ -1096,7 +1119,7 @@
     const pilotName = (document.getElementById('inpPilotName').value || '').trim() || localStorage.getItem(PILOT_KEY) || 'Kaptan Pilot';
     const bestScore = store.flights.reduce((m, f) => Math.max(m, f.score || 0), 0);
     let totC = 0, totW = 0;
-    const unitStats = DATA.units.map((u) => {
+    const unitStats = getUnits().map((u) => {
       const m = store.mastery[u.id] || { correct: 0, wrong: 0 };
       totC += m.correct; totW += m.wrong;
       const total = m.correct + m.wrong;
@@ -1105,6 +1128,7 @@
     const accuracy = totC + totW ? Math.round((totC / (totC + totW)) * 100) : 0;
 
     CERT.download({
+      grade: appState.grade,
       pilotName,
       rankName: rank.name,
       rankIcon: rank.icon,
@@ -1112,7 +1136,7 @@
       bestScore,
       accuracy,
       badgeCount: store.badges.length,
-      totalBadges: DATA.badges.length,
+      totalBadges: CORE.badges.length,
       unitStats
     });
   }
@@ -1120,20 +1144,50 @@
   function renderArchive() {
     const store = loadStore();
     const rank = getRankInfo(store.careerPoints).current;
+    const units = getUnits();
     const bestScore = store.flights.reduce((m, f) => Math.max(m, f.score || 0), 0);
     let totC = 0, totW = 0;
-    Object.values(store.mastery).forEach((m) => { totC += m.correct; totW += m.wrong; });
+    units.forEach((u) => {
+      const m = store.mastery[u.id] || { correct: 0, wrong: 0 };
+      totC += m.correct; totW += m.wrong;
+    });
     const acc = totC + totW > 0 ? Math.round((totC / (totC + totW)) * 100) : 0;
 
     document.getElementById('archiveStatsGrid').innerHTML = `
       <div class="kpi-card"><span>RÜTBE & KARİYER</span><strong>${rank.icon} ${store.careerPoints} P</strong></div>
       <div class="kpi-card"><span>EN YÜKSEK UÇUŞ</span><strong>${bestScore} P</strong></div>
-      <div class="kpi-card"><span>ROZETLER</span><strong>${store.badges.length} / ${DATA.badges.length}</strong></div>
-      <div class="kpi-card"><span>GENEL BAŞARI</span><strong>%${acc} (${totC} Doğru)</strong></div>
+      <div class="kpi-card"><span>ROZETLER</span><strong>${store.badges.length} / ${CORE.badges.length}</strong></div>
+      <div class="kpi-card"><span>${appState.grade}. SINIF BAŞARI</span><strong>%${acc} (${totC} Doğru)</strong></div>
     `;
 
+    // Kara Kutu list for active grade
+    const bbEl = document.getElementById('blackboxList');
+    const gradeBB = store.blackbox.filter((b) => b.grade === appState.grade);
+    bbEl.innerHTML = gradeBB.length
+      ? gradeBB.slice(0, 12).map((b, idx) => `
+          <div class="blackbox-item">
+            <div style="flex:1;min-width:220px;">
+              <strong>[${b.unitTitle}] ${b.prompt}</strong>
+              <div class="history-meta">Çözüm: ${b.explanation}</div>
+            </div>
+            <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.78rem" data-bb-del="${idx}">✔ Öğrendim</button>
+          </div>
+        `).join('')
+      : `<p style="color:#6ee7b7;margin:4px 0;font-weight:700;">✔ ${appState.grade}. Sınıf Kara Kutu tertemiz! Yanlış yaptığın sorular burada toplanır.</p>`;
+
+    bbEl.querySelectorAll('[data-bb-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        AUDIO.playClick();
+        const target = gradeBB[Number(btn.dataset.bbDel)];
+        const st = loadStore();
+        st.blackbox = st.blackbox.filter((x) => !(x.grade === target.grade && x.prompt === target.prompt));
+        saveStore(st);
+        renderArchive();
+      });
+    });
+
     const masteryEl = document.getElementById('masteryList');
-    masteryEl.innerHTML = DATA.units.map((u, idx) => {
+    masteryEl.innerHTML = units.map((u, idx) => {
       const m = store.mastery[u.id] || { correct: 0, wrong: 0 };
       const tot = m.correct + m.wrong;
       const pct = tot ? Math.round((m.correct / tot) * 100) : 0;
@@ -1148,7 +1202,6 @@
         </div>
       `;
     }).join('');
-
     masteryEl.querySelectorAll('[data-study-unit]').forEach((btn) => {
       btn.addEventListener('click', () => {
         AUDIO.playClick();
@@ -1160,22 +1213,63 @@
     });
 
     const histEl = document.getElementById('flightHistoryList');
-    if (!store.flights.length) {
-      histEl.innerHTML = '<p style="color:#94a3b8;margin:4px 0;">Henüz tamamlanmış bir uçuş yok. Hangar sekmesinden ilk uçuşunu başlat!</p>';
-    } else {
-      histEl.innerHTML = store.flights.map((f) => `
-        <div class="history-item">
-          <div>
-            <strong>${f.pilot} • ${f.route}</strong> ${f.perfect ? '🌟' : ''} (${f.mission})
-            <div class="history-meta">${f.aircraft} • ${f.map} • Soru: ${f.correct}/${f.asked} • Hedef: ${f.targetsHit} • ${f.date}</div>
+    histEl.innerHTML = store.flights.length
+      ? store.flights.slice(0, 20).map((f) => `
+          <div class="history-item">
+            <div>
+              <strong>${f.pilot} • [${f.grade || '5'}. Sınıf] ${f.route}</strong> ${f.perfect ? '🌟' : ''} (${f.mission})
+              <div class="history-meta">${f.aircraft} • ${f.map} • Soru: ${f.correct}/${f.asked} • ${f.date}</div>
+            </div>
+            <div class="history-score">${f.score} P</div>
           </div>
-          <div class="history-score">${f.score} P</div>
-        </div>
-      `).join('');
-    }
+        `).join('')
+      : '<p style="color:#94a3b8;margin:4px 0;">Henüz tamamlanmış bir uçuş yok. Hangar sekmesinden ilk uçuşunu başlat!</p>';
   }
 
-  // ==================== SANAL JOYSTICK ====================
+  // ==================== TEK LİNKLE ÖDEV PAYLAŞIMI (URL PARAMS) ====================
+  function buildHomeworkUrl() {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const p = new URLSearchParams();
+    p.set('sinif', appState.grade);
+    p.set('harita', CORE.maps[appState.mapIdx].id);
+    p.set('saat', appState.timeOfDay);
+    p.set('gorev', CORE.missionTypes[appState.missionIdx].id);
+    if (appState.selectedUnits.length < getUnits().length) {
+      p.set('konu', appState.selectedUnits.join(','));
+    }
+    return `${base}?${p.toString()}`;
+  }
+
+  function applyUrlParams() {
+    const p = new URLSearchParams(window.location.search);
+    const g = p.get('sinif');
+    if (g && ['5', '6', '7', '8'].includes(g)) appState.grade = g;
+    const h = p.get('harita');
+    if (h) {
+      const mi = CORE.maps.findIndex((m) => m.id === h);
+      if (mi >= 0) appState.mapIdx = mi;
+    }
+    const saat = p.get('saat');
+    if (saat && ['day', 'sunset', 'night'].includes(saat)) appState.timeOfDay = saat;
+    const grv = p.get('gorev');
+    if (grv) {
+      const msi = CORE.missionTypes.findIndex((m) => m.id === grv);
+      if (msi >= 0) appState.missionIdx = msi;
+    }
+    const konu = p.get('konu');
+    const allIds = getUnits(appState.grade).map((u) => u.id);
+    if (konu) {
+      const valid = konu.split(',').filter((id) => allIds.includes(id));
+      appState.selectedUnits = valid.length ? valid : allIds;
+    } else {
+      appState.selectedUnits = allIds;
+    }
+    document.querySelectorAll('#segTimeOfDay .seg-btn').forEach((x) => {
+      x.classList.toggle('active', x.dataset.time === appState.timeOfDay);
+    });
+  }
+
+  // ==================== SANAL JOYSTICK, GAMEPAD & JİROSKOP ====================
   function setupJoystick() {
     const zone = document.getElementById('joystickZone');
     const knob = document.getElementById('joystickKnob');
@@ -1203,7 +1297,7 @@
     zone.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       activeId = e.pointerId;
-      zone.setPointerCapture(e.pointerId);
+      try { zone.setPointerCapture(e.pointerId); } catch (_) {}
       updateStick(e.clientX, e.clientY);
     });
     zone.addEventListener('pointermove', (e) => {
@@ -1215,8 +1309,41 @@
     zone.addEventListener('pointercancel', resetStick);
   }
 
+  function setupHardwareInputs() {
+    // Gyroscope (Tilt Steering)
+    window.addEventListener('deviceorientation', (e) => {
+      const st = loadStore();
+      if (!st.settings.gyro || appState.screen !== 'cockpit' || !appState.sim || !appState.sim.running || appState.sim.paused) return;
+      const gx = Math.max(-1, Math.min(1, (e.gamma || 0) / 28));
+      const gy = Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 28));
+      if (Math.hypot(gx, gy) > 0.14) appState.sim.setJoystick(gx, gy, true);
+    });
+
+    // Bluetooth Gamepad API polling (works seamlessly on iPadOS & Desktop!)
+    let gpFireLatch = false;
+    let gpFuelLatch = false;
+    setInterval(() => {
+      if (appState.screen !== 'cockpit' || !appState.sim || !appState.sim.running || appState.sim.paused) return;
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      const gp = pads && pads[0];
+      if (!gp) return;
+      const ax = gp.axes[0] || 0;
+      const ay = gp.axes[1] || 0;
+      if (Math.hypot(ax, ay) > 0.20) {
+        appState.sim.setJoystick(ax, ay, true);
+      }
+      const firePressed = !!(gp.buttons[0]?.pressed || gp.buttons[7]?.pressed);
+      if (firePressed && !gpFireLatch) appState.sim.fireMissile();
+      gpFireLatch = firePressed;
+
+      const fuelPressed = !!(gp.buttons[1]?.pressed || gp.buttons[2]?.pressed);
+      if (fuelPressed && !gpFuelLatch) appState.sim.triggerRefuel();
+      gpFuelLatch = fuelPressed;
+    }, 50);
+  }
+
   function renderFormulaCheatSheet() {
-    document.getElementById('formulaCheatList').innerHTML = DATA.units.map((u) => `
+    document.getElementById('formulaCheatList').innerHTML = getUnits().map((u) => `
       <div class="cheat-item" style="border-left-color:${u.accent}">
         <strong>${u.code} — ${u.shortTitle}</strong>
         <span><strong>Formül:</strong> ${u.formula}<br/><strong>Not:</strong> ${u.notes[0]}</span>
@@ -1230,6 +1357,21 @@
       btn.addEventListener('click', () => { AUDIO.playClick(); showScreen(btn.dataset.screen); });
     });
 
+    // Grade Tabs (Top Bar + Opening Guide Modal)
+    document.querySelectorAll('[data-grade]').forEach((btn) => {
+      btn.addEventListener('click', () => { AUDIO.playClick(); setActiveGrade(btn.dataset.grade); });
+    });
+    document.querySelectorAll('[data-guide-grade]').forEach((btn) => {
+      btn.addEventListener('click', () => { AUDIO.playClick(); setActiveGrade(btn.dataset.guideGrade); });
+    });
+
+    // 2P Race Mode toggle
+    document.getElementById('chkRaceMode').addEventListener('change', (e) => {
+      AUDIO.playClick();
+      document.getElementById('inpPilot2Name').classList.toggle('hidden', !e.target.checked);
+      updateLaunchSummary();
+    });
+
     // Guide Modal
     document.getElementById('btnCloseGuide').addEventListener('click', () => {
       AUDIO.unlockSpeech();
@@ -1237,6 +1379,7 @@
       document.getElementById('guideModal').classList.remove('open');
     });
     document.getElementById('btnGuideToAcademy').addEventListener('click', () => {
+      AUDIO.unlockSpeech();
       AUDIO.playClick();
       document.getElementById('guideModal').classList.remove('open');
       showScreen('academy');
@@ -1244,6 +1387,26 @@
     document.getElementById('btnOpenGuide').addEventListener('click', () => {
       AUDIO.playClick();
       document.getElementById('guideModal').classList.add('open');
+    });
+
+    // Homework Link Modal
+    document.getElementById('btnOpenHomework').addEventListener('click', () => {
+      AUDIO.playClick();
+      document.getElementById('txtHomeworkUrl').value = buildHomeworkUrl();
+      document.getElementById('hwCopyMsg').classList.add('hidden');
+      document.getElementById('homeworkModal').classList.add('open');
+    });
+    const closeHw = () => { AUDIO.playClick(); document.getElementById('homeworkModal').classList.remove('open'); };
+    document.getElementById('btnCloseHomework').addEventListener('click', closeHw);
+    document.getElementById('btnCloseHomework2').addEventListener('click', closeHw);
+    document.getElementById('btnCopyHomework').addEventListener('click', () => {
+      const box = document.getElementById('txtHomeworkUrl');
+      box.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).catch(() => {});
+      }
+      AUDIO.playCorrect();
+      document.getElementById('hwCopyMsg').classList.remove('hidden');
     });
 
     // Settings Modal
@@ -1271,17 +1434,22 @@
     document.getElementById('chkMasterSound').addEventListener('change', (e) => updateSetting({ masterSound: e.target.checked }));
     document.getElementById('rngEngineVol').addEventListener('input', (e) => updateSetting({ engineVol: Number(e.target.value) }));
     document.getElementById('rngSfxVol').addEventListener('input', (e) => updateSetting({ sfxVol: Number(e.target.value) }));
+    document.getElementById('rngMusicVol').addEventListener('input', (e) => updateSetting({ musicVol: Number(e.target.value) }));
     document.getElementById('chkAtcVoice').addEventListener('change', (e) => {
       AUDIO.unlockSpeech();
-      updateSetting({ atcVoice: e.target.checked, v4Migrated: true });
+      updateSetting({ atcVoice: e.target.checked });
       if (e.target.checked) AUDIO.speakATC('Kule sesli anons sistemi aktif edildi.');
     });
-    document.getElementById('chkAutoFire').addEventListener('change', (e) => {
-      updateSetting({ autoFire: e.target.checked, v4Migrated: true });
+    document.getElementById('chkAutoFire').addEventListener('change', (e) => updateSetting({ autoFire: e.target.checked }));
+    document.getElementById('chkGyro').addEventListener('change', (e) => {
+      if (e.target.checked && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().catch(() => {});
+      }
+      updateSetting({ gyro: e.target.checked });
     });
     document.getElementById('chkLeftHanded').addEventListener('change', (e) => updateSetting({ leftHanded: e.target.checked }));
 
-    // Hangar Environment Controls
+    // Hangar Controls
     document.querySelectorAll('#segTimeOfDay .seg-btn').forEach((b) => {
       b.addEventListener('click', () => {
         AUDIO.playClick();
@@ -1298,20 +1466,18 @@
         updateLaunchSummary();
       });
     });
-
     document.getElementById('btnSelectAllTopics').addEventListener('click', () => {
       AUDIO.playClick();
-      appState.selectedUnits = DATA.units.map((u) => u.id);
+      appState.selectedUnits = getUnits().map((u) => u.id);
       renderHangar();
     });
 
-    // Route selects
     document.getElementById('selOrigin').addEventListener('change', (e) => {
       AUDIO.playClick();
       const val = Number(e.target.value);
       appState.originIdx = val;
       if (appState.destIdx === val) {
-        appState.destIdx = (val + 1) % DATA.maps[appState.mapIdx].airports.length;
+        appState.destIdx = (val + 1) % CORE.maps[appState.mapIdx].airports.length;
         document.getElementById('selDest').value = appState.destIdx;
       }
       updateLaunchSummary();
@@ -1321,7 +1487,7 @@
       const val = Number(e.target.value);
       appState.destIdx = val;
       if (appState.originIdx === val) {
-        appState.originIdx = (val + 1) % DATA.maps[appState.mapIdx].airports.length;
+        appState.originIdx = (val + 1) % CORE.maps[appState.mapIdx].airports.length;
         document.getElementById('selOrigin').value = appState.originIdx;
       }
       updateLaunchSummary();
@@ -1332,17 +1498,21 @@
       renderHangar();
     });
 
-    document.getElementById('btnStartFlight').addEventListener('click', startFlightMission);
+    document.getElementById('btnStartFlight').addEventListener('click', () => startFlightMission(false));
     document.getElementById('btnGoAcademyFromHangar').addEventListener('click', () => { AUDIO.playClick(); showScreen('academy'); });
 
-    // Cockpit Buttons — Instant Multi-Touch pointerdown (works while steering on iPad!)
-    const fireBtnEl = document.getElementById('btnSimFire');
-    const refuelBtnEl = document.getElementById('btnSimRefuel');
+    // Launch Black Box Flight directly from Archive
+    document.getElementById('btnLaunchBlackbox').addEventListener('click', () => {
+      const bbIdx = CORE.missionTypes.findIndex((m) => m.blackboxFocus);
+      if (bbIdx >= 0) appState.missionIdx = bbIdx;
+      startFlightMission(false);
+    });
+
+    // Cockpit Multi-Touch Controls
     const bindInstantAction = (el, fn) => {
       let lastTap = 0;
       const run = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         const now = performance.now();
         if (now - lastTap < 160) return;
         lastTap = now;
@@ -1352,10 +1522,9 @@
       el.addEventListener('pointerdown', run, { passive: false });
       el.addEventListener('click', (e) => { e.preventDefault(); });
     };
-    bindInstantAction(fireBtnEl, () => { if (appState.sim) appState.sim.fireMissile(); });
-    bindInstantAction(refuelBtnEl, () => { if (appState.sim) appState.sim.triggerRefuel(); });
+    bindInstantAction(document.getElementById('btnSimFire'), () => { if (appState.sim) appState.sim.fireMissile(); });
+    bindInstantAction(document.getElementById('btnSimRefuel'), () => { if (appState.sim) appState.sim.triggerRefuel(); });
 
-    // Direct Touch-to-Fly & Tap-to-Target/Depot on Flight Canvas!
     const simCanvasEl = document.getElementById('simCanvas');
     let canvasPtrId = null;
     simCanvasEl.addEventListener('pointerdown', (e) => {
@@ -1379,22 +1548,18 @@
     simCanvasEl.addEventListener('pointerup', endCanvasTouch);
     simCanvasEl.addEventListener('pointercancel', endCanvasTouch);
 
-    // Quick HUD toggles: Auto-Fire & Call ATC
     document.getElementById('btnToggleAutoFire').addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       AUDIO.playClick();
       const st = loadStore();
-      const nextVal = !(st.settings.autoFire !== false);
-      updateSetting({ autoFire: nextVal, v4Migrated: true });
+      updateSetting({ autoFire: !(st.settings.autoFire !== false) });
     }, { passive: false });
-
     document.getElementById('btnCallAtc').addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       AUDIO.unlockSpeech();
       if (appState.sim) appState.sim.requestAtcReport();
     }, { passive: false });
+
     document.getElementById('rngThrottle').addEventListener('input', (e) => {
       const v = Number(e.target.value);
       document.getElementById('lblThrottle').textContent = `${v}%`;
@@ -1416,7 +1581,7 @@
     document.getElementById('btnCloseFormula').addEventListener('click', closeFormula);
     document.getElementById('btnResumeFromFormula').addEventListener('click', closeFormula);
 
-    // Question Modal Tools & Scratchpad
+    // Question Modal & Scratchpad
     document.getElementById('btnShowHint').addEventListener('click', () => {
       AUDIO.playClick();
       document.getElementById('qModalHintBox').classList.remove('hidden');
@@ -1426,9 +1591,7 @@
       const box = document.getElementById('scratchpadBox');
       const willOpen = box.classList.contains('hidden');
       box.classList.toggle('hidden');
-      if (willOpen) {
-        requestAnimationFrame(() => scratchpad.resizeAndClear());
-      }
+      if (willOpen) requestAnimationFrame(() => scratchpad.resizeAndClear());
     });
     document.querySelectorAll('.swatch-btn').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1439,17 +1602,21 @@
     });
     document.getElementById('btnScratchEraser').addEventListener('click', () => { scratchpad.eraser = !scratchpad.eraser; });
     document.getElementById('btnScratchClear').addEventListener('click', () => { AUDIO.playClick(); scratchpad.clear(); });
-
     document.getElementById('btnQuestionContinue').addEventListener('click', () => {
       AUDIO.playClick();
       document.getElementById('questionModal').classList.remove('open');
       if (appState.sim) appState.sim.setPaused(false);
     });
 
-    // Debrief Modal
+    // Debrief Modal (supports 2P Race Turn 2!)
     document.getElementById('btnDebriefRetry').addEventListener('click', () => {
       document.getElementById('debriefModal').classList.remove('open');
-      startFlightMission();
+      if (appState.raceMode && appState.raceTurn === 0) {
+        appState.raceTurn = 1;
+        startFlightMission(true);
+      } else {
+        startFlightMission(false);
+      }
     });
     document.getElementById('btnDebriefCert').addEventListener('click', triggerCertificateDownload);
     document.getElementById('btnDebriefArchive').addEventListener('click', () => {
@@ -1463,20 +1630,15 @@
       showScreen('hangar');
     });
 
-    // Archive Actions
+    // Archive Export / Import / Clear
     document.getElementById('btnDownloadCert').addEventListener('click', triggerCertificateDownload);
     document.getElementById('btnExportArchive').addEventListener('click', () => {
       AUDIO.playClick();
-      const payload = {
-        app: 'Görevimiz: Uçuş Simülatörü v4 (5. Sınıf)',
-        credit: DATA.credit,
-        exportedAt: new Date().toISOString(),
-        data: loadStore()
-      };
+      const payload = { app: 'Görevimiz: Uçuş Simülatörü v5 PRO', credit: CORE.credit, exportedAt: new Date().toISOString(), data: loadStore() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'yildiray-hoca-5sinif-ucus-arsiv-v4.json';
+      a.download = 'yildiray-hoca-ortaokul-ucus-arsiv-v5.json';
       a.click();
       URL.revokeObjectURL(a.href);
     });
@@ -1501,14 +1663,14 @@
       e.target.value = '';
     });
     document.getElementById('btnClearArchive').addEventListener('click', () => {
-      if (!confirm('Tüm uçuş geçmişi, rozetler, yükseltmeler ve istatistikler silinsin mi?')) return;
+      if (!confirm('Tüm uçuş geçmişi, Kara Kutu, rozetler ve yükseltmeler silinsin mi?')) return;
       AUDIO.playClick();
       localStorage.removeItem(STORAGE_KEY);
       renderArchive();
       renderHangar();
     });
 
-    // Keyboard controls
+    // Keyboard
     window.addEventListener('keydown', (e) => {
       if (appState.screen !== 'cockpit' || !appState.sim) return;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
@@ -1517,19 +1679,18 @@
       if (e.code === 'KeyE') appState.sim.triggerRefuel();
     });
     window.addEventListener('keyup', (e) => { if (appState.sim) appState.sim.setKey(e.code, false); });
-    window.addEventListener('resize', () => {
-      if (appState.sim && appState.screen === 'cockpit') appState.sim.resize();
-    });
+    window.addEventListener('resize', () => { if (appState.sim && appState.screen === 'cockpit') appState.sim.resize(); });
   }
 
   // ==================== BAŞLATMA ====================
+  applyUrlParams();
   const initialStore = loadStore();
   applySettingsToRuntime(initialStore.settings);
   scratchpad.init();
-  renderHangar();
-  renderFormulaCheatSheet();
   setupJoystick();
+  setupHardwareInputs();
   bindEvents();
+  setActiveGrade(appState.grade, true);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

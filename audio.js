@@ -4,9 +4,12 @@
       this.ctx = null;
       this.engineBus = null;
       this.sfxBus = null;
+      this.musicBus = null;
       this.enabled = true;
-      this.engineVolume = 0.50;
+      this.engineVolume = 0.45;
       this.sfxVolume = 0.88;
+      this.musicVolume = 0.22;
+      this.musicTimer = null;
       this.atcVoiceEnabled = true; // Varsayılan AÇIK!
       this.noiseBuffer = null;
       this.engineNodes = null;
@@ -65,6 +68,10 @@
         this.sfxBus.gain.value = this.sfxVolume;
         this.sfxBus.connect(this.ctx.destination);
 
+        this.musicBus = this.ctx.createGain();
+        this.musicBus.gain.value = this.musicVolume;
+        this.musicBus.connect(this.ctx.destination);
+
         this.noiseBuffer = this._createPinkNoiseBuffer(2.5);
       }
       if (this.ctx.state === 'suspended') {
@@ -93,15 +100,75 @@
       return buffer;
     }
 
-    setVolumes(engineVol, sfxVol) {
+    setVolumes(engineVol, sfxVol, musicVol) {
       this.engineVolume = Math.max(0, Math.min(1, engineVol));
       this.sfxVolume = Math.max(0, Math.min(1, sfxVol));
+      if (musicVol !== undefined) this.musicVolume = Math.max(0, Math.min(1, musicVol));
       if (this.engineBus && this.ctx) {
         this.engineBus.gain.setTargetAtTime(this.enabled ? this.engineVolume : 0, this.ctx.currentTime, 0.05);
       }
       if (this.sfxBus && this.ctx) {
         this.sfxBus.gain.setTargetAtTime(this.enabled ? this.sfxVolume : 0, this.ctx.currentTime, 0.05);
       }
+      if (this.musicBus && this.ctx) {
+        this.musicBus.gain.setTargetAtTime(this.enabled ? this.musicVolume : 0, this.ctx.currentTime, 0.08);
+      }
+    }
+
+    startMusic() {
+      this.stopMusic();
+      if (!this.enabled || this.musicVolume <= 0.01 || !this.init()) return;
+      const chordSeq = [
+        [220.0, 329.63, 440.0],
+        [196.0, 293.66, 392.0],
+        [174.61, 261.63, 349.23],
+        [196.0, 293.66, 392.0]
+      ];
+      let step = 0;
+      this.musicTimer = setInterval(() => {
+        if (!this.enabled || !this.ctx || this.ctx.state !== 'running' || this.musicVolume <= 0.01) return;
+        const notes = chordSeq[step % chordSeq.length];
+        const t = this.ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.05 : 0.025, t + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 1.55);
+          osc.connect(gain);
+          gain.connect(this.musicBus);
+          osc.start(t);
+          osc.stop(t + 1.6);
+        });
+        step++;
+      }, 1700);
+    }
+
+    stopMusic() {
+      if (this.musicTimer) {
+        clearInterval(this.musicTimer);
+        this.musicTimer = null;
+      }
+    }
+
+    playWaterDrop() {
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1200, t);
+      bp.frequency.exponentialRampToValueAtTime(380, t + 0.55);
+      bp.Q.value = 0.9;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.02, t);
+      g.gain.linearRampToValueAtTime(0.45, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      src.connect(bp); bp.connect(g); g.connect(this.sfxBus);
+      src.start(t); src.stop(t + 0.62);
     }
 
     setAtcVoice(flag) {
@@ -175,6 +242,7 @@
       this.enabled = !!val;
       if (!this.enabled) {
         this.stopEngine();
+        this.stopMusic();
         if (window.speechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }

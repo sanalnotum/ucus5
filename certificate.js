@@ -57,7 +57,7 @@
 
       ctx.fillStyle = '#fcd34d';
       ctx.font = '700 19px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText('5. Sınıf 2. Dönem 2. Yazılı • Görevimiz: Uçuş Simülatörü', 215, 182);
+      ctx.fillText(`${opts.grade || 5}. Sınıf Matematik Yazılı Hazırlık • Görevimiz: Uçuş Simülatörü`, 215, 182);
 
       // Divider
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
@@ -124,33 +124,35 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#fcd34d';
       ctx.font = '800 17px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText('5. SINIF 2. DÖNEM 2. YAZILI KAZANIM RAPORU', 76, 514);
+      ctx.fillText(`${opts.grade || 5}. SINIF KAZANIM BAŞARI RAPORU`, 76, 514);
 
       const units = opts.unitStats || [];
+      const perCol = Math.ceil(units.length / 2);
+      const rowStep = Math.min(46, Math.floor(196 / Math.max(1, perCol)));
       units.forEach((u, idx) => {
-        const col = idx < 4 ? 0 : 1;
-        const row = idx < 4 ? idx : idx - 4;
+        const col = idx < perCol ? 0 : 1;
+        const row = idx < perCol ? idx : idx - perCol;
         const ux = 76 + col * 535;
-        const uy = 536 + row * 48;
+        const uy = 530 + row * rowStep;
 
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 15px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(`${u.code}: ${u.shortTitle}`, ux, uy + 14);
+        ctx.font = `700 ${perCol > 5 ? 12.5 : 14.5}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillText(`${u.code}: ${u.shortTitle}`, ux, uy + 12);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = u.total ? '#34d399' : '#94a3b8';
-        ctx.fillText(u.total ? `%${u.pct} (${u.correct}/${u.total})` : 'Çözülmedi', ux + 500, uy + 14);
+        ctx.fillText(u.total ? `%${u.pct} (${u.correct}/${u.total})` : 'Çözülmedi', ux + 500, uy + 12);
         ctx.textAlign = 'left';
 
         ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
         ctx.beginPath();
-        ctx.roundRect(ux, uy + 23, 500, 10, 5);
+        ctx.roundRect(ux, uy + 17, 500, perCol > 5 ? 7 : 9, 4);
         ctx.fill();
 
         if (u.pct > 0) {
           ctx.fillStyle = '#2dd4bf';
           ctx.beginPath();
-          ctx.roundRect(ux, uy + 23, Math.max(12, 500 * (u.pct / 100)), 10, 5);
+          ctx.roundRect(ux, uy + 17, Math.max(10, 500 * (u.pct / 100)), perCol > 5 ? 7 : 9, 4);
           ctx.fill();
         }
       });
@@ -179,7 +181,7 @@
       const dataUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a');
       const safeName = (opts.pilotName || 'pilot').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      a.download = `yildiray-hoca-pilot-sertifikasi-${safeName}.png`;
+      a.download = `yildiray-hoca-${opts.grade || 5}sinif-sertifika-${safeName}.png`;
       a.href = dataUrl;
       document.body.appendChild(a);
       a.click();

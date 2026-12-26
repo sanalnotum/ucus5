@@ -331,14 +331,190 @@
     }
   }
 
+
+  // ==================== 6, 7, 8. SINIF DİNAMİK SORU ÜRETEÇLERİ ====================
+  function gen6Ondalik() {
+    const a = randInt(2, 19), b = randInt(1, 9), c = randInt(1, 9);
+    const numStr = `${a},${b}0${c}`;
+    const ans = `${c}/1000`;
+    const opts = shuffle([ans, `${c}/100`, `${c}/10`, `${b}/1000`]);
+    return {
+      type: 'mcq', level: 'Dinamik 6. Sınıf',
+      prompt: `Bir ölçüm cihazında ${numStr} değeri okunmuştur. Bu ondalık gösterimde ${c} rakamının kesir cinsinden basamak değeri hangisidir?`,
+      options: opts, answer: opts.indexOf(ans),
+      hint: 'Virgülden sonraki 3. basamak binde birlerdir.',
+      explanation: `${c} rakamı binde birler basamağındadır → ${c}/1000.`
+    };
+  }
+  function gen6Yuzde() {
+    const base = pick([200, 300, 400, 500, 600, 800, 1000]);
+    const pct = pick([15, 20, 25, 30, 40]);
+    const disc = (base * pct) / 100;
+    const ans = base - disc;
+    const { options, answer } = makeMcqOptions(ans, [disc, base + disc, ans - 20, ans + 30], ' TL');
+    return {
+      type: 'mcq', level: 'Dinamik 6. Sınıf',
+      prompt: `Etiket fiyatı ${fmtNum(base)} TL olan bir uçuş gözlüğüne %${pct} indirim yapılıyor. Gözlüğün indirimli fiyatı kaç TL olur?`,
+      options, answer,
+      hint: `İndirim = ${base} × ${pct} ÷ 100 = ${disc} TL. Fiyattan çıkar!`,
+      explanation: `İndirim = ${disc} TL. İndirimli fiyat = ${base} − ${disc} = ${ans} TL.`
+    };
+  }
+  function gen6Uzunluk() {
+    const km = randInt(12, 38) / 10;
+    const mAdd = randInt(2, 8) * 100;
+    const ans = Math.round(km * 1000) + mAdd;
+    const { options, answer } = makeMcqOptions(ans, [ans - 500, ans + 200, Math.round(km * 100) + mAdd], ' m');
+    const kmStr = String(km).replace('.', ',');
+    return {
+      type: 'mcq', level: 'Dinamik 6. Sınıf',
+      prompt: `${kmStr} km + ${mAdd} m toplamı kaç METREDİR?`,
+      options, answer,
+      hint: `1 km = 1.000 m olduğundan ${kmStr} km = ${Math.round(km * 1000)} m!`,
+      explanation: `${Math.round(km * 1000)} + ${mAdd} = ${fmtNum(ans)} m.`
+    };
+  }
+  function gen6Veri() {
+    const mid = randInt(10, 24);
+    const d1 = randInt(2, 5), d2 = randInt(3, 6);
+    const arr = shuffle([mid - d2, mid - d1, mid, mid + d1, mid + d2]);
+    const { options, answer } = makeMcqOptions(mid, [mid - 1, mid + 2, mid + 3]);
+    return {
+      type: 'mcq', level: 'Dinamik 6. Sınıf',
+      prompt: `${arr.join(', ')} veri grubunun ARİTMETİK ORTALAMASI kaçtır?`,
+      options, answer,
+      hint: '5 sayıyı topla ve 5’e böl!',
+      explanation: `Toplam = ${mid * 5}. Ortalama = ${mid * 5} ÷ 5 = ${mid}.`
+    };
+  }
+  function gen7YuzeyAlan() {
+    const a = randInt(2, 6), b = randInt(3, 7), c = randInt(4, 8);
+    const ans = 2 * (a * b + a * c + b * c);
+    const { options, answer } = makeMcqOptions(ans, [a * b * c, a * b + a * c + b * c, ans + 12, ans - 8], ' cm²');
+    return {
+      type: 'mcq', level: 'Dinamik 7. Sınıf',
+      prompt: `Ayrıt uzunlukları ${a} cm, ${b} cm ve ${c} cm olan kapalı dikdörtgenler prizmasının YÜZEY ALANI kaç cm² dir?`,
+      options, answer,
+      hint: `2 × (${a}×${b} + ${a}×${c} + ${b}×${c})`,
+      explanation: `2 × (${a * b} + ${a * c} + ${b * c}) = ${ans} cm².`
+    };
+  }
+  function gen7Hacim() {
+    const a = randInt(3, 8), b = randInt(4, 9), c = randInt(5, 10);
+    const ans = a * b * c;
+    const { options, answer } = makeMcqOptions(ans, [2 * (a * b + a * c + b * c), ans + 20, ans - 15], ' cm³');
+    return {
+      type: 'mcq', level: 'Dinamik 7. Sınıf',
+      prompt: `Ayrıtları ${a} cm, ${b} cm ve ${c} cm olan dikdörtgenler prizması şeklindeki kutunun HACMİ kaç cm³ tür?`,
+      options, answer,
+      hint: `V = ${a} × ${b} × ${c}`,
+      explanation: `${a} × ${b} × ${c} = ${ans} cm³.`
+    };
+  }
+  function gen7Birim() {
+    const dm = randInt(15, 85) / 10;
+    const cm3 = Math.round(dm * 1000);
+    const dmStr = String(dm).replace('.', ',');
+    const opts = shuffle([`${dmStr} L`, `${String(dm * 10).replace('.', ',')} L`, `${String(dm / 10).replace('.', ',')} L`, `${cm3} L`]);
+    return {
+      type: 'mcq', level: 'Dinamik 7. Sınıf',
+      prompt: `${fmtNum(cm3)} cm³ sıvı alan bir yakıt kabı kaç LİTRE (dm³) sıvı alır?`,
+      options: opts, answer: opts.indexOf(`${dmStr} L`),
+      hint: '1 dm³ = 1 L = 1.000 cm³ → 1.000’e böl!',
+      explanation: `${fmtNum(cm3)} ÷ 1.000 = ${dmStr} dm³ = ${dmStr} L.`
+    };
+  }
+  function gen7Rasyonel() {
+    const start = randInt(10, 22);
+    const drop = pick([4, 5, 6, 7]);
+    const km = randInt(3, 5);
+    const ans = start - drop * km;
+    const opts = shuffle([`${ans}°C`, `${ans + 4}°C`, `${ans - 3}°C`, `${start + drop * km}°C`]);
+    return {
+      type: 'mcq', level: 'Dinamik 7. Sınıf',
+      prompt: `Yer sıcaklığı +${start}°C iken her 1 km yükselmede sıcaklık ${drop}°C düşmektedir. ${km} km yükseklikte hava sıcaklığı kaç °C olur?`,
+      options: opts, answer: opts.indexOf(`${ans}°C`),
+      hint: `${start} + ${km} × (−${drop})`,
+      explanation: `${start} − ${drop * km} = ${ans}°C.`
+    };
+  }
+  function gen8KokTC() {
+    const k = pick([2, 3, 5]);
+    const a = randInt(2, 5), b = randInt(2, 5), c = randInt(1, 3);
+    const res = a + b - c;
+    const ans = `${res}√${k}`;
+    const opts = shuffle([ans, `${a + b + c}√${k}`, `${Math.max(1, res - 1)}√${k}`, `${res + 2}√${k}`]);
+    return {
+      type: 'mcq', level: 'Dinamik LGS',
+      prompt: `√${a * a * k} + √${b * b * k} − √${c * c * k} işleminin sonucu kaçtır?`,
+      options: opts, answer: opts.indexOf(ans),
+      hint: `${a}√${k} + ${b}√${k} − ${c}√${k}`,
+      explanation: `(${a} + ${b} − ${c})√${k} = ${ans}.`
+    };
+  }
+  function gen8Aralik() {
+    const low = randInt(5, 11);
+    const n = randInt(low * low + 1, (low + 1) * (low + 1) - 1);
+    const ans = `${low} ile ${low + 1}`;
+    const opts = shuffle([ans, `${low - 1} ile ${low}`, `${low + 1} ile ${low + 2}`, `${low + 2} ile ${low + 3}`]);
+    return {
+      type: 'mcq', level: 'Dinamik LGS',
+      prompt: `√${n} sayısı hangi iki ardışık doğal sayı arasındadır?`,
+      options: opts, answer: opts.indexOf(ans),
+      hint: `√${low * low} < √${n} < √${(low + 1) * (low + 1)}`,
+      explanation: `${low}² = ${low * low} < ${n} < ${(low + 1) * (low + 1)} = ${low + 1}² → ${ans}.`
+    };
+  }
+  function gen8Olasilik() {
+    const a = randInt(3, 8), b = randInt(4, 10);
+    const tot = a + b;
+    const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+    const g = gcd(a, tot);
+    const ans = `${a / g}/${tot / g}`;
+    const opts = shuffle([ans, `${b / gcd(b, tot)}/${tot / gcd(b, tot)}`, `1/${tot}`, `${a}/${b}`].filter((v, i, arr) => arr.indexOf(v) === i));
+    while (opts.length < 4) opts.push(`${opts.length + 1}/${tot + 1}`);
+    return {
+      type: 'mcq', level: 'Dinamik LGS',
+      prompt: `Bir torbada ${a} kırmızı ve ${b} mavi özdeş top vardır. Rastgele çekilen topun KIRMIZI olma olasılığı kaçtır?`,
+      options: opts, answer: opts.indexOf(ans),
+      hint: `İstenen (${a}) ÷ Toplam (${tot}), sonra sadeleştir!`,
+      explanation: `${a}/${tot} sadeleşince ${ans} olur.`
+    };
+  }
+  function gen8Cebir() {
+    const a = randInt(2, 5), b = randInt(1, 5), c = randInt(2, 4), d = randInt(1, 6);
+    const xCoef = a * b + c;
+    const cons = a * d - c;
+    const sign = cons >= 0 ? `+ ${cons}` : `− ${Math.abs(cons)}`;
+    const ans = `${xCoef}x ${sign}`;
+    const opts = shuffle([ans, `${xCoef + 1}x ${sign}`, `${xCoef}x + ${Math.abs(cons) + 4}`, `${a + c}x ${sign}`]);
+    return {
+      type: 'mcq', level: 'Dinamik LGS',
+      prompt: `${a}·(${b}x + ${d}) + ${c}·(x − 1) cebirsel ifadesinin en sade biçimi hangisidir?`,
+      options: opts, answer: opts.indexOf(ans),
+      hint: `Önce parantezleri dağıt: ${a * b}x + ${a * d} + ${c}x − ${c}`,
+      explanation: `(${a * b} + ${c})x + (${a * d} − ${c}) = ${ans}.`
+    };
+  }
+
   const GENERATORS = {
-    alan: genAlan,
-    cevre: genCevre,
-    'cokgen-tanim': genCokgenTanim,
-    'cokgen-ozellik': genCokgenOzellik,
-    'cember-ucgen': genCemberUcgen,
-    'dort-islem': genDortIslem,
-    basamak: genBasamak
+    // 5. Sınıf
+    alan: genAlan, cevre: genCevre, 'cokgen-tanim': genCokgenTanim,
+    'cokgen-ozellik': genCokgenOzellik, 'cember-ucgen': genCemberUcgen,
+    'dort-islem': genDortIslem, basamak: genBasamak,
+    // 6. Sınıf
+    '6-ondalik': gen6Ondalik, '6-kesir-bolme': gen6Ondalik, '6-oy': gen6Yuzde,
+    '6-uzunluk': gen6Uzunluk, '6-veri': gen6Veri, '6-olasilik': gen8Olasilik,
+    // 7. Sınıf
+    '7-kup-gorunum': gen7Hacim, '7-yuzey-alan': gen7YuzeyAlan, '7-hacim-baginti': gen7Hacim,
+    '7-hacim-birim': gen7Birim, '7-hacim-prob': gen7Hacim, '7-veri-surekli': gen6Veri,
+    '7-veri-yorum': gen6Veri, '7-rasyonel': gen7Rasyonel, '7-hacim-es': gen7Hacim,
+    // 8. Sınıf
+    '8-kok-carp-bol': gen8KokTC, '8-kok-top-cikar': gen8KokTC, '8-ondalik-kok': gen8Aralik,
+    '8-cebir': gen8Cebir, '8-grafik-yorum': gen6Veri, '8-grafik-donusum': gen6Yuzde,
+    '8-olasi-durum': gen8Olasilik, '8-olasilik-kars': gen8Olasilik, '8-olasilik-hesap': gen8Olasilik,
+    '8-dogal-carpan': gen8KokTC, '8-gercek-sayilar': gen8Aralik, '8-es-sans': gen8Olasilik,
+    '8-hangi-iki-sayi': gen8Aralik
   };
 
   window.QuestionGenerator = {
