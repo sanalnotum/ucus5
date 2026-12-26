@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yildiray-ucus-5sinif-v3';
+const CACHE_NAME = 'yildiray-ucus-5sinif-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <title>Görevimiz: Uçuş Simülatörü v3 | Yıldıray Hoca</title>
+  <title>Görevimiz: Uçuş Simülatörü v4 | Yıldıray Hoca</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -20,7 +20,7 @@
       <div class="brand-area">
         <img src="./logo.png" alt="Logo" class="brand-logo" />
         <div class="brand-text">
-          <h1>GÖREVİMİZ: UÇUŞ SİMÜLATÖRÜ <span class="ver-pill">v3</span></h1>
+          <h1>GÖREVİMİZ: UÇUŞ SİMÜLATÖRÜ <span class="ver-pill">v4</span></h1>
           <p>5. Sınıf 2. Dönem 2. Yazılı • <strong>Hazırlayan: Yıldıray Hoca</strong></p>
         </div>
       </div>
@@ -230,9 +230,11 @@
         <div class="hud-right">
           <span id="hudWindPill" class="wind-pill hidden">💨 ARKA RÜZGÂR</span>
           <span id="hudNextBadge" class="next-badge">SONRAKİ: WP-1</span>
-          <button id="btnFlightFormula" class="hud-btn" title="Hızlı Formül Kartı">📘 Formül</button>
-          <button id="btnFlightSettings" class="hud-btn" title="Ses & Kokpit Ayarları">⚙️</button>
-          <button id="btnFlightExit" class="hud-btn danger" title="Uçuşu Bitir">✕ Çık</button>
+          <button id="btnToggleAutoFire" class="hud-btn active-on" type="button" title="Hedef kilitlenince otomatik füze ateşler">⚡ Oto-Ateş: AÇIK</button>
+          <button id="btnCallAtc" class="hud-btn" type="button" title="Kuleden canlı durum raporu al">🎙️ Kule</button>
+          <button id="btnFlightFormula" class="hud-btn" type="button" title="Hızlı Formül Kartı">📘 Formül</button>
+          <button id="btnFlightSettings" class="hud-btn" type="button" title="Ses & Kokpit Ayarları">⚙️</button>
+          <button id="btnFlightExit" class="hud-btn danger" type="button" title="Uçuşu Bitir">✕ Çık</button>
         </div>
       </div>
 
@@ -318,7 +320,7 @@
       <div class="guide-hero">
         <img src="./logo.png" alt="Logo" class="guide-logo" />
         <div>
-          <span class="hero-tag">SÜRÜM 3.0 • ÇEVRİMDIŞI PWA • İPAD & İPHONE</span>
+          <span class="hero-tag">SÜRÜM 4.0 • GERÇEKÇİ GRAFİK & KOLAY TABLET KONTROLÜ</span>
           <h2 id="guideTitle">Görevimiz: Uçuş Simülatörü — Kullanım Kılavuzu</h2>
           <p class="creator-line">Hazırlayan: <strong>Yıldıray Hoca</strong> • Yıldıray Hoca'nın Matematik Stüdyosu</p>
         </div>
@@ -327,23 +329,23 @@
       <div class="guide-grid">
         <div class="guide-step">
           <div class="step-num">1</div>
-          <h4>Hangar, Hava & Gece Modu</h4>
-          <p>5 uçak (KAAN-5X kilitli), 4 harita, <strong>Gündüz/Gün Batımı/Gece</strong> ve <strong>Rüzgâr & Fırtına</strong> seçeneklerini belirle. İstersen sadece çalışmak istediğin kazanımları filtrele.</p>
+          <h4>Çok Kolay Tablet & Telefon Kontrolü</h4>
+          <p><strong>Ekrana parmağınla dokunup sürükle</strong> — uçak doğrudan parmağına uçar! İstersen sol alttaki Joystick’i de kullanabilirsin. Uçağın etrafındaki <strong>pusula okları</strong> hedefi, rotayı ve yakıtı anlık gösterir.</p>
         </div>
         <div class="guide-step">
           <div class="step-num">2</div>
-          <h4>Rüzgâr, Fırtına & Kusursuz İniş</h4>
-          <p>Arka rüzgâr koridorunda yakıt tasarrufu yap; fırtınaya girersen <strong>Türbülans Kurtarma Sorusu</strong> ile uçağı topla. İnişte gazı %50 altına çekip yatay hizalanırsan <strong>+250 Kusursuz İniş</strong> bonusu kazan!</p>
+          <h4>Otomatik Kilit, Hedef Vurma & Kolay İkmal</h4>
+          <p>Hedefe dokun veya <strong>🎯 HEDEF VUR</strong> butonuna bas (<strong>⚡ Oto-Ateş</strong> açıkken kilitlenince otomatik füze atar!). <strong>⛽ Yakıt Deposu</strong> alanından uçtuğunda ikmal otomatik başlar; paraşütlü <strong>F+</strong> bidonları uçağa mıknatıs gibi çekilir.</p>
         </div>
         <div class="guide-step">
           <div class="step-num">3</div>
-          <h4>Yeni Nesil & Etkileşimli Sorular + Karalama Tahtası</h4>
-          <p>56 yeni nesil yazılı sorusu + sonsuz dinamik soru motoru! <strong>Kule Frekans Kodu</strong> tuş takımı, <strong>Birim Kare Pist Çizimi</strong> ve soru kartında <strong>✏️ Karalama Tahtası</strong> her an elinin altında.</p>
+          <h4>Canlı Türkçe Kule Anonsu & Gerçekçi Ses</h4>
+          <p>Uçuş boyunca <strong>Kule Telsizi</strong> sana sesli olarak mesafe, yakıt ve hedef raporu verir. İstediğin an üstteki <strong>🎙️ Kule</strong> butonuna basarak anlık durum raporu isteyebilirsin.</p>
         </div>
         <div class="guide-step">
           <div class="step-num">4</div>
-          <h4>Rütbe, Yükseltme & PNG Sertifika</h4>
-          <p>Puanlarınla <strong>Ek Yakıt Tankı, Gelişmiş Radar, Çift Füze</strong> al; 8 rozet topla; Final Yazılı Provası veya Arşivden <strong>PNG Pilot Sertifikanı</strong> indir!</p>
+          <h4>56 Yeni Nesil Soru, Karalama Tahtası & Sertifika</h4>
+          <p>7 yazılı kazanımının tamamı, <strong>✏️ Karalama Tahtası</strong>, sonsuz dinamik soru motoru, rütbe/rozetler, kilitli <strong>KAAN-5X</strong> ve tek tıkla <strong>PNG Pilot Sertifikası</strong> seninle!</p>
         </div>
       </div>
 
@@ -448,10 +450,21 @@
       <div class="setting-row">
         <div>
           <strong>🎙️ Türkçe Sesli Kule Anonsu (ATC)</strong>
-          <p>Cihazın ses senteziyle kule talimatlarını sesli okur.</p>
+          <p>Uçuş boyunca kule talimatlarını ve periyodik durum raporlarını sesli okur.</p>
         </div>
         <label class="toggle-switch">
-          <input type="checkbox" id="chkAtcVoice" />
+          <input type="checkbox" id="chkAtcVoice" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>⚡ Otomatik Hedef Ateşi (Oto-Ateş)</strong>
+          <p>Radar hedefi kilitlendiğinde otomatik füze ateşler; tablette çok rahat oynanış sağlar.</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="chkAutoFire" checked />
           <span class="toggle-slider"></span>
         </label>
       </div>

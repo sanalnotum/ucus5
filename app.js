@@ -54,9 +54,10 @@
       },
       settings: {
         masterSound: true,
-        engineVol: 55,
-        sfxVol: 85,
-        atcVoice: false,
+        engineVol: 50,
+        sfxVol: 88,
+        atcVoice: true,
+        autoFire: true,
         leftHanded: false
       }
     };
@@ -77,7 +78,13 @@
         upgrades: { ...def.upgrades, ...(raw.upgrades || {}) },
         badges: Array.isArray(raw.badges) ? raw.badges : [],
         counters: { ...def.counters, ...(raw.counters || {}) },
-        settings: { ...def.settings, ...(raw.settings || {}) }
+        settings: {
+          ...def.settings,
+          ...(raw.settings || {}),
+          atcVoice: raw.settings && raw.settings.v4Migrated ? raw.settings.atcVoice : true,
+          autoFire: raw.settings && raw.settings.autoFire !== undefined ? raw.settings.autoFire : true,
+          v4Migrated: true
+        }
       };
     } catch (_) {
       return def;
@@ -206,7 +213,15 @@
     document.getElementById('rngSfxVol').value = s.sfxVol;
     document.getElementById('lblSfxVol').textContent = `${s.sfxVol}%`;
     document.getElementById('chkAtcVoice').checked = !!s.atcVoice;
+    document.getElementById('chkAutoFire').checked = s.autoFire !== false;
     document.getElementById('chkLeftHanded').checked = !!s.leftHanded;
+    if (appState.sim) appState.sim.setAutoFire(s.autoFire !== false);
+    const afBtn = document.getElementById('btnToggleAutoFire');
+    if (afBtn) {
+      const on = s.autoFire !== false;
+      afBtn.classList.toggle('active-on', on);
+      afBtn.textContent = on ? '⚡ Oto-Ateş: AÇIK' : '⚡ Oto-Ateş: KAPALI';
+    }
   }
 
   function updateSetting(patch) {
@@ -935,6 +950,7 @@
   }
 
   function startFlightMission() {
+    AUDIO.unlockSpeech();
     AUDIO.playClick();
     const store = loadStore();
     const pilotVal = document.getElementById('inpPilotName').value.trim();
@@ -964,6 +980,8 @@
       upgrades: store.upgrades,
       timeOfDay: appState.timeOfDay,
       weather: appState.weather,
+      autoFire: store.settings.autoFire !== false,
+      pilotName: pilotVal || localStorage.getItem(PILOT_KEY) || 'Kaptan',
       map: mp,
       mission: ms,
       origin: mp.airports[appState.originIdx],
@@ -974,10 +992,16 @@
     document.getElementById('lblThrottle').textContent = '72%';
   }
 
+  let atcPulseTimer = null;
   function showAtcTicker(msg, urgent = false) {
     const ticker = document.getElementById('atcTicker');
     ticker.classList.toggle('urgent', !!urgent);
     document.getElementById('atcText').textContent = msg;
+    ticker.classList.remove('pulse');
+    void ticker.offsetWidth;
+    ticker.classList.add('pulse');
+    clearTimeout(atcPulseTimer);
+    atcPulseTimer = setTimeout(() => ticker.classList.remove('pulse'), 1400);
   }
 
   function updateCockpitHud(h) {
@@ -1023,6 +1047,12 @@
     const refuelBtn = document.getElementById('btnSimRefuel');
     refuelBtn.classList.toggle('ready', h.canRefuel);
     document.getElementById('txtSimRefuel').textContent = h.canRefuel ? 'İKMAL HAZIR!' : 'YAKIT İKMAL';
+
+    const afBtn = document.getElementById('btnToggleAutoFire');
+    if (afBtn) {
+      afBtn.classList.toggle('active-on', !!h.autoFire);
+      afBtn.textContent = h.autoFire ? '⚡ Oto-Ateş: AÇIK' : '⚡ Oto-Ateş: KAPALI';
+    }
   }
 
   function handleFlightEnd(result) {
@@ -1202,6 +1232,7 @@
 
     // Guide Modal
     document.getElementById('btnCloseGuide').addEventListener('click', () => {
+      AUDIO.unlockSpeech();
       AUDIO.playClick();
       document.getElementById('guideModal').classList.remove('open');
     });
@@ -1241,8 +1272,12 @@
     document.getElementById('rngEngineVol').addEventListener('input', (e) => updateSetting({ engineVol: Number(e.target.value) }));
     document.getElementById('rngSfxVol').addEventListener('input', (e) => updateSetting({ sfxVol: Number(e.target.value) }));
     document.getElementById('chkAtcVoice').addEventListener('change', (e) => {
-      updateSetting({ atcVoice: e.target.checked });
+      AUDIO.unlockSpeech();
+      updateSetting({ atcVoice: e.target.checked, v4Migrated: true });
       if (e.target.checked) AUDIO.speakATC('Kule sesli anons sistemi aktif edildi.');
+    });
+    document.getElementById('chkAutoFire').addEventListener('change', (e) => {
+      updateSetting({ autoFire: e.target.checked, v4Migrated: true });
     });
     document.getElementById('chkLeftHanded').addEventListener('change', (e) => updateSetting({ leftHanded: e.target.checked }));
 
@@ -1300,9 +1335,66 @@
     document.getElementById('btnStartFlight').addEventListener('click', startFlightMission);
     document.getElementById('btnGoAcademyFromHangar').addEventListener('click', () => { AUDIO.playClick(); showScreen('academy'); });
 
-    // Cockpit Buttons
-    document.getElementById('btnSimFire').addEventListener('click', () => { if (appState.sim) appState.sim.fireMissile(); });
-    document.getElementById('btnSimRefuel').addEventListener('click', () => { if (appState.sim) appState.sim.triggerRefuel(); });
+    // Cockpit Buttons — Instant Multi-Touch pointerdown (works while steering on iPad!)
+    const fireBtnEl = document.getElementById('btnSimFire');
+    const refuelBtnEl = document.getElementById('btnSimRefuel');
+    const bindInstantAction = (el, fn) => {
+      let lastTap = 0;
+      const run = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const now = performance.now();
+        if (now - lastTap < 160) return;
+        lastTap = now;
+        AUDIO.unlockSpeech();
+        fn();
+      };
+      el.addEventListener('pointerdown', run, { passive: false });
+      el.addEventListener('click', (e) => { e.preventDefault(); });
+    };
+    bindInstantAction(fireBtnEl, () => { if (appState.sim) appState.sim.fireMissile(); });
+    bindInstantAction(refuelBtnEl, () => { if (appState.sim) appState.sim.triggerRefuel(); });
+
+    // Direct Touch-to-Fly & Tap-to-Target/Depot on Flight Canvas!
+    const simCanvasEl = document.getElementById('simCanvas');
+    let canvasPtrId = null;
+    simCanvasEl.addEventListener('pointerdown', (e) => {
+      if (appState.screen !== 'cockpit' || !appState.sim) return;
+      e.preventDefault();
+      AUDIO.unlockSpeech();
+      canvasPtrId = e.pointerId;
+      try { simCanvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+      appState.sim.handleCanvasTouchStart(e.clientX, e.clientY);
+    }, { passive: false });
+    simCanvasEl.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== canvasPtrId || !appState.sim) return;
+      e.preventDefault();
+      appState.sim.handleCanvasTouchMove(e.clientX, e.clientY);
+    }, { passive: false });
+    const endCanvasTouch = (e) => {
+      if (e.pointerId !== canvasPtrId) return;
+      canvasPtrId = null;
+      if (appState.sim) appState.sim.handleCanvasTouchEnd();
+    };
+    simCanvasEl.addEventListener('pointerup', endCanvasTouch);
+    simCanvasEl.addEventListener('pointercancel', endCanvasTouch);
+
+    // Quick HUD toggles: Auto-Fire & Call ATC
+    document.getElementById('btnToggleAutoFire').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      AUDIO.playClick();
+      const st = loadStore();
+      const nextVal = !(st.settings.autoFire !== false);
+      updateSetting({ autoFire: nextVal, v4Migrated: true });
+    }, { passive: false });
+
+    document.getElementById('btnCallAtc').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      AUDIO.unlockSpeech();
+      if (appState.sim) appState.sim.requestAtcReport();
+    }, { passive: false });
     document.getElementById('rngThrottle').addEventListener('input', (e) => {
       const v = Number(e.target.value);
       document.getElementById('lblThrottle').textContent = `${v}%`;
@@ -1376,7 +1468,7 @@
     document.getElementById('btnExportArchive').addEventListener('click', () => {
       AUDIO.playClick();
       const payload = {
-        app: 'Görevimiz: Uçuş Simülatörü v3 (5. Sınıf)',
+        app: 'Görevimiz: Uçuş Simülatörü v4 (5. Sınıf)',
         credit: DATA.credit,
         exportedAt: new Date().toISOString(),
         data: loadStore()
@@ -1384,7 +1476,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'yildiray-hoca-5sinif-ucus-arsiv-v3.json';
+      a.download = 'yildiray-hoca-5sinif-ucus-arsiv-v4.json';
       a.click();
       URL.revokeObjectURL(a.href);
     });

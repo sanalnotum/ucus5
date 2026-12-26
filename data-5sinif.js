@@ -155,9 +155,9 @@ window.FLIGHT_DATA = {
       "colorAccent": "#f8fafc",
       "speed": 3.45,
       "fuelBurn": 0.026,
-      "handling": 0.088,
-      "lockRange": 235,
-      "pickupRadius": 48,
+      "handling": 0.104,
+      "lockRange": 364,
+      "pickupRadius": 72,
       "unlockPts": 0,
       "unlockBadges": 0,
       "stats": {
@@ -166,7 +166,7 @@ window.FLIGHT_DATA = {
         "Manevra": 88,
         "Radar": 82
       },
-      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 8 L70 30 L110 50 L108 60 L69 52 L67 74 L82 82 L80 87 L60 81 L40 87 L38 82 L53 74 L51 52 L12 60 L10 50 L50 30 Z\" fill=\"#38bdf8\" stroke=\"#e0f2fe\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"30\" rx=\"5.5\" ry=\"11\" fill=\"#0c4a6e\" stroke=\"#7dd3fc\" stroke-width=\"1.5\"/></svg>"
+      "svg": "<svg viewBox=\"0 0 140 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"kfBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#0369a1\"/><stop offset=\"45%\" stop-color=\"#7dd3fc\"/><stop offset=\"55%\" stop-color=\"#e0f2fe\"/><stop offset=\"100%\" stop-color=\"#0284c7\"/></linearGradient>\n        <linearGradient id=\"kfWing\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\"/><stop offset=\"100%\" stop-color=\"#0c4a6e\"/></linearGradient>\n        <linearGradient id=\"kfGlass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#bae6fd\"/><stop offset=\"45%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#38bdf8\"/></linearGradient>\n      </defs>\n      <!-- Wingtip missiles -->\n      <rect x=\"13\" y=\"47\" width=\"3\" height=\"16\" rx=\"1.5\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"47\" width=\"3\" height=\"16\" rx=\"1.5\" fill=\"#f8fafc\"/>\n      <!-- Main swept wings -->\n      <path d=\"M70 30 L124 56 L122 65 L78 58 L62 58 L18 65 L16 56 Z\" fill=\"url(#kfWing)\" stroke=\"#bae6fd\" stroke-width=\"1.2\"/>\n      <!-- Horizontal stabilizers -->\n      <path d=\"M70 68 L98 84 L96 90 L70 83 L44 90 L42 84 Z\" fill=\"url(#kfWing)\" stroke=\"#7dd3fc\" stroke-width=\"1\"/>\n      <!-- Air intakes -->\n      <path d=\"M58 34 L62 34 L61 52 L56 49 Z M82 34 L78 34 L79 52 L84 49 Z\" fill=\"#0f172a\"/>\n      <!-- Metallic Fuselage -->\n      <path d=\"M70 6 C75 20 77 38 77 78 L74 88 L66 88 L63 78 C63 38 65 20 70 6 Z\" fill=\"url(#kfBody)\" stroke=\"#e0f2fe\" stroke-width=\"1.1\"/>\n      <!-- Squadron roundels -->\n      <circle cx=\"38\" cy=\"56\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"102\" cy=\"56\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.2\"/>\n      <!-- Canopy glass + highlight -->\n      <ellipse cx=\"70\" cy=\"31\" rx=\"4.8\" ry=\"11.5\" fill=\"url(#kfGlass)\" stroke=\"#e0f2fe\" stroke-width=\"1\"/>\n      <path d=\"M68 23 Q70 28 68 36\" stroke=\"#ffffff\" stroke-width=\"1.2\" fill=\"none\" opacity=\"0.8\"/>\n      <!-- Exhaust nozzle -->\n      <rect x=\"66.5\" y=\"86\" width=\"7\" height=\"5\" rx=\"1\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n    </svg>"
     },
     {
       "id": "anadolu",
@@ -179,9 +179,9 @@ window.FLIGHT_DATA = {
       "colorAccent": "#fbbf24",
       "speed": 2.8,
       "fuelBurn": 0.016,
-      "handling": 0.072,
-      "lockRange": 215,
-      "pickupRadius": 60,
+      "handling": 0.085,
+      "lockRange": 333,
+      "pickupRadius": 90,
       "unlockPts": 0,
       "unlockBadges": 0,
       "stats": {
@@ -190,7 +190,7 @@ window.FLIGHT_DATA = {
         "Manevra": 72,
         "Radar": 78
       },
-      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"34\" width=\"100\" height=\"14\" rx=\"5\" fill=\"#34d399\" stroke=\"#d1fae5\" stroke-width=\"2\"/><path d=\"M52 12 Q60 4 68 12 L70 72 L86 80 L84 86 L60 80 L36 86 L34 80 L50 72 Z\" fill=\"#10b981\" stroke=\"#ecfdf5\" stroke-width=\"2\"/><rect x=\"30\" y=\"29\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#f59e0b\"/><rect x=\"82\" y=\"29\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#f59e0b\"/><ellipse cx=\"60\" cy=\"22\" rx=\"6\" ry=\"7\" fill=\"#064e3b\"/></svg>"
+      "svg": "<svg viewBox=\"0 0 140 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"anBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#065f46\"/><stop offset=\"45%\" stop-color=\"#6ee7b7\"/><stop offset=\"55%\" stop-color=\"#d1fae5\"/><stop offset=\"100%\" stop-color=\"#047857\"/></linearGradient>\n        <linearGradient id=\"anWing\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#34d399\"/><stop offset=\"100%\" stop-color=\"#064e3b\"/></linearGradient>\n      </defs>\n      <!-- Long cargo wings -->\n      <path d=\"M12 39 L128 39 L124 53 L16 53 Z\" fill=\"url(#anWing)\" stroke=\"#a7f3d0\" stroke-width=\"1.2\"/>\n      <!-- Tailplane -->\n      <path d=\"M40 79 L100 79 L96 89 L44 89 Z\" fill=\"url(#anWing)\" stroke=\"#6ee7b7\" stroke-width=\"1\"/>\n      <!-- 4 Turboprop engine nacelles + prop blur discs -->\n      <rect x=\"27\" y=\"33\" width=\"7\" height=\"19\" rx=\"3\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n      <rect x=\"46\" y=\"31\" width=\"8\" height=\"21\" rx=\"3\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n      <rect x=\"86\" y=\"31\" width=\"8\" height=\"21\" rx=\"3\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n      <rect x=\"106\" y=\"33\" width=\"7\" height=\"19\" rx=\"3\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n      <ellipse cx=\"30.5\" cy=\"31\" rx=\"9\" ry=\"2.2\" fill=\"#fde68a\" opacity=\"0.72\"/>\n      <ellipse cx=\"50\" cy=\"29\" rx=\"10\" ry=\"2.2\" fill=\"#fde68a\" opacity=\"0.72\"/>\n      <ellipse cx=\"90\" cy=\"29\" rx=\"10\" ry=\"2.2\" fill=\"#fde68a\" opacity=\"0.72\"/>\n      <ellipse cx=\"109.5\" cy=\"31\" rx=\"9\" ry=\"2.2\" fill=\"#fde68a\" opacity=\"0.72\"/>\n      <!-- Wide Cargo Fuselage -->\n      <path d=\"M61 16 Q70 5 79 16 L80 78 L74 92 L66 92 L60 78 Z\" fill=\"url(#anBody)\" stroke=\"#ecfdf5\" stroke-width=\"1.2\"/>\n      <!-- Cockpit windows -->\n      <path d=\"M63 22 Q70 16 77 22 L75 26 Q70 22 65 26 Z\" fill=\"#0f172a\" stroke=\"#a7f3d0\" stroke-width=\"0.9\"/>\n      <circle cx=\"32\" cy=\"46\" r=\"4\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"108\" cy=\"46\" r=\"4\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1\"/>\n    </svg>"
     },
     {
       "id": "simsek",
@@ -203,9 +203,9 @@ window.FLIGHT_DATA = {
       "colorAccent": "#fbbf24",
       "speed": 4.1,
       "fuelBurn": 0.034,
-      "handling": 0.095,
-      "lockRange": 300,
-      "pickupRadius": 46,
+      "handling": 0.112,
+      "lockRange": 465,
+      "pickupRadius": 69,
       "unlockPts": 0,
       "unlockBadges": 0,
       "stats": {
@@ -214,7 +214,7 @@ window.FLIGHT_DATA = {
         "Manevra": 95,
         "Radar": 96
       },
-      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 5 L72 34 L112 68 L104 74 L68 62 L65 82 L75 87 L60 83 L45 87 L55 82 L52 62 L16 74 L8 68 L48 34 Z\" fill=\"#14b8a6\" stroke=\"#99f6e4\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"32\" rx=\"4.5\" ry=\"12\" fill=\"#0f172a\" stroke=\"#5eead4\" stroke-width=\"1.5\"/></svg>"
+      "svg": "<svg viewBox=\"0 0 140 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"smBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#0f766e\"/><stop offset=\"48%\" stop-color=\"#5eead4\"/><stop offset=\"55%\" stop-color=\"#ccfbf1\"/><stop offset=\"100%\" stop-color=\"#115e59\"/></linearGradient>\n        <linearGradient id=\"smWing\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#14b8a6\"/><stop offset=\"100%\" stop-color=\"#134e4a\"/></linearGradient>\n      </defs>\n      <!-- Canards -->\n      <path d=\"M70 26 L90 36 L88 41 L70 36 L52 41 L50 36 Z\" fill=\"#2dd4bf\" stroke=\"#99f6e4\" stroke-width=\"1\"/>\n      <!-- Supersonic Delta Wing -->\n      <path d=\"M70 32 L126 75 L120 82 L76 74 L64 74 L20 82 L14 75 Z\" fill=\"url(#smWing)\" stroke=\"#99f6e4\" stroke-width=\"1.3\"/>\n      <!-- Fuselage -->\n      <path d=\"M70 5 C75 20 77 45 77 84 L74 92 L66 92 L63 84 C63 45 65 20 70 5 Z\" fill=\"url(#smBody)\" stroke=\"#ccfbf1\" stroke-width=\"1.1\"/>\n      <!-- Canopy -->\n      <ellipse cx=\"70\" cy=\"30\" rx=\"4.3\" ry=\"12\" fill=\"#0f172a\" stroke=\"#5eead4\" stroke-width=\"1.1\"/>\n      <path d=\"M68.5 22 L68.5 36\" stroke=\"#ffffff\" stroke-width=\"1.1\" opacity=\"0.8\"/>\n      <circle cx=\"44\" cy=\"68\" r=\"4.2\" fill=\"#f59e0b\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"96\" cy=\"68\" r=\"4.2\" fill=\"#f59e0b\" stroke=\"#fff\" stroke-width=\"1\"/>\n      <rect x=\"65\" y=\"90\" width=\"10\" height=\"4.5\" rx=\"1.2\" fill=\"#1e293b\" stroke=\"#5eead4\" stroke-width=\"0.9\"/>\n    </svg>"
     },
     {
       "id": "kizil",
@@ -227,9 +227,9 @@ window.FLIGHT_DATA = {
       "colorAccent": "#fef08a",
       "speed": 3.2,
       "fuelBurn": 0.022,
-      "handling": 0.084,
-      "lockRange": 250,
-      "pickupRadius": 74,
+      "handling": 0.099,
+      "lockRange": 387,
+      "pickupRadius": 111,
       "unlockPts": 0,
       "unlockBadges": 0,
       "stats": {
@@ -238,7 +238,7 @@ window.FLIGHT_DATA = {
         "Manevra": 84,
         "Radar": 90
       },
-      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 10 L68 28 L108 42 L106 50 L68 46 L66 72 L84 80 L82 86 L60 80 L38 86 L36 80 L54 72 L52 46 L14 50 L12 42 L52 28 Z\" fill=\"#f43f5e\" stroke=\"#ffe4e6\" stroke-width=\"2\"/><ellipse cx=\"60\" cy=\"28\" rx=\"5\" ry=\"9\" fill=\"#881337\" stroke=\"#fda4af\" stroke-width=\"1.5\"/></svg>"
+      "svg": "<svg viewBox=\"0 0 140 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"kzBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#9f1239\"/><stop offset=\"48%\" stop-color=\"#fda4af\"/><stop offset=\"55%\" stop-color=\"#ffe4e6\"/><stop offset=\"100%\" stop-color=\"#be123c\"/></linearGradient>\n        <linearGradient id=\"kzWing\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#fb7185\"/><stop offset=\"100%\" stop-color=\"#881337\"/></linearGradient>\n      </defs>\n      <!-- Nose prop blur -->\n      <ellipse cx=\"70\" cy=\"9\" rx=\"15\" ry=\"2.6\" fill=\"#fef08a\" opacity=\"0.82\"/>\n      <!-- Recon straight-tapered wings -->\n      <path d=\"M16 40 L124 40 L120 53 L20 53 Z\" fill=\"url(#kzWing)\" stroke=\"#fecdd3\" stroke-width=\"1.2\"/>\n      <!-- Tailplane -->\n      <path d=\"M46 78 L94 78 L91 87 L49 87 Z\" fill=\"url(#kzWing)\" stroke=\"#fda4af\" stroke-width=\"1\"/>\n      <!-- Fuselage -->\n      <path d=\"M70 10 C75 18 76 42 75 84 L70 92 L65 84 C64 42 65 18 70 10 Z\" fill=\"url(#kzBody)\" stroke=\"#ffe4e6\" stroke-width=\"1.1\"/>\n      <!-- Tandem canopy -->\n      <ellipse cx=\"70\" cy=\"36\" rx=\"4.5\" ry=\"13\" fill=\"#0f172a\" stroke=\"#fda4af\" stroke-width=\"1.1\"/>\n      <line x1=\"65.5\" y1=\"36\" x2=\"74.5\" y2=\"36\" stroke=\"#fda4af\" stroke-width=\"1.2\"/>\n      <circle cx=\"38\" cy=\"46.5\" r=\"4\" fill=\"#fef08a\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"102\" cy=\"46.5\" r=\"4\" fill=\"#fef08a\" stroke=\"#fff\" stroke-width=\"1\"/>\n    </svg>"
     },
     {
       "id": "kaan",
@@ -251,9 +251,9 @@ window.FLIGHT_DATA = {
       "colorAccent": "#fef3c7",
       "speed": 4.25,
       "fuelBurn": 0.02,
-      "handling": 0.102,
-      "lockRange": 330,
-      "pickupRadius": 66,
+      "handling": 0.12,
+      "lockRange": 511,
+      "pickupRadius": 99,
       "unlockPts": 2500,
       "unlockBadges": 3,
       "stats": {
@@ -262,7 +262,7 @@ window.FLIGHT_DATA = {
         "Manevra": 98,
         "Radar": 100
       },
-      "svg": "<svg viewBox=\"0 0 120 90\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 4 L72 24 L114 48 L110 60 L72 56 L70 72 L88 84 L82 88 L66 78 L60 84 L54 78 L38 88 L32 84 L50 72 L48 56 L10 60 L6 48 L48 24 Z\" fill=\"#f59e0b\" stroke=\"#fef3c7\" stroke-width=\"2\"/><polygon points=\"60,18 66,36 60,44 54,36\" fill=\"#0f172a\" stroke=\"#fde68a\" stroke-width=\"1.4\"/></svg>"
+      "svg": "<svg viewBox=\"0 0 140 100\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"knBody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#92400e\"/><stop offset=\"46%\" stop-color=\"#fcd34d\"/><stop offset=\"54%\" stop-color=\"#fef3c7\"/><stop offset=\"100%\" stop-color=\"#b45309\"/></linearGradient>\n        <linearGradient id=\"knWing\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#78350f\"/></linearGradient>\n      </defs>\n      <!-- 5th-Gen Stealth Diamond Wings -->\n      <path d=\"M70 25 L128 54 L122 67 L84 65 L56 65 L18 67 L12 54 Z\" fill=\"url(#knWing)\" stroke=\"#fde68a\" stroke-width=\"1.3\"/>\n      <!-- Twin canted stealth tails -->\n      <path d=\"M70 67 L106 84 L100 92 L76 83 L64 83 L40 92 L34 84 Z\" fill=\"url(#knWing)\" stroke=\"#fcd34d\" stroke-width=\"1.1\"/>\n      <!-- Stealth chine fuselage -->\n      <path d=\"M70 4 L79 26 L81 84 L75 92 L70 86 L65 92 L59 84 L61 26 Z\" fill=\"url(#knBody)\" stroke=\"#fef3c7\" stroke-width=\"1.2\"/>\n      <!-- Gold-tinted stealth canopy -->\n      <polygon points=\"70,18 75,34 70,45 65,34\" fill=\"#0f172a\" stroke=\"#fde68a\" stroke-width=\"1.2\"/>\n      <line x1=\"68.5\" y1=\"23\" x2=\"68.5\" y2=\"39\" stroke=\"#fef08a\" stroke-width=\"1.2\" opacity=\"0.85\"/>\n      <!-- Twin thrust-vectoring nozzles -->\n      <rect x=\"61.5\" y=\"88\" width=\"6.5\" height=\"5\" rx=\"1\" fill=\"#1e293b\" stroke=\"#fbbf24\" stroke-width=\"0.9\"/>\n      <rect x=\"72\" y=\"88\" width=\"6.5\" height=\"5\" rx=\"1\" fill=\"#1e293b\" stroke=\"#fbbf24\" stroke-width=\"0.9\"/>\n      <circle cx=\"40\" cy=\"56\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.1\"/><circle cx=\"100\" cy=\"56\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.1\"/>\n    </svg>"
     }
   ],
   "maps": [

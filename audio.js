@@ -5,14 +5,49 @@
       this.engineBus = null;
       this.sfxBus = null;
       this.enabled = true;
-      this.engineVolume = 0.55;
-      this.sfxVolume = 0.85;
-      this.atcVoiceEnabled = false;
+      this.engineVolume = 0.50;
+      this.sfxVolume = 0.88;
+      this.atcVoiceEnabled = true; // Varsayılan AÇIK!
       this.noiseBuffer = null;
       this.engineNodes = null;
       this.engineType = 'jet';
       this.lastAlarmTime = 0;
       this.lastThunderTime = 0;
+      this.lastLockTime = 0;
+      this.trVoice = null;
+      this.speechUnlocked = false;
+      this._initVoices();
+    }
+
+    _initVoices() {
+      if (typeof window === 'undefined' || !window.speechSynthesis) return;
+      const pickVoice = () => {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          // Prefer high-quality Turkish voices (iOS Yelda / Cem, or any tr-TR)
+          this.trVoice =
+            voices.find((v) => /tr/i.test(v.lang) && /yelda|cem|enhanced|premium/i.test(v.name)) ||
+            voices.find((v) => /^tr(-|_)?TR/i.test(v.lang)) ||
+            voices.find((v) => /^tr/i.test(v.lang)) ||
+            null;
+        } catch (_) {}
+      };
+      pickVoice();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = pickVoice;
+      }
+    }
+
+    unlockSpeech() {
+      if (this.speechUnlocked || !window.speechSynthesis) return;
+      try {
+        // Silent tiny utterance inside user gesture unlocks iOS Safari speechSynthesis
+        const u = new SpeechSynthesisUtterance(' ');
+        u.lang = 'tr-TR';
+        u.volume = 0.01;
+        window.speechSynthesis.speak(u);
+        this.speechUnlocked = true;
+      } catch (_) {}
     }
 
     init() {
@@ -30,7 +65,7 @@
         this.sfxBus.gain.value = this.sfxVolume;
         this.sfxBus.connect(this.ctx.destination);
 
-        this.noiseBuffer = this._createPinkNoiseBuffer(2.0);
+        this.noiseBuffer = this._createPinkNoiseBuffer(2.5);
       }
       if (this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
@@ -52,7 +87,7 @@
         b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522;
         b5 = -0.7616 * b5 - white * 0.0168980;
-        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.048;
         b6 = white * 0.115926;
       }
       return buffer;
@@ -76,16 +111,63 @@
       }
     }
 
-    speakATC(text) {
-      if (!this.enabled || !this.atcVoiceEnabled || !window.speechSynthesis) return;
+    // Authentic VHF Radio Squelch + Aviation Chime before every Tower callout
+    playRadioChime(urgent = false) {
+      if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
+      const t = this.ctx.currentTime;
+
+      // Short VHF radio squelch burst ("kshh")
+      const sq = this.ctx.createBufferSource();
+      sq.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2100, t);
+      bp.Q.setValueAtTime(2.6, t);
+      const sg = this.ctx.createGain();
+      sg.gain.setValueAtTime(0.001, t);
+      sg.gain.linearRampToValueAtTime(0.18, t + 0.012);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      sq.connect(bp);
+      bp.connect(sg);
+      sg.connect(this.sfxBus);
+      sq.start(t);
+      sq.stop(t + 0.08);
+
+      // Cockpit chime tone
+      if (urgent) {
+        this._playNotes([987.77, 783.99, 987.77], 0.08, 0.11, 'sine', 0.13);
+      } else {
+        this._playNotes([783.99, 1046.5], 0.08, 0.14, 'sine', 0.10);
+      }
+    }
+
+    speakATC(text, urgent = false) {
+      if (!this.enabled) return;
+      this.playRadioChime(urgent);
+      if (!this.atcVoiceEnabled || !window.speechSynthesis) return;
       try {
         window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
+        // Clean emojis/symbols for natural Turkish pronunciation
+        const cleanText = String(text)
+          .replace(/[⚡⛽🎯✈️🛬🛫💨🌬️🌟📍🎙️]/g, '')
+          .replace(/WP-(\d+)/g, 'Rota kapısı $1')
+          .replace(/\bIST\b/g, 'İstanbul')
+          .replace(/\bSAW\b/g, 'Sabiha Gökçen')
+          .replace(/\bADB\b/g, 'İzmir')
+          .replace(/\bAYT\b/g, 'Antalya')
+          .replace(/\bESB\b/g, 'Ankara')
+          .replace(/\bkm\b/gi, 'kilometre')
+          .trim();
+        const utt = new SpeechSynthesisUtterance(cleanText);
         utt.lang = 'tr-TR';
-        utt.rate = 1.04;
+        if (this.trVoice) utt.voice = this.trVoice;
+        utt.rate = 1.03;
         utt.pitch = 0.96;
-        utt.volume = Math.min(1, this.sfxVolume);
-        window.speechSynthesis.speak(utt);
+        utt.volume = Math.min(1, Math.max(0.45, this.sfxVolume));
+        // Slight delay so radio chime finishes cleanly first
+        setTimeout(() => {
+          try { window.speechSynthesis.speak(utt); } catch (_) {}
+        }, 160);
       } catch (_) {}
     }
 
@@ -106,6 +188,7 @@
       return this.enabled;
     }
 
+    // Realistic Multi-Layer Aircraft Engine Synthesizer
     startEngine(type = 'jet') {
       if (!this.enabled || this.engineVolume <= 0.01 || !this.init()) return;
       if (this.engineNodes && this.engineType === type) return;
@@ -113,84 +196,146 @@
       this.engineType = type;
 
       const t = this.ctx.currentTime;
-      const noise = this.ctx.createBufferSource();
-      noise.buffer = this.noiseBuffer;
-      noise.loop = true;
-
-      const filter = this.ctx.createBiquadFilter();
-      const noiseGain = this.ctx.createGain();
-      const osc = this.ctx.createOscillator();
-      const oscGain = this.ctx.createGain();
-      let lfo = null;
-      let lfoGain = null;
+      const nodesToStop = [];
 
       if (type === 'prop' || type === 'turboprop') {
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(220, t);
-        filter.Q.setValueAtTime(1.4, t);
-        noiseGain.gain.setValueAtTime(0.22, t);
+        // Layer 1: Warm deep propeller rumble
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+        noise.loop = true;
+        const airFilter = this.ctx.createBiquadFilter();
+        airFilter.type = 'lowpass';
+        airFilter.frequency.setValueAtTime(240, t);
+        const airGain = this.ctx.createGain();
+        airGain.gain.setValueAtTime(0.24, t);
+        noise.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(this.engineBus);
+        noise.start(t);
+        nodesToStop.push(noise);
 
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(type === 'prop' ? 62 : 92, t);
-        oscGain.gain.setValueAtTime(0.055, t);
+        // Layer 2: Multi-harmonic piston/blade thrum
+        const osc1 = this.ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(type === 'prop' ? 56 : 84, t);
+        const osc2 = this.ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(type === 'prop' ? 112 : 168, t);
 
-        lfo = this.ctx.createOscillator();
-        lfoGain = this.ctx.createGain();
+        const bodyLP = this.ctx.createBiquadFilter();
+        bodyLP.type = 'lowpass';
+        bodyLP.frequency.setValueAtTime(210, t);
+        const bodyGain = this.ctx.createGain();
+        bodyGain.gain.setValueAtTime(0.065, t);
+
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
         lfo.type = 'sine';
-        lfo.frequency.setValueAtTime(type === 'prop' ? 14 : 21, t);
+        lfo.frequency.setValueAtTime(type === 'prop' ? 16 : 24, t);
         lfoGain.gain.setValueAtTime(0.032, t);
         lfo.connect(lfoGain);
-        lfoGain.connect(oscGain.gain);
+        lfoGain.connect(bodyGain.gain);
+
+        osc1.connect(bodyLP);
+        osc2.connect(bodyLP);
+        bodyLP.connect(bodyGain);
+        bodyGain.connect(this.engineBus);
+
+        osc1.start(t);
+        osc2.start(t);
         lfo.start(t);
+        nodesToStop.push(osc1, osc2, lfo);
+
+        this.engineNodes = {
+          mode: 'prop', nodesToStop, airFilter, airGain, osc1, osc2, bodyLP, lfo
+        };
       } else {
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(type === 'supersonic' ? 420 : 300, t);
-        filter.Q.setValueAtTime(0.85, t);
-        noiseGain.gain.setValueAtTime(0.26, t);
+        // JET / SUPERSONIC: 3 realistic layers!
+        // Layer 1: Deep low-end jet wash rumble
+        const lowNoise = this.ctx.createBufferSource();
+        lowNoise.buffer = this.noiseBuffer;
+        lowNoise.loop = true;
+        const lowLP = this.ctx.createBiquadFilter();
+        lowLP.type = 'lowpass';
+        lowLP.frequency.setValueAtTime(175, t);
+        const lowGain = this.ctx.createGain();
+        lowGain.gain.setValueAtTime(0.32, t);
+        lowNoise.connect(lowLP);
+        lowLP.connect(lowGain);
+        lowGain.connect(this.engineBus);
+        lowNoise.start(t);
+        nodesToStop.push(lowNoise);
 
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(type === 'supersonic' ? 360 : 240, t);
-        oscGain.gain.setValueAtTime(0.022, t);
+        // Layer 2: Mid-high roaring turbine exhaust airflow
+        const midNoise = this.ctx.createBufferSource();
+        midNoise.buffer = this.noiseBuffer;
+        midNoise.loop = true;
+        const midBP = this.ctx.createBiquadFilter();
+        midBP.type = 'bandpass';
+        midBP.frequency.setValueAtTime(type === 'supersonic' ? 620 : 480, t);
+        midBP.Q.setValueAtTime(0.75, t);
+        const midGain = this.ctx.createGain();
+        midGain.gain.setValueAtTime(0.22, t);
+        midNoise.connect(midBP);
+        midBP.connect(midGain);
+        midGain.connect(this.engineBus);
+        midNoise.start(t);
+        nodesToStop.push(midNoise);
+
+        // Layer 3: Subtle authentic compressor turbine whine
+        const whine1 = this.ctx.createOscillator();
+        whine1.type = 'sine';
+        whine1.frequency.setValueAtTime(type === 'supersonic' ? 680 : 520, t);
+        const whine2 = this.ctx.createOscillator();
+        whine2.type = 'sine';
+        whine2.frequency.setValueAtTime(type === 'supersonic' ? 1360 : 1040, t);
+        const whineGain = this.ctx.createGain();
+        whineGain.gain.setValueAtTime(0.011, t);
+
+        whine1.connect(whineGain);
+        whine2.connect(whineGain);
+        whineGain.connect(this.engineBus);
+        whine1.start(t);
+        whine2.start(t);
+        nodesToStop.push(whine1, whine2);
+
+        this.engineNodes = {
+          mode: 'jet', nodesToStop, lowLP, lowGain, midBP, midGain, whine1, whine2, whineGain
+        };
       }
-
-      noise.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(this.engineBus);
-
-      osc.connect(oscGain);
-      oscGain.connect(this.engineBus);
-
-      noise.start(t);
-      osc.start(t);
-
-      this.engineNodes = { noise, filter, noiseGain, osc, oscGain, lfo, lfoGain };
     }
 
     updateEngine(throttleRatio) {
       if (!this.engineNodes || !this.ctx || !this.enabled) return;
-      const r = Math.max(0.1, Math.min(1.2, throttleRatio));
+      const r = Math.max(0.15, Math.min(1.15, throttleRatio));
       const t = this.ctx.currentTime;
       const n = this.engineNodes;
 
-      if (this.engineType === 'prop' || this.engineType === 'turboprop') {
-        n.filter.frequency.setTargetAtTime(160 + r * 240, t, 0.12);
-        n.osc.frequency.setTargetAtTime((this.engineType === 'prop' ? 54 : 80) + r * 42, t, 0.12);
-        if (n.lfo) n.lfo.frequency.setTargetAtTime((this.engineType === 'prop' ? 11 : 17) + r * 14, t, 0.12);
-        n.noiseGain.gain.setTargetAtTime(0.14 + r * 0.16, t, 0.12);
+      if (n.mode === 'prop') {
+        const base = this.engineType === 'prop' ? 48 : 74;
+        n.airFilter.frequency.setTargetAtTime(160 + r * 260, t, 0.14);
+        n.airGain.gain.setTargetAtTime(0.16 + r * 0.18, t, 0.14);
+        n.osc1.frequency.setTargetAtTime(base + r * 36, t, 0.14);
+        n.osc2.frequency.setTargetAtTime((base + r * 36) * 2, t, 0.14);
+        n.lfo.frequency.setTargetAtTime((this.engineType === 'prop' ? 12 : 18) + r * 14, t, 0.14);
       } else {
-        const baseF = this.engineType === 'supersonic' ? 340 : 220;
-        n.filter.frequency.setTargetAtTime(baseF + r * 460, t, 0.12);
-        n.osc.frequency.setTargetAtTime((this.engineType === 'supersonic' ? 280 : 190) + r * 240, t, 0.12);
-        n.noiseGain.gain.setTargetAtTime(0.16 + r * 0.24, t, 0.12);
+        const isSuper = this.engineType === 'supersonic';
+        n.lowLP.frequency.setTargetAtTime(125 + r * 150, t, 0.14);
+        n.lowGain.gain.setTargetAtTime(0.22 + r * 0.24, t, 0.14);
+        n.midBP.frequency.setTargetAtTime((isSuper ? 440 : 340) + r * 680, t, 0.14);
+        n.midGain.gain.setTargetAtTime(0.14 + r * 0.22, t, 0.14);
+        const wf = (isSuper ? 560 : 420) + r * 420;
+        n.whine1.frequency.setTargetAtTime(wf, t, 0.16);
+        n.whine2.frequency.setTargetAtTime(wf * 2, t, 0.16);
+        n.whineGain.gain.setTargetAtTime(0.007 + r * 0.011, t, 0.16);
       }
     }
 
     stopEngine() {
       if (!this.engineNodes) return;
-      const n = this.engineNodes;
-      try { n.noise.stop(); } catch (_) {}
-      try { n.osc.stop(); } catch (_) {}
-      if (n.lfo) { try { n.lfo.stop(); } catch (_) {} }
+      (this.engineNodes.nodesToStop || []).forEach((node) => {
+        try { node.stop(); } catch (_) {}
+      });
       this.engineNodes = null;
     }
 
@@ -200,10 +345,10 @@
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(980, t);
-      osc.frequency.exponentialRampToValueAtTime(280, t + 0.032);
-      gain.gain.setValueAtTime(0.12, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+      osc.frequency.setValueAtTime(1050, t);
+      osc.frequency.exponentialRampToValueAtTime(320, t + 0.032);
+      gain.gain.setValueAtTime(0.13, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
       osc.connect(gain);
       gain.connect(this.sfxBus);
       osc.start(t);
@@ -212,63 +357,84 @@
 
     playRadarLock() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([920, 1380], 0.06, 0.07, 'sine', 0.08);
+      const now = performance.now();
+      if (now - this.lastLockTime < 900) return;
+      this.lastLockTime = now;
+      this._playNotes([1046.5, 1567.98], 0.055, 0.08, 'sine', 0.09);
     }
 
     playMissile() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const t = this.ctx.currentTime;
+
+      // Sharp ignition pop
+      const pop = this.ctx.createOscillator();
+      const popG = this.ctx.createGain();
+      pop.type = 'triangle';
+      pop.frequency.setValueAtTime(420, t);
+      pop.frequency.exponentialRampToValueAtTime(70, t + 0.06);
+      popG.gain.setValueAtTime(0.24, t);
+      popG.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+      pop.connect(popG);
+      popG.connect(this.sfxBus);
+      pop.start(t);
+      pop.stop(t + 0.07);
+
+      // Sweeping rocket motor roar
       const src = this.ctx.createBufferSource();
       src.buffer = this.noiseBuffer;
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.Q.value = 1.6;
-      filter.frequency.setValueAtTime(1750, t);
-      filter.frequency.exponentialRampToValueAtTime(260, t + 0.28);
+      filter.Q.value = 1.3;
+      filter.frequency.setValueAtTime(2400, t);
+      filter.frequency.exponentialRampToValueAtTime(320, t + 0.36);
 
       const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.01, t);
-      gain.gain.linearRampToValueAtTime(0.35, t + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.30);
+      gain.gain.setValueAtTime(0.02, t);
+      gain.gain.linearRampToValueAtTime(0.42, t + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
 
       src.connect(filter);
       filter.connect(gain);
       gain.connect(this.sfxBus);
       src.start(t);
-      src.stop(t + 0.32);
+      src.stop(t + 0.4);
     }
 
     playExplosion() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const t = this.ctx.currentTime;
+
+      // Debris & blast roar
       const src = this.ctx.createBufferSource();
       src.buffer = this.noiseBuffer;
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(680, t);
-      filter.frequency.exponentialRampToValueAtTime(65, t + 0.48);
+      filter.frequency.setValueAtTime(920, t);
+      filter.frequency.exponentialRampToValueAtTime(55, t + 0.62);
 
       const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.55, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.50);
+      gain.gain.setValueAtTime(0.65, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
 
       src.connect(filter);
       filter.connect(gain);
       gain.connect(this.sfxBus);
       src.start(t);
-      src.stop(t + 0.52);
+      src.stop(t + 0.68);
 
+      // Deep shockwave sub-boom
       const sub = this.ctx.createOscillator();
       const subG = this.ctx.createGain();
       sub.type = 'sine';
-      sub.frequency.setValueAtTime(115, t);
-      sub.frequency.exponentialRampToValueAtTime(34, t + 0.36);
-      subG.gain.setValueAtTime(0.28, t);
-      subG.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      sub.frequency.setValueAtTime(125, t);
+      sub.frequency.exponentialRampToValueAtTime(28, t + 0.44);
+      subG.gain.setValueAtTime(0.36, t);
+      subG.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
       sub.connect(subG);
       subG.connect(this.sfxBus);
       sub.start(t);
-      sub.stop(t + 0.4);
+      sub.stop(t + 0.48);
     }
 
     playThunder() {
@@ -282,46 +448,46 @@
       src.buffer = this.noiseBuffer;
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(260, t);
-      filter.frequency.exponentialRampToValueAtTime(55, t + 0.9);
+      filter.frequency.setValueAtTime(340, t);
+      filter.frequency.exponentialRampToValueAtTime(48, t + 1.15);
 
       const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.45, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+      gain.gain.setValueAtTime(0.55, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
 
       src.connect(filter);
       filter.connect(gain);
       gain.connect(this.sfxBus);
       src.start(t);
-      src.stop(t + 1.0);
+      src.stop(t + 1.25);
     }
 
     playWaypoint() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([523.25, 783.99], 0.08, 0.14, 'triangle', 0.12);
+      this._playNotes([587.33, 880], 0.075, 0.14, 'triangle', 0.12);
     }
 
     playFuelPickup() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([493.88, 659.25, 987.77], 0.06, 0.11, 'sine', 0.12);
+      this._playNotes([523.25, 659.25, 1046.5], 0.055, 0.11, 'sine', 0.13);
     }
 
     playRefuelComplete() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([523.25, 659.25, 783.99, 1046.5], 0.07, 0.18, 'triangle', 0.13);
+      this._playNotes([523.25, 659.25, 783.99, 1046.5], 0.07, 0.18, 'triangle', 0.14);
     }
 
     playLowFuelAlarm() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
       const now = performance.now();
-      if (now - this.lastAlarmTime < 2400) return;
+      if (now - this.lastAlarmTime < 2800) return;
       this.lastAlarmTime = now;
-      this._playNotes([880, 880], 0.14, 0.09, 'sine', 0.11);
+      this._playNotes([880, 660], 0.13, 0.10, 'sine', 0.11);
     }
 
     playCorrect() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([523.25, 659.25, 783.99], 0.075, 0.18, 'triangle', 0.13);
+      this._playNotes([523.25, 659.25, 783.99], 0.075, 0.18, 'triangle', 0.14);
     }
 
     playWrong() {
@@ -331,7 +497,7 @@
 
     playBadgeUnlock() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([587.33, 739.99, 880, 1174.66], 0.08, 0.22, 'triangle', 0.14);
+      this._playNotes([587.33, 739.99, 880, 1174.66], 0.08, 0.22, 'triangle', 0.15);
     }
 
     playEngineFail() {
@@ -342,22 +508,39 @@
       const gain = this.ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(240, t);
-      osc.frequency.exponentialRampToValueAtTime(48, t + 0.75);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.85);
       const lp = this.ctx.createBiquadFilter();
       lp.type = 'lowpass';
       lp.frequency.setValueAtTime(420, t);
-      gain.gain.setValueAtTime(0.14, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.78);
+      gain.gain.setValueAtTime(0.15, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.88);
       osc.connect(lp);
       lp.connect(gain);
       gain.connect(this.sfxBus);
       osc.start(t);
-      osc.stop(t + 0.8);
+      osc.stop(t + 0.9);
     }
 
     playLandingVictory() {
       if (!this.enabled || this.sfxVolume <= 0.01 || !this.init()) return;
-      this._playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.09, 0.24, 'triangle', 0.14);
+      const t = this.ctx.currentTime;
+      // Tire touchdown chirp
+      const chirp = this.ctx.createOscillator();
+      const cg = this.ctx.createGain();
+      chirp.type = 'sine';
+      chirp.frequency.setValueAtTime(1400, t);
+      chirp.frequency.exponentialRampToValueAtTime(520, t + 0.07);
+      cg.gain.setValueAtTime(0.12, t);
+      cg.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      chirp.connect(cg);
+      cg.connect(this.sfxBus);
+      chirp.start(t);
+      chirp.stop(t + 0.09);
+
+      // Fanfare
+      setTimeout(() => {
+        this._playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.09, 0.25, 'triangle', 0.14);
+      }, 110);
     }
 
     _playNotes(freqs, step, dur, type, vol) {
@@ -381,7 +564,10 @@
   window.flightAudio = new FlightAudio();
 
   const unlock = () => {
-    if (window.flightAudio.enabled) window.flightAudio.init();
+    if (window.flightAudio.enabled) {
+      window.flightAudio.init();
+      window.flightAudio.unlockSpeech();
+    }
     window.removeEventListener('pointerdown', unlock);
     window.removeEventListener('touchstart', unlock);
   };
